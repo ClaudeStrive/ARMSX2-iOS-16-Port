@@ -4,6 +4,7 @@
 import SwiftUI
 
 struct RetroAchievementsSettingsView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @State private var settings = SettingsStore.shared
     @Environment(\.menuControllerInputRouter) private var controllerInput
     @State private var state: [ARMSX2RAStateKey: Any] = [:]
@@ -385,6 +386,7 @@ struct RetroAchievementsSettingsView: View {
 }
 
 private struct RetroAchievementsLoginSheet: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @State private var settings = SettingsStore.shared
     // Sheet-local state: keystrokes must not invalidate the presenting parent's
     // body, which would rebuild the sheet, re-snap the presentation detent, and

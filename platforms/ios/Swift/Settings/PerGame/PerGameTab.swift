@@ -4,6 +4,7 @@
 import SwiftUI
 
 struct PerGameTab<Content: View>: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let page: PerGameSettingsCategory
     let draft: PerGameSettingsDraft
     @ViewBuilder let content: () -> Content
@@ -24,6 +25,7 @@ struct PerGameTab<Content: View>: View {
 
 /// Takes no room unless something stops the player from saving. General also shows the result of a save.
 struct PerGamePageStatus: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let page: PerGameSettingsCategory
     let draft: PerGameSettingsDraft
 
@@ -43,6 +45,7 @@ struct PerGamePageStatus: View {
 /// The panel sits over a running game and has to stay compact, so it does not use the cards and
 /// two-line rows of the Settings tab.
 struct PerGameGroup<Content: View>: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     private let title: String?
     private let note: String?
     private let content: () -> Content
@@ -64,6 +67,7 @@ struct PerGameGroup<Content: View>: View {
 }
 
 struct PerGameNote: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     private let text: String
     private let warning: Bool
 
@@ -80,6 +84,7 @@ struct PerGameNote: View {
 }
 
 struct PerGameButton: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     private let title: String
     private let id: String
     private let icon: String?
@@ -108,6 +113,7 @@ struct PerGameButton: View {
 }
 
 struct PerGameToggle: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     private let title: String
     private let id: String
     @Binding private var isOn: Bool
@@ -138,6 +144,7 @@ extension View {
 }
 
 private struct PerGameRightStickScroll: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @Environment(\.menuControllerInputRouter) private var controllerInput
     @Environment(\.controllerAccessibilityTargetsSuppressed)
     private var controllerTargetsSuppressed

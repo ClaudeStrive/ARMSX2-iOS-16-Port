@@ -182,6 +182,7 @@ private final class DynamicWallpaperMTKView: MTKView {
 }
 
 struct PlayStation3XMBMartMetalSurface: UIViewRepresentable {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let settings: PlayStation3XMBSettings
     let theme: DynamicBackgroundTheme
     let sessionStartTime: TimeInterval
@@ -318,6 +319,7 @@ struct PlayStation3XMBMartMetalSurface: UIViewRepresentable {
 
 // Native SwiftUI adaptation of Mart's MIT-licensed PlayStation 3 XMB recreation.
 struct PlayStation3XMBByMartBackground: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let theme: DynamicBackgroundTheme
     @Environment(\.menuBackgroundSessionStart) private var menuBackgroundSessionStart
 

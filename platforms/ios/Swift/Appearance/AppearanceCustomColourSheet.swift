@@ -12,6 +12,7 @@ extension View {
 }
 
 private struct AppearanceCustomColourSheet: ViewModifier, AppearanceSettingsEditing {
+    @ObservedObject private var observationShim = ObservationShim.shared
     typealias PresentedControllerColour = AppearanceSettingsView.PresentedControllerColour
     @State private var settings = SettingsStore.shared
     @Binding var target: PresentedControllerColour?
@@ -147,6 +148,7 @@ private struct AppearanceCustomColourSheet: ViewModifier, AppearanceSettingsEdit
 }
 
 private struct ControllerCustomColourEditor: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let title: String
     let canRemove: Bool
     let onSave: (Color) -> Void

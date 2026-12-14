@@ -29,6 +29,7 @@ private final class BackgroundVideoPlaybackPositionStore {
 }
 
 struct VideoBackgroundView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let url: URL
     let muted: Bool
     let fitMode: BackgroundFitMode
@@ -37,6 +38,7 @@ struct VideoBackgroundView: View {
 }
 
 private struct VideoBackgroundPlayer: UIViewRepresentable {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let url: URL
     let muted: Bool
     let fitMode: BackgroundFitMode

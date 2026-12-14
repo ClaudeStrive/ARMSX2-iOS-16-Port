@@ -249,6 +249,7 @@ extension View {
 
 #if canImport(UIKit, _version: 9127.0.85)
 private struct StatusColumnDisabler: UIViewControllerRepresentable {
+    @ObservedObject private var observationShim = ObservationShim.shared
     final class Controller: UIViewController {
         @available(iOS 27.1, *)
         override var preferredVerticalBarBehavior: UIVerticalBarBehavior { .disabled }
@@ -525,6 +526,7 @@ extension View {
 }
 
 private struct LeadingPaneOnFold: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @State private var shift: CGFloat = 0
 
     func body(content: Content) -> some View {
@@ -533,7 +535,7 @@ private struct LeadingPaneOnFold: ViewModifier {
             .background {
                 GeometryReader { geo in
                     let target = geo.activeFold(book: true).map { $0.minX / 2 - geo.size.width / 2 } ?? 0
-                    Color.clear.onChange(of: target, initial: true) { _, target in shift = target }
+                    Color.clear.onChangeCompat(of: target, initial: true) { _, target in shift = target }
                 }
             }
     }

@@ -181,6 +181,7 @@ func controllerNavigationRoundedRectangleOffset(
 /// One presentation-level instance survives focus changes, so its timeline does
 /// not invalidate the surrounding navigation layout.
 struct ControllerNavigationOrbField: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let primaryColor: Color
     let accentColor: Color
     var paletteColors: [Color] = []
@@ -254,7 +255,7 @@ struct ControllerNavigationOrbField: View {
                 )
             ]
         }
-        .onChange(of: speedMultiplier) { _, newValue in
+        .onChangeCompat(of: speedMultiplier) { _, newValue in
             guard phaseTimeOverride == nil else { return }
             let now = Date.timeIntervalSinceReferenceDate
             speedPrograms.append(
@@ -267,7 +268,7 @@ struct ControllerNavigationOrbField: View {
             )
             trimPrograms(&speedPrograms, limit: 32)
         }
-        .onChange(of: dispersion) { _, newValue in
+        .onChangeCompat(of: dispersion) { _, newValue in
             guard dispersionOverride == nil else { return }
             let now = Date.timeIntervalSinceReferenceDate
             dispersionPrograms.append(
@@ -280,7 +281,7 @@ struct ControllerNavigationOrbField: View {
             )
             trimPrograms(&dispersionPrograms, limit: 32)
         }
-        .onChange(of: reaction) { _, newValue in
+        .onChangeCompat(of: reaction) { _, newValue in
             guard reactionStateOverride == nil,
                   let newValue,
                   !reduceMotion else { return }
@@ -502,6 +503,7 @@ struct ControllerNavigationOrbField: View {
 }
 
 private struct ControllerNavigationGlassOrb: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let color: Color
     let diameter: CGFloat
     let usesGlass: Bool

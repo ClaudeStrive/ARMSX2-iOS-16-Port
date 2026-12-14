@@ -6,6 +6,7 @@ import UniformTypeIdentifiers
 import UIKit
 
 struct MemoryCardSettingsView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @State private var settings = SettingsStore.shared
     @State private var availableCards: [String] = []
     @State private var slot1Card = ""
@@ -38,12 +39,12 @@ struct MemoryCardSettingsView: View {
             SettingsGroup("Assigned Cards", note: "Restart the game to apply.") {
                 SettingsPicker("Slot 1", id: "settings.memory-cards.slot1",
                                selection: $slot1Card, options: cardPickerOptions)
-                    .onChange(of: slot1Card) { _, newValue in
+                    .onChangeCompat(of: slot1Card) { _, newValue in
                         ARMSX2Bridge.setMemoryCard(name: newValue, forSlot: 1, enabled: !newValue.isEmpty)
                     }
                 SettingsPicker("Slot 2", id: "settings.memory-cards.slot2",
                                selection: $slot2Card, options: cardPickerOptions)
-                    .onChange(of: slot2Card) { _, newValue in
+                    .onChangeCompat(of: slot2Card) { _, newValue in
                         ARMSX2Bridge.setMemoryCard(name: newValue, forSlot: 2, enabled: !newValue.isEmpty)
                     }
             }
@@ -268,6 +269,7 @@ private struct ExportableCard: Identifiable {
 }
 
 private struct ExportDocumentPicker: UIViewControllerRepresentable {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let exportURLs: [URL]
 
     func makeUIViewController(context: Context) -> UIDocumentPickerViewController {

@@ -7,6 +7,7 @@ import SwiftUI
 /// its native touch presentation, while Cross enters a deterministic semantic
 /// target graph that works the same way in Settings and Per-Game Settings.
 private struct ControllerAccessibilityOptionsPickerModifier<Selection: Hashable>: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let navigationID: String?
     let label: String
     @Binding var selection: Selection
@@ -65,6 +66,7 @@ private struct ControllerAccessibilityOptionsPickerModifier<Selection: Hashable>
 }
 
 private struct ControllerAccessibilityOptionsList<Selection: Hashable>: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let title: String
     let scopeID: String
     @Binding var selection: Selection

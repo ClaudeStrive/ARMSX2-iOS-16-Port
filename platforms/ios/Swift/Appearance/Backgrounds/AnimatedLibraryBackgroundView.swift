@@ -12,6 +12,7 @@ import UIKit
 /// Motion is on, when the file is not animated, or when it exceeds the safety
 /// caps enforced by `AnimatedBackgroundLoader`.
 struct AnimatedLibraryBackgroundView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let url: URL
     let fitMode: BackgroundFitMode
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -86,6 +87,7 @@ struct AnimatedLibraryBackgroundView: View {
 /// app moves to the background (via `UIApplication` notifications) and the view
 /// leaves the hierarchy.
 private struct AnimatedFramePlayer: UIViewRepresentable {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let frames: [AnimatedBackgroundLoader.Frame]
     let fitMode: BackgroundFitMode
     let frameRateConfiguration: UIFrameRateConfiguration

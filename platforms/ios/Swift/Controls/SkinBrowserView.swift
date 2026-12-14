@@ -4,6 +4,7 @@
 import SwiftUI
 
 struct SkinBrowserView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     /// Ready means the skin ships a layout for iOS. The rest still install, they
     /// just leave you to place the buttons. The raw values are the catalog keys.
     private enum Filter: String, Hashable, CaseIterable {
@@ -409,6 +410,7 @@ struct SkinBrowserView: View {
 }
 
 private struct SkinPreviewSheet: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let skin: CatalogSkin
     let controllerInput: MenuControllerInputRouter?
     @Environment(\.dismiss) private var dismiss

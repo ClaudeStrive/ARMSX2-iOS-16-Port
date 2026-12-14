@@ -56,8 +56,7 @@ enum PadEditorSaveScope {
 }
 
 @MainActor
-@Observable
-final class PadEditor {
+final class PadEditor: ObservationShimObject {
     static let pieceIDs = PadLayoutStore.perButtonIDs + PadLayoutStore.groupIDs.filter { $0 != "action" && $0 != "dpad" }
     static let snapReach = 6 as CGFloat
     static let margin = 16 as CGFloat
@@ -69,32 +68,32 @@ final class PadEditor {
     }()
 
     let deviceClass: PadDeviceClass
-    private(set) var draft: PadLayoutSnapshot
-    private(set) var original: PadLayoutSnapshot
-    private(set) var slot: PadEditorSlot
-    var selection: String?
-    var area = PadArea()
-    var snapEnabled = true
-    var mirrorEnabled = false
+    @Tracked private(set) var draft: PadLayoutSnapshot
+    @Tracked private(set) var original: PadLayoutSnapshot
+    @Tracked private(set) var slot: PadEditorSlot
+    @Tracked var selection: String?
+    @Tracked var area = PadArea()
+    @Tracked var snapEnabled = true
+    @Tracked var mirrorEnabled = false
     /// Try mode: the pad takes touches and nothing moves.
-    var trying = false
-    private(set) var dragging = false
+    @Tracked var trying = false
+    @Tracked private(set) var dragging = false
     /// The dragged piece's frame in pad points, which the bar steps aside from.
-    private(set) var dragFrame: CGRect?
-    private(set) var guides: Set<PadGuide> = []
-    private(set) var resizing = false
+    @Tracked private(set) var dragFrame: CGRect?
+    @Tracked private(set) var guides: Set<PadGuide> = []
+    @Tracked private(set) var resizing = false
     // Per slot, so Undo never changes an orientation that is not on screen.
-    private var undoStacks: [PadEditorSlot: [PadSlotSlice]] = [:]
-    private var redoStacks: [PadEditorSlot: [PadSlotSlice]] = [:]
+    @Tracked private var undoStacks: [PadEditorSlot: [PadSlotSlice]] = [:]
+    @Tracked private var redoStacks: [PadEditorSlot: [PadSlotSlice]] = [:]
     // Bumped when the whole slot changes, so a held portrait fit refits.
-    private(set) var refitGeneration = 0
+    @Tracked private(set) var refitGeneration = 0
 
     // The drag in flight and where its piece started, so a second finger cannot move it twice.
     // After a pinch the rest of the drag is ignored, since its start frame no longer holds.
-    @ObservationIgnored private var gesture: (id: String, frame: CGRect, moved: Bool, pinched: Bool)?
-    @ObservationIgnored private var sizing: (id: String, start: PadGroupPosition)?
-    @ObservationIgnored private var lastStep: (id: String, setting: String, at: Date)?
-    @ObservationIgnored private let tick = UISelectionFeedbackGenerator()
+    private var gesture: (id: String, frame: CGRect, moved: Bool, pinched: Bool)?
+    private var sizing: (id: String, start: PadGroupPosition)?
+    private var lastStep: (id: String, setting: String, at: Date)?
+    private let tick = UISelectionFeedbackGenerator()
 
     init(snapshot: PadLayoutSnapshot, slot: PadEditorSlot, deviceClass: PadDeviceClass) {
         draft = snapshot

@@ -7,6 +7,7 @@ import SwiftUI
 // MARK: - MulticolorAmbientBackground
 
 struct MulticolorAmbientBackground: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let theme: DynamicBackgroundTheme
     @Environment(\.uiFrameRateConfiguration) private var frameRates
 

@@ -40,6 +40,7 @@ struct ThemePaletteEditorVisualState: Equatable {
 }
 
 struct ThemePaletteEditorHeader: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let canUndo: Bool
     let canRedo: Bool
     let cancel: () -> Void
@@ -88,6 +89,7 @@ struct ThemePaletteEditorHeader: View {
 }
 
 struct ThemePaletteEditorSliderReadout: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let title: String
     let value: String
 
@@ -119,6 +121,7 @@ struct ThemePaletteEditorSliderReadout: View {
 // MARK: - DynamicSettingsEditor
 
 struct ThemePaletteEditor: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @Environment(\.dismiss) private var dismiss
     @Environment(\.layoutDirection) private var layoutDirection
 
@@ -186,7 +189,7 @@ struct ThemePaletteEditor: View {
             .presentationBackground(.clear)
             .presentationDragIndicator(isShowingBackgroundOnly ? .hidden : .visible)
             .onAppear(perform: prepareEditor)
-            .onChange(of: currentEditorSnapshot) { oldSnapshot, newSnapshot in
+            .onChangeCompat(of: currentEditorSnapshot) { oldSnapshot, newSnapshot in
                 handleEditorSnapshotChange(from: oldSnapshot, to: newSnapshot)
             }
             .onDisappear(perform: tearDownEditor)
@@ -242,7 +245,7 @@ struct ThemePaletteEditor: View {
                 ScrollView {
                     editorSections
                 }
-                .onChange(of: scrollToTopRequest) { _, _ in
+                .onChangeCompat(of: scrollToTopRequest) { _, _ in
                     var transaction = Transaction(animation: nil)
                     transaction.disablesAnimations = true
                     withTransaction(transaction) {

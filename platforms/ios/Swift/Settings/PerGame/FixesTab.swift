@@ -4,7 +4,8 @@
 import SwiftUI
 
 struct FixesTab: View {
-    @Bindable var draft: PerGameSettingsDraft
+    @ObservedObject private var observationShim = ObservationShim.shared
+    @ObservedObject var draft: PerGameSettingsDraft
     @State private var settings = SettingsStore.shared
 
     var body: some View {

@@ -4,6 +4,7 @@
 import SwiftUI
 
 struct AppearanceColourSections: View, AppearanceSettingsEditing {
+    @ObservedObject private var observationShim = ObservationShim.shared
     typealias PresentedControllerColour = AppearanceSettingsView.PresentedControllerColour
     enum Part { case accent, text, focus }
 
@@ -400,6 +401,7 @@ struct AppearanceColourSections: View, AppearanceSettingsEditing {
 /// An on-demand preview, with no repeating timer while Appearance is idle.
 /// Uses the same curve renderer as the real focus box.
 private struct NavigationFocusAnimationPreview: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let animation: ControllerNavigationFocusTravelStyle
     @State private var isAtDestination = false
     @State private var settings = SettingsStore.shared

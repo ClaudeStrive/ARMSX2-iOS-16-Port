@@ -4,6 +4,7 @@
 import SwiftUI
 
 struct ControllerToolbarFocusVisualModifier: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let isFocused: Bool
     let focusID: String?
     var baseHorizontalPadding: CGFloat = 0
@@ -65,6 +66,7 @@ struct ControllerToolbarFocusVisualModifier: ViewModifier {
 }
 
 private struct ControllerAccessibilityToolbarFocusVisualModifier: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let baseHorizontalPadding: CGFloat
     let minimumWidth: CGFloat
     let fallbackHorizontalPadding: CGFloat

@@ -9,6 +9,7 @@ import UIKit
 /// continuously adding and removing recognizers as lazy cards recycle.
 @MainActor
 struct GameLibraryTouchLongPressObserver: UIViewRepresentable {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let registry: GameplayLaunchCardRegistry
     let onTouchBegan: () -> Void
     let onRecognized: (String) -> Void
@@ -148,6 +149,7 @@ struct GameLibraryTouchLongPressObserver: UIViewRepresentable {
 /// native deceleration and edge behavior.
 @MainActor
 struct GameLibraryCardLongPressObserver: UIViewRepresentable {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let onTouchBegan: () -> Void
     let onRecognized: () -> Void
 

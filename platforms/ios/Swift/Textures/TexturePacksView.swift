@@ -5,6 +5,7 @@ import SwiftUI
 
 // Downloads, imports and the packs the browser can't remove, or only one game's when serial is set, with options below them.
 struct TexturePacksView<Options: View>: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     private let serial: String?
     private let options: Options
     // The per-game panel declares its whole controller order, so it reads this page's part from here.
@@ -78,7 +79,7 @@ struct TexturePacksView<Options: View>: View {
             await reload()
             await catalog.load()
         }
-        .onChange(of: packTargets, initial: true) { _, targets in controllerTargets = targets }
+        .onChangeCompat(of: packTargets, initial: true) { _, targets in controllerTargets = targets }
         .sheet(item: $browsing, onDismiss: { Task { await reload() } }) { model in
             TextureBrowserView(model: model, controllerInput: controllerInput)
         }
@@ -242,6 +243,7 @@ struct TexturePacksView<Options: View>: View {
 }
 
 struct TextureReplacementSettings: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @State private var settings = SettingsStore.shared
 
     static let order = [

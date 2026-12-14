@@ -5,6 +5,7 @@ import SwiftUI
 import UIKit
 
 struct MetalGameView: UIViewRepresentable {
+    @ObservedObject private var observationShim = ObservationShim.shared
     func makeUIView(context: Context) -> UIView {
         let view = ARMSX2Bridge.gameRenderView()
         applyIOS27TouchPolicy(to: view)
@@ -29,6 +30,7 @@ struct MetalGameView: UIViewRepresentable {
 }
 
 struct PhoneGameSurface: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @State private var appState = AppState.shared
 
     var body: some View {
@@ -42,6 +44,7 @@ struct PhoneGameSurface: View {
 
 /// The noninteractive AirPlay/external-display scene
 struct ExternalGameDisplayView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @State private var appState = AppState.shared
     @State private var settings = SettingsStore.shared
 

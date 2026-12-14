@@ -45,6 +45,7 @@ struct GameLibraryControllerMenuItem: Identifiable, Equatable {
 }
 
 struct ControllerGameContextMenu: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let game: ISOEntry
     let controllerInput: MenuControllerInputRouter?
     let sectionTitle: String
@@ -260,7 +261,7 @@ struct ControllerGameContextMenu: View {
             }
             .frame(maxHeight: maxHeight)
             .scrollIndicators(.visible)
-            .onChange(of: selectedAction) { _, action in
+            .onChangeCompat(of: selectedAction) { _, action in
                 guard let action else { return }
                 withAnimation(.snappy(duration: 0.22)) {
                     proxy.scrollTo(action, anchor: .center)

@@ -10,6 +10,7 @@ import UIKit
 /// new physical controller event arrives.
 @MainActor
 struct NativeMenuTouchInputObserver: UIViewRepresentable {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let observesTouchActions: Bool
     let blocksUnderlyingTouches: Bool
     let onTouch: () -> Void

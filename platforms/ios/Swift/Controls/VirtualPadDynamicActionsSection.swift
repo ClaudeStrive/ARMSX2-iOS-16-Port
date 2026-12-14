@@ -10,6 +10,7 @@ private enum DynamicActionRole {
 }
 
 struct VirtualPadDynamicActionsSection: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let automaticFireBlockedByHardcore: Bool
 
     @State private var settings = SettingsStore.shared

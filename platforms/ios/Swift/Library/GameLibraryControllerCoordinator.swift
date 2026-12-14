@@ -4,83 +4,81 @@
 import SwiftUI
 import PhotosUI
 import UIKit
-import Observation
 
 @MainActor
-@Observable
-final class GameLibraryControllerCoordinator {
-    var showGameImporter = false
-    var showCoverImporter = false
-    var showCoverPhotoPicker = false
-    var showRestartAlert = false
-    var showStopAlert = false
-    var showCoverTemplateEditor = false
-    var showGameReplacementAlert = false
-    var catalogSkinInstallTask: Task<Void, Never>?
-    var pendingAutomaticCustomSkinLaunch: PendingAutomaticCustomSkinLaunch?
-    var coverTemplateDraft = CoverStore.defaultCoverURLTemplate
-    var pendingGameName: String = ""
-    var pendingGameplayLaunchTransition: GameplayLaunchTransition?
-    var pendingGameplayPadSerial: String?
-    var pendingGameplayPadCRC: String?
-    var pendingGameImportURLs: [URL] = []
-    var existingGameImportFileNames: [String] = []
-    var pendingCoverGameName: String?
-    var pendingCoverPhotoGameName: String?
-    var selectedCoverPhotoItem: PhotosPickerItem?
-    var gameInfoTarget: ISOEntry?
-    var gameSettingsTarget: ISOEntry?
-    var padLayoutEditorTarget: ISOEntry?
-    var gameSettingsStartsInShaders = false
-    var preparedGameSettingsID: String?
-    var preparedGameSettings: [ARMSX2PerGameKey: Any]?
-    var renameTarget: ISOEntry?
-    var discLinkTarget: ISOEntry?
-    var cheatsManagerTarget: ISOEntry?
-    var pendingDeleteGame: ISOEntry?
-    var pendingDeleteDataGame: ISOEntry?
-    var gameActionTitle = ""
-    var gameActionMessage: String?
-    var showBackgroundAssetError = false
+final class GameLibraryControllerCoordinator: ObservationShimObject {
+    @Tracked var showGameImporter = false
+    @Tracked var showCoverImporter = false
+    @Tracked var showCoverPhotoPicker = false
+    @Tracked var showRestartAlert = false
+    @Tracked var showStopAlert = false
+    @Tracked var showCoverTemplateEditor = false
+    @Tracked var showGameReplacementAlert = false
+    @Tracked var catalogSkinInstallTask: Task<Void, Never>?
+    @Tracked var pendingAutomaticCustomSkinLaunch: PendingAutomaticCustomSkinLaunch?
+    @Tracked var coverTemplateDraft = CoverStore.defaultCoverURLTemplate
+    @Tracked var pendingGameName: String = ""
+    @Tracked var pendingGameplayLaunchTransition: GameplayLaunchTransition?
+    @Tracked var pendingGameplayPadSerial: String?
+    @Tracked var pendingGameplayPadCRC: String?
+    @Tracked var pendingGameImportURLs: [URL] = []
+    @Tracked var existingGameImportFileNames: [String] = []
+    @Tracked var pendingCoverGameName: String?
+    @Tracked var pendingCoverPhotoGameName: String?
+    @Tracked var selectedCoverPhotoItem: PhotosPickerItem?
+    @Tracked var gameInfoTarget: ISOEntry?
+    @Tracked var gameSettingsTarget: ISOEntry?
+    @Tracked var padLayoutEditorTarget: ISOEntry?
+    @Tracked var gameSettingsStartsInShaders = false
+    @Tracked var preparedGameSettingsID: String?
+    @Tracked var preparedGameSettings: [ARMSX2PerGameKey: Any]?
+    @Tracked var renameTarget: ISOEntry?
+    @Tracked var discLinkTarget: ISOEntry?
+    @Tracked var cheatsManagerTarget: ISOEntry?
+    @Tracked var pendingDeleteGame: ISOEntry?
+    @Tracked var pendingDeleteDataGame: ISOEntry?
+    @Tracked var gameActionTitle = ""
+    @Tracked var gameActionMessage: String?
+    @Tracked var showBackgroundAssetError = false
     let gameplayLaunchCardRegistry = GameplayLaunchCardRegistry()
-    var favoriteAnimationValues: [String: Int] = [:]
-    var nowRunningRemovalAnimationActive = false
-    var nowRunningRemovalResetTask: Task<Void, Never>?
-    var departingRunningGameName: String?
-    var nowRunningCardOpacity = 1.0
-    var nowRunningCardScale = 1.0
-    var nowRunningStatusOpacity = 1.0
+    @Tracked var favoriteAnimationValues: [String: Int] = [:]
+    @Tracked var nowRunningRemovalAnimationActive = false
+    @Tracked var nowRunningRemovalResetTask: Task<Void, Never>?
+    @Tracked var departingRunningGameName: String?
+    @Tracked var nowRunningCardOpacity = 1.0
+    @Tracked var nowRunningCardScale = 1.0
+    @Tracked var nowRunningStatusOpacity = 1.0
     let controllerFocusState = GameLibraryControllerFocusState()
     let controllerScrollAvailability = GameLibraryControllerScrollAvailability()
     let libraryScrollRestoreState = GameLibraryScrollRestoreState()
-    var favoriteScrollRequest: GameLibraryFavoriteScrollRequest?
-    var favoriteScrollSequence: UInt64 = 0
+    @Tracked var favoriteScrollRequest: GameLibraryFavoriteScrollRequest?
+    @Tracked var favoriteScrollSequence: UInt64 = 0
     let focusScrollCoordinator = GameLibraryFocusScrollCoordinator()
     let coverFlowPreheater = GameLibraryCoverFlowPreheater()
-    var libraryContainerSize: CGSize = .zero
-    @ObservationIgnored private var seededContainerSize: CGSize = .zero
-    var landscapeControllerAutofocusPending = false
-    var landscapeControllerAutofocusTask: Task<Void, Never>?
-    var runningGameControllerFocusPending = false
+    @Tracked var libraryContainerSize: CGSize = .zero
+    private var seededContainerSize: CGSize = .zero
+    @Tracked var landscapeControllerAutofocusPending = false
+    @Tracked var landscapeControllerAutofocusTask: Task<Void, Never>?
+    @Tracked var runningGameControllerFocusPending = false
     let controllerContextMenuState = GameLibraryControllerContextMenuState()
-    var deferredControllerContextMenuSelection: DeferredControllerContextMenuSelection?
+    @Tracked var deferredControllerContextMenuSelection: DeferredControllerContextMenuSelection?
     let controllerToolbarFocusState = GameLibraryControllerToolbarFocusState()
     let controllerNowRunningFocusState = GameLibraryNowRunningControllerFocusState()
-    var controllerAlertSelectedIndex = 0
-    var controllerLayoutMenuPresented = false
-    var controllerLayoutMenuSelectedIndex = 0
-    var gameLibraryViewOptionsPresented = false
-    var gameLibraryViewOptionsPreview: GameLibraryViewOptionsPreview?
-    var gameLibraryViewOptionsBaseline: GameLibraryViewOptionsValues?
-    var controllerMoreMenuPresented = false
-    var controllerMoreMenuSelectedIndex = 0
-    var controllerFocusReleased = false
+    @Tracked var controllerAlertSelectedIndex = 0
+    @Tracked var controllerLayoutMenuPresented = false
+    @Tracked var controllerLayoutMenuSelectedIndex = 0
+    @Tracked var gameLibraryViewOptionsPresented = false
+    @Tracked var gameLibraryViewOptionsPreview: GameLibraryViewOptionsPreview?
+    @Tracked var gameLibraryViewOptionsBaseline: GameLibraryViewOptionsValues?
+    @Tracked var controllerMoreMenuPresented = false
+    @Tracked var controllerMoreMenuSelectedIndex = 0
+    @Tracked var controllerFocusReleased = false
 
-    @ObservationIgnored var controllerInput: MenuControllerInputRouter?
-    @ObservationIgnored var menuTabIsActive = true
-    @ObservationIgnored var reduceMotion = false
-    @ObservationIgnored var layoutDirection: LayoutDirection = .leftToRight
-    @ObservationIgnored var sharedMenuControllerInput: MenuControllerInputRouter?
+    var controllerInput: MenuControllerInputRouter?
+    var menuTabIsActive = true
+    var reduceMotion = false
+    var layoutDirection: LayoutDirection = .leftToRight
+    var sharedMenuControllerInput: MenuControllerInputRouter?
 
     var appState: AppState { .shared }
     var session: GameSession { .shared }

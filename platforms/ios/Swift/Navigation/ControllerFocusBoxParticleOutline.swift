@@ -4,6 +4,7 @@
 import SwiftUI
 
 struct ControllerFocusBoxParticleOutline: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let preset: ParticlePreset
     let colors: [Color]
     let cornerRadius: CGFloat

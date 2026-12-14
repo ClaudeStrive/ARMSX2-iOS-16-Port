@@ -7,6 +7,7 @@ import SwiftUI
 // MARK: - DynamicParticleSettingsControls
 
 struct DynamicParticleSettingsControls: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @Binding var particleSettings: DynamicParticleSettings
     @Binding var isPlayStation3XMBPresetExplicit: Bool
     let dynamicBackground: DynamicBackgroundStyle
@@ -32,7 +33,7 @@ struct DynamicParticleSettingsControls: View {
                 showsBackgroundSettings = true
                 migrateLegacyLogoStyleIfNeeded()
             }
-            .onChange(of: dynamicBackground) { _, _ in
+            .onChangeCompat(of: dynamicBackground) { _, _ in
                 showsBackgroundSettings = true
             }
     }

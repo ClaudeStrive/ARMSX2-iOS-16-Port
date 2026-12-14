@@ -591,6 +591,7 @@ struct DynamicAppearancePreferences: Codable, Equatable {
 // MARK: - PlayStationBackgroundSettingsControls
 
 struct BackgroundSettingsResetHeader: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let action: () -> Void
 
     var body: some View {
@@ -609,6 +610,7 @@ struct BackgroundSettingsResetHeader: View {
 }
 
 struct DynamicSettingsResetButton: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let title: String
     let action: () -> Void
 
@@ -626,6 +628,7 @@ struct DynamicSettingsResetButton: View {
 }
 
 struct BackgroundControlSection<Content: View>: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let title: String
     let content: Content
 
@@ -655,6 +658,7 @@ struct BackgroundControlSection<Content: View>: View {
 }
 
 struct BackgroundControlToggle: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let title: String
     @Binding var value: Bool
     let defaultValue: Bool

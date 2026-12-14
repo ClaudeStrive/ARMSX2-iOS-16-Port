@@ -4,6 +4,7 @@
 import SwiftUI
 
 struct GraphicsQualitySettingsView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @State private var settings = SettingsStore.shared
     @State private var session = GameSession.shared
 

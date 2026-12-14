@@ -24,6 +24,7 @@ extension EnvironmentValues {
 
 /// A per-game number that can follow the one for all games. Change starts at that value.
 struct NumberOverrideRow: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     private let setting: NumberSetting
     private let id: String
     @Binding private var value: Double

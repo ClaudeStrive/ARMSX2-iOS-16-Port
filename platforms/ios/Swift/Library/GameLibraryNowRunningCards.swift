@@ -4,6 +4,7 @@
 import SwiftUI
 
 struct GameLibraryNowRunningSection: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let controller: GameLibraryControllerCoordinator
     let title: String
     let coverGame: ISOEntry?
@@ -123,6 +124,7 @@ struct GameLibraryNowRunningSection: View {
 }
 
 struct GameLibraryNowRunningCard: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let controller: GameLibraryControllerCoordinator
     let title: String
     let coverGame: ISOEntry?
@@ -209,6 +211,7 @@ struct GameLibraryNowRunningCard: View {
 }
 
 struct GameLibraryNowRunningCoverCard: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let controller: GameLibraryControllerCoordinator
     let title: String
     let coverGame: ISOEntry?
@@ -301,6 +304,7 @@ struct GameLibraryNowRunningCoverCard: View {
 }
 
 struct GameLibraryNowRunningCoverBackground: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let coverGame: ISOEntry?
     let cornerRadius: CGFloat
 
@@ -335,6 +339,7 @@ struct GameLibraryNowRunningCoverBackground: View {
 }
 
 private struct RunningStatusText: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let isStopping: Bool
     let runningLabel: String
     let gameTitle: String

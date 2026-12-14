@@ -38,6 +38,7 @@ private struct RetroAchievementEntry: Identifiable, Equatable {
 }
 
 struct RetroAchievementsGamePanel: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @Environment(\.dismiss) private var dismiss
     @Environment(\.menuControllerInputRouter) private var controllerInput
     let settings: SettingsStore
@@ -244,6 +245,7 @@ struct RetroAchievementsGamePanel: View {
 }
 
 private struct RetroAchievementRow: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let entry: RetroAchievementEntry
     let settings: SettingsStore
 

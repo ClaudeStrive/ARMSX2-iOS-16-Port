@@ -6,6 +6,7 @@ import SwiftUI
 /// The pause card, its child panels and their sheets. It takes the overlay model whole, since its
 /// builders read more of it than eight inputs would carry.
 struct GameplayOverlayHost: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let overlay: GameplayOverlayModel
     let feedback: GameplayFeedback
     @Binding var userVirtualPadVisible: Bool

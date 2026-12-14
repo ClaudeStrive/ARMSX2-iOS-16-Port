@@ -100,6 +100,7 @@ private let helpData: [HelpSection] = [
 ]
 
 struct HelpView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @State private var settings = SettingsStore.shared
     @State private var copyStatusMessage: String?
     @State private var expandedItemIDs: Set<UUID> = []

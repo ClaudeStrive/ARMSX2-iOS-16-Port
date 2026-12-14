@@ -29,6 +29,7 @@ extension View {
 // The sheet and the panel beside the fold differ in width, so the place is kept as a fraction of the scroll range.
 @available(iOS 18.0, *)
 private struct CheatsScrollMemory: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let session: CheatsPatchesSession
     let instance: UUID
 
@@ -46,6 +47,7 @@ private struct CheatsScrollMemory: ViewModifier {
 
 // SwiftUI cannot move a Form to an offset, so this marker in the first row moves its collection view.
 struct CheatsScrollRestore: UIViewRepresentable {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let session: CheatsPatchesSession
 
     func makeUIView(context: Context) -> Marker { Marker(session: session) }

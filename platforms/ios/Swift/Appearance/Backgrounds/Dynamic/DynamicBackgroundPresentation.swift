@@ -18,6 +18,7 @@ extension EnvironmentValues {
 /// Puts every app-owned overlay on the Quick Menu's Regular or Clear glass. Only the material
 /// is shared; geometry and interaction stay with each surface.
 private struct QuickMenuLiquidGlassConfigurationModifier: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     func body(content: Content) -> some View {
         content.environment(\.clearLiquidGlassUIEnabled, false)
     }
@@ -35,6 +36,7 @@ extension View {
 }
 
 private struct LightweightLiveWallpaperPresentationModifier: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @State private var acquiredOverride = false
 
     func body(content: Content) -> some View {
@@ -55,6 +57,7 @@ private struct LightweightLiveWallpaperPresentationModifier: ViewModifier {
 }
 
 struct DynamicBackgroundRendererView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let preferences: DynamicAppearancePreferences
     var allowsMainMenuThermalFallback = false
     @State private var isRenderingEnabled = true
@@ -160,6 +163,7 @@ private struct DynamicBackgroundStyleLayer: Identifiable {
 /// Crossfades every live-wallpaper engine without blending their geometry, so unrelated scenes
 /// never slide between coordinate systems while a Theme Preset changes.
 private struct DynamicBackgroundStyleCrossfadeView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let style: DynamicBackgroundStyle
     let theme: DynamicBackgroundTheme
     let allowsMainMenuThermalFallback: Bool
@@ -223,7 +227,7 @@ private struct DynamicBackgroundStyleCrossfadeView: View {
             .clipped()
         }
         .ignoresSafeArea()
-        .onChange(of: requestedPresentation) { _, next in
+        .onChangeCompat(of: requestedPresentation) { _, next in
             updatePresentation(to: next)
         }
     }
@@ -327,6 +331,7 @@ private struct DynamicBackgroundStyleCrossfadeView: View {
 /// Every dynamic background, editor preview included, goes through here so none of them falls
 /// back to the environment's frame rate and resolution instead of the user's.
 struct ResolutionAwareDynamicBackgroundContentView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let style: DynamicBackgroundStyle
     let theme: DynamicBackgroundTheme
     var allowsMainMenuThermalFallback = false
@@ -381,6 +386,7 @@ struct ResolutionAwareDynamicBackgroundContentView: View {
 /// Unlike `displayScale`, this establishes concrete reduced bounds for the
 /// offscreen texture. Metal content uses its own explicit drawable size.
 struct DynamicWallpaperSwiftUIRenderSurfaceModifier: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     var opaque = false
     var usesFaceButtonResolution = false
     @Environment(\.uiFrameRateConfiguration) private var frameRates
@@ -452,6 +458,7 @@ extension View {
 /// independent full-resolution Canvas allocation that can otherwise survive
 /// inside an outer drawing group.
 struct DynamicWallpaperCanvas: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     var opaque = false
     var colorMode: ColorRenderingMode = .nonLinear
     var rendersAsynchronously = true
@@ -512,6 +519,7 @@ struct DynamicWallpaperCanvas: View {
 }
 
 struct DynamicBackgroundContentView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let style: DynamicBackgroundStyle
     let theme: DynamicBackgroundTheme
 
@@ -529,6 +537,7 @@ struct DynamicBackgroundContentView: View {
 }
 
 private struct StaticDynamicBackgroundView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let theme: DynamicBackgroundTheme
 
     var body: some View {
@@ -601,6 +610,7 @@ extension View {
 }
 
 private struct DynamicBackgroundGlassSurfaceModifier: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @Environment(\.clearLiquidGlassUIEnabled) private var clearLiquidGlassUIEnabled
     let tint: Color?
     let interactive: Bool

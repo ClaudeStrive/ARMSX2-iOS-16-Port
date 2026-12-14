@@ -4,6 +4,7 @@
 import SwiftUI
 
 struct AppearanceSettingsView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     enum PresentedControllerColour: String, Identifiable {
         case accent
         case focusBox
@@ -112,7 +113,7 @@ struct AppearanceSettingsView: View {
         .onAppear {
             dynamicPreferences = settings.appearance.dynamicAppearancePreferences
         }
-        .onChange(of: settings.appearance.dynamicAppearancePreferences) { _, preferences in
+        .onChangeCompat(of: settings.appearance.dynamicAppearancePreferences) { _, preferences in
             dynamicPreferences = preferences
         }
         .onDisappear {

@@ -5,6 +5,7 @@ import SwiftUI
 
 /// Grab areas for every piece, over a pad drawn with hit testing off.
 struct PadEditorPieces: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     static let space = "ARMSX2iOSPadEditorPad"
 
     let editor: PadEditor
@@ -47,7 +48,7 @@ struct PadEditorPieces: View {
                     if let id = editor.selection { editor.resize(id, by: value.magnification) }
                 }
         )
-        .onChange(of: pinching) { _, pinching in
+        .onChangeCompat(of: pinching) { _, pinching in
             if !pinching { editor.endResize() }
         }
         .coordinateSpace(.named(Self.space))
@@ -70,6 +71,7 @@ struct PadEditorPieces: View {
 
 /// One VoiceOver element per piece, whose actions stand in for dragging and pinching.
 struct PadPieceEditOverlay: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let editor: PadEditor
     let geometry: PadEditorControlGeometry
     let isSelected: Bool
@@ -144,6 +146,7 @@ struct PadPieceEditOverlay: View {
 
 /// Scales the selected piece by one factor on both axes.
 private struct PadResizeHandle: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let editor: PadEditor
     let geometry: PadEditorControlGeometry
     // The corner's offset from the centre when the drag began, which the factor is measured along.
@@ -186,6 +189,7 @@ private struct PadResizeHandle: View {
 
 /// Resizes the selected stick's zone from its inner top corner.
 private struct PadZoneHandle: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let editor: PadEditor
     let id: String
     @Environment(\.uiAccentColour) private var accent
@@ -209,6 +213,7 @@ private struct PadZoneHandle: View {
 
 /// The grid, zones, touch areas, overlaps and snap guides; none takes a touch.
 struct PadEditorMarks: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let editor: PadEditor
     let showGrid: Bool
     let showTouchAreas: Bool
@@ -303,6 +308,7 @@ struct PadEditorMarks: View {
 
 /// An orientation the device is not in, drawn full size and scaled into the screen inside a margin.
 struct PadEditorPreview<Content: View>: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let slot: PadEditorSlot
     let pad: CGSize
     let scale: CGFloat
@@ -334,6 +340,7 @@ struct PadEditorPreview<Content: View>: View {
 
 /// The game area behind the pad: empty in game so the paused frame shows, else the cover dimmed over the outline.
 struct PadEditorGameArea: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let backdrop: PadEditorBackdrop
     var outlined = true
     /// Where the bar ends, so the caption sits under it.

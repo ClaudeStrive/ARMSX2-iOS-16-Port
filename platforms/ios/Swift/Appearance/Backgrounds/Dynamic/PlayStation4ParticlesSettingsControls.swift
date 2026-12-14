@@ -6,6 +6,7 @@ import SwiftUI
 // MARK: - PlayStation4ParticlesSettingsControls
 
 struct PlayStation4ParticlesSettingsControls: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @Binding var settings: PlayStation4ParticlesSettings
     private let defaults = PlayStation4ParticlesSettings()
 

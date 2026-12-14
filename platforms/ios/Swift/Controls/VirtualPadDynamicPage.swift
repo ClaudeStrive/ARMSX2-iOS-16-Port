@@ -4,6 +4,7 @@
 import SwiftUI
 
 struct VirtualPadDynamicPage: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @State private var settings = SettingsStore.shared
     @State private var dynamicSettings = SettingsStore.shared.dynamicThumbsticks
     @State private var automaticFireBlockedByHardcore = false

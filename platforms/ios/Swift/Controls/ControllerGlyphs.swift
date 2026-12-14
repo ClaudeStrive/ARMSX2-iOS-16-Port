@@ -4,6 +4,7 @@
 import SwiftUI
 
 struct ControllerAssetImage: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let fileName: String
     let fallback: String
     let fallbackColor: Color
@@ -45,6 +46,7 @@ struct ControllerAssetImage: View {
 }
 
 private struct ControllerVectorGlyph: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let fileName: String
     let fallback: String
     let fallbackColor: Color
@@ -81,6 +83,7 @@ private struct ControllerVectorGlyph: View {
 }
 
 private struct FaceGlyph: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     enum Kind {
         case cross
         case circle
@@ -153,6 +156,7 @@ private struct FaceGlyph: View {
 }
 
 private struct DPadGlyph: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     enum Direction {
         case up
         case down
@@ -209,6 +213,7 @@ private struct DPadGlyph: View {
 }
 
 private struct ShoulderGlyph: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let label: String
 
     var body: some View {
@@ -230,6 +235,7 @@ private struct ShoulderGlyph: View {
 }
 
 private struct CapsuleGlyph: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     enum Symbol {
         case play
         case minus
@@ -274,6 +280,7 @@ private struct CapsuleGlyph: View {
 }
 
 private struct CircleLabelGlyph: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let label: String
 
     var body: some View {
@@ -296,6 +303,7 @@ private struct CircleLabelGlyph: View {
 }
 
 private struct AnalogBaseGlyph: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     var body: some View {
         GeometryReader { geo in
             let side = min(geo.size.width, geo.size.height)
@@ -315,6 +323,7 @@ private struct AnalogBaseGlyph: View {
 }
 
 private struct AnalogStickGlyph: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     var body: some View {
         GeometryReader { geo in
             ZStack {

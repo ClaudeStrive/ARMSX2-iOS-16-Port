@@ -141,6 +141,7 @@ final class ControllerAccessibilityActionProbeView: UIControl {
 }
 
 private struct ControllerAccessibilityActionProbe: UIViewRepresentable {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let registrationID: UUID
     let session: ControllerAccessibilityNavigationSession
     let scopeRevision: UInt64
@@ -196,6 +197,7 @@ private struct ControllerAccessibilityActionProbe: UIViewRepresentable {
 }
 
 private struct ControllerAccessibilityExplicitTargetModifier: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let navigationID: String?
     let label: String
     let value: String?
@@ -286,6 +288,7 @@ private struct ControllerAccessibilityExplicitTargetModifier: ViewModifier {
 }
 
 private struct ControllerAccessibilityScrollIdentityModifier: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let identity: String?
 
     @ViewBuilder
@@ -296,6 +299,7 @@ private struct ControllerAccessibilityScrollIdentityModifier: ViewModifier {
 }
 
 private struct ControllerAccessibilityFocusedTextTint<Content: View>: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let content: Content
     let focusedColor: Color?
     @Environment(\.controllerAccessibilityTargetFocused) private var isFocused

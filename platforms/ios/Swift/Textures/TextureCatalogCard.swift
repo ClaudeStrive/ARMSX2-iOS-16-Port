@@ -4,6 +4,7 @@
 import SwiftUI
 
 struct TextureCatalogCard: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     // Packs are submitted over Discord; there is no public repository for them.
     static let discord = URL(string: "https://discord.gg/2Tynvwhc4A")!
 

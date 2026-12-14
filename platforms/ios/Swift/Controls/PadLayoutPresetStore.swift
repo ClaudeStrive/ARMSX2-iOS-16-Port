@@ -199,25 +199,24 @@ private struct PadLayoutPresetLibrary: Codable {
 }
 
 @MainActor
-@Observable
-final class PadLayoutPresetStore {
+final class PadLayoutPresetStore: ObservationShimObject {
     static let shared = PadLayoutPresetStore()
     static let schemaVersion = 3
 
     private let libraryURL: URL
-    private(set) var presets: [PadLayoutPreset] = []
-    var globalPresetID: String? {
+    @Tracked private(set) var presets: [PadLayoutPreset] = []
+    @Tracked var globalPresetID: String? {
         didSet {
             if globalPresetID != oldValue {
                 persist()
             }
         }
     }
-    private var gameAssignments: [String: VPadGameAssignment] = [:]
-    private(set) var setAsideName: String?
+    @Tracked private var gameAssignments: [String: VPadGameAssignment] = [:]
+    @Tracked private(set) var setAsideName: String?
     // Set when an unreadable file could not be moved aside, so nothing writes over it.
-    private(set) var readOnly = false
-    @ObservationIgnored private var writeError: Error?
+    @Tracked private(set) var readOnly = false
+    private var writeError: Error?
 
     init(
         libraryURL: URL? = nil,

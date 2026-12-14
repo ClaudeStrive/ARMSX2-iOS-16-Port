@@ -50,6 +50,7 @@ private struct StoragePaths: Sendable {
 }
 
 private struct StorageExternalGamesAlertCommandListener: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let controllerInput: MenuControllerInputRouter
     let onCommand: (MenuControllerCommand) -> Void
 
@@ -58,7 +59,7 @@ private struct StorageExternalGamesAlertCommandListener: View {
             .frame(width: 0, height: 0)
             .allowsHitTesting(false)
             .accessibilityHidden(true)
-            .onChange(of: controllerInput.latestEvent) { _, event in
+            .onChangeCompat(of: controllerInput.latestEvent) { _, event in
                 guard let event,
                       event.captureOwner
                         == MenuControllerNavigationCaptureOwner
@@ -264,6 +265,7 @@ private enum StorageCleaner {
 }
 
 struct StorageSettingsView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @State private var settings = SettingsStore.shared
     @State private var externalLibrary = ExternalGameLibrary.shared
     @State private var report = StorageReport()
@@ -435,10 +437,10 @@ struct StorageSettingsView: View {
             externalLibrary.reload()
             await refreshReport()
         }
-        .onChange(of: externalActionMessage) { _, _ in
+        .onChangeCompat(of: externalActionMessage) { _, _ in
             updateExternalGamesAlertCapture()
         }
-        .onChange(of: controllerInput?.hasConnectedController) { _, _ in
+        .onChangeCompat(of: controllerInput?.hasConnectedController) { _, _ in
             updateExternalGamesAlertCapture()
         }
         .onDisappear {

@@ -4,6 +4,7 @@
 import SwiftUI
 
 struct RuntimeControllerSkinPicker: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let serial: String
     let identity: PadLayoutGameIdentity?
     let currentSkinID: String

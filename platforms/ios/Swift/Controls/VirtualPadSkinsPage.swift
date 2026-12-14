@@ -6,6 +6,7 @@ import UIKit
 import UniformTypeIdentifiers
 
 struct VirtualPadSkinsPage: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @State private var settings = SettingsStore.shared
     @State private var layoutPresets = PadLayoutPresetStore.shared
     @State private var skinLibrary = VPadSkinLibraryStore.shared

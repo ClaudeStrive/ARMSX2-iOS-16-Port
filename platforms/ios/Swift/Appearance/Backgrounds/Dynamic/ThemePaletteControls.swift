@@ -6,6 +6,7 @@ import SwiftUI
 // MARK: - ThemePaletteControls
 
 struct ThemePaletteControls: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @Binding var target: ThemePaletteTarget
     @Binding var sharedPalette: ThemePalette
     @Binding var sharedCustomColor: SavedPaletteColor?

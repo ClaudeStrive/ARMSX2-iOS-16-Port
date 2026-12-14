@@ -5,6 +5,7 @@ import SwiftUI
 
 /// Master's original touch-first grid card.
 struct GameLibraryTouchGridCard: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let game: ISOEntry
     let running: Bool
     let stopping: Bool
@@ -168,6 +169,7 @@ struct GameLibraryTouchGridCard: View {
 }
 
 struct GameLibraryControllerGridCard: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let game: ISOEntry
     let running: Bool
     let stopping: Bool
@@ -398,6 +400,7 @@ extension GameLibraryCardStyle {
 }
 
 struct GameLibraryFavoriteButton: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let game: ISOEntry
     let style: GameLibraryCardStyle
     let favoriteBounce: Int
@@ -444,6 +447,7 @@ struct GameLibraryFavoriteButton: View {
 }
 
 struct GameLibraryCoverThumbnail: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let game: ISOEntry
     let style: GameLibraryCardStyle
     let width: CGFloat

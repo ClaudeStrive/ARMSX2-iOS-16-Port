@@ -124,6 +124,7 @@ extension View {
 }
 
 private struct OrbitKeysGlassSurfaceModifier: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let tint: Color?
     let interactive: Bool
     let cornerRadius: CGFloat
@@ -147,6 +148,7 @@ private struct OrbitKeysGlassSurfaceModifier: ViewModifier {
 }
 
 private struct OrbitKeysGlassStyleModifier<Surface: Shape>: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let surface: Surface
     let clearGlassLevel: Double
     let clearFillOpacity: Double
@@ -181,6 +183,7 @@ private struct OrbitKeysGlassStyleModifier<Surface: Shape>: ViewModifier {
 }
 
 private struct OrbitKeysThemeSurfaceModifier: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let usesLegacyTheme: Bool
     let clearGlassLevel: Double
     let cornerRadius: CGFloat
@@ -212,6 +215,7 @@ private struct OrbitKeysThemeSurfaceModifier: ViewModifier {
 }
 
 private struct OrbitKeysKeySurfaceModifier: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let usesLegacyTheme: Bool
     let clearGlassLevel: Double
     let cornerRadius: CGFloat
@@ -275,6 +279,7 @@ struct OrbitKeysTriangleShape: Shape {
 }
 
 struct OrbitKeysFaceGlyph: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let face: OrbitKeysFaceButton
     var color: Color? = nil
 

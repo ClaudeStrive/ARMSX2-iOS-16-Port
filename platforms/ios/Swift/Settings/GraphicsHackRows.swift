@@ -20,6 +20,7 @@ func claiming<T: Equatable>(_ key: String, _ value: Binding<T>) -> Binding<T> {
 /// One line under a row when what the game is running isn't what the row says, plus
 /// the way back to the database value once the player has claimed it.
 struct GraphicsHackNote: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let key: String
     let shown: Int
     @State private var settings = SettingsStore.shared

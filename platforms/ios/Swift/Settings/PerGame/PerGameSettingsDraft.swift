@@ -4,8 +4,7 @@
 import SwiftUI
 
 @MainActor
-@Observable
-final class PerGameSettingsDraft {
+final class PerGameSettingsDraft: ObservationShimObject {
     private static let useGlobalSentinel = -1
     private static let upscaleUseGlobalSentinel: Float = -1.0
     private static let aspectUseGlobalSentinel = ""
@@ -42,101 +41,101 @@ final class PerGameSettingsDraft {
     let targetISO: String?
     let settings = SettingsStore.shared
 
-    var upscaleMultiplier: Float
-    var aspectRatio: String
-    var textureFiltering: Int
+    @Tracked var upscaleMultiplier: Float
+    @Tracked var aspectRatio: String
+    @Tracked var textureFiltering: Int
     /// Tri-state: useGlobalSentinel, 0 off, 1 on. Was a Bool, which had no room to say "inherit".
-    var hardwareMipmapping: Int
-    var blendingAccuracy: Int
-    var interlaceMode: Int
-    var trilinearFiltering: Int
-    var halfPixelOffset: Int
-    var roundSprite: Int
-    var alignSprite: Int
-    var mergeSprite: Int
-    var wildArmsOffset: Int
-    var textureOffsetX: Int
-    var textureOffsetY: Int
-    var skipDrawStart: Int
-    var skipDrawEnd: Int
-    var volumePercent: Int
-    var padLayoutIdentity: PadLayoutGameIdentity?
-    var eeCoreType: Int
-    var eeCycleRate: Int
-    var eeCycleSkip: Int
-    var fastBoot: Int
-    var hasGameSettingsIdentity: Bool
-    var enableGameFixes: Int
-    var enableGameDBHardwareFixes: Int
+    @Tracked var hardwareMipmapping: Int
+    @Tracked var blendingAccuracy: Int
+    @Tracked var interlaceMode: Int
+    @Tracked var trilinearFiltering: Int
+    @Tracked var halfPixelOffset: Int
+    @Tracked var roundSprite: Int
+    @Tracked var alignSprite: Int
+    @Tracked var mergeSprite: Int
+    @Tracked var wildArmsOffset: Int
+    @Tracked var textureOffsetX: Int
+    @Tracked var textureOffsetY: Int
+    @Tracked var skipDrawStart: Int
+    @Tracked var skipDrawEnd: Int
+    @Tracked var volumePercent: Int
+    @Tracked var padLayoutIdentity: PadLayoutGameIdentity?
+    @Tracked var eeCoreType: Int
+    @Tracked var eeCycleRate: Int
+    @Tracked var eeCycleSkip: Int
+    @Tracked var fastBoot: Int
+    @Tracked var hasGameSettingsIdentity: Bool
+    @Tracked var enableGameFixes: Int
+    @Tracked var enableGameDBHardwareFixes: Int
     // -1 is the same as all games.
-    var perGameFixes: [String: Int]
-    var perGameAAT: Int
-    var perGameAA1: Int
-    var perGameTextureInsideRt: Int
-    var perGameDisableDepth: Int
-    var perGameRenderer: Int
-    var perGameFXAA: Int
-    var perGameUpscaler: Int
-    var perGameMetalFXQuality: Int
-    var perGameShadeBoost: Int
-    var perGameTVShader: Int
-    var perGameCASMode: Int
-    var perGameMaxAnisotropy: Int
-    var perGameCASSharpness: Int
-    var perGamePCRTCOffsets: Int
-    var perGameIntegerScaling: Int
-    var perGameSkipDupFrames: Int
-    var perGamePCRTCOverscan: Int
-    var perGamePCRTCAntiBlur: Int
-    var perGameDisableInterlaceOffset: Int
-    var perGameWidescreen: Int
-    var perGameNoInterlace: Int
-    var perGameShadeBoostBrightness: Int
-    var perGameShadeBoostContrast: Int
-    var perGameShadeBoostSaturation: Int
-    var perGameShadeBoostGamma: Int
-    var perGameShaderChain: Int
-    var perGameShaderPresetRef: String
-    var perGameDithering: Int
-    var perGameFastForwardVolume: Int
-    var perGameIOP: Int
-    var perGameVU0: Int
-    var perGameVU1: Int
+    @Tracked var perGameFixes: [String: Int]
+    @Tracked var perGameAAT: Int
+    @Tracked var perGameAA1: Int
+    @Tracked var perGameTextureInsideRt: Int
+    @Tracked var perGameDisableDepth: Int
+    @Tracked var perGameRenderer: Int
+    @Tracked var perGameFXAA: Int
+    @Tracked var perGameUpscaler: Int
+    @Tracked var perGameMetalFXQuality: Int
+    @Tracked var perGameShadeBoost: Int
+    @Tracked var perGameTVShader: Int
+    @Tracked var perGameCASMode: Int
+    @Tracked var perGameMaxAnisotropy: Int
+    @Tracked var perGameCASSharpness: Int
+    @Tracked var perGamePCRTCOffsets: Int
+    @Tracked var perGameIntegerScaling: Int
+    @Tracked var perGameSkipDupFrames: Int
+    @Tracked var perGamePCRTCOverscan: Int
+    @Tracked var perGamePCRTCAntiBlur: Int
+    @Tracked var perGameDisableInterlaceOffset: Int
+    @Tracked var perGameWidescreen: Int
+    @Tracked var perGameNoInterlace: Int
+    @Tracked var perGameShadeBoostBrightness: Int
+    @Tracked var perGameShadeBoostContrast: Int
+    @Tracked var perGameShadeBoostSaturation: Int
+    @Tracked var perGameShadeBoostGamma: Int
+    @Tracked var perGameShaderChain: Int
+    @Tracked var perGameShaderPresetRef: String
+    @Tracked var perGameDithering: Int
+    @Tracked var perGameFastForwardVolume: Int
+    @Tracked var perGameIOP: Int
+    @Tracked var perGameVU0: Int
+    @Tracked var perGameVU1: Int
     // -1 same as all games, else SettingsOptions.threadChoice.
-    var perGameVU1Thread: Int
-    var perGameGSSplit: Int
-    var perGameEEFpuRound: Int
-    var perGameVU0Round: Int
-    var perGameVU1Round: Int
-    var perGameEEClamp: Int
-    var perGameVUClamp: Int
-    var perGameHWDownloadMode: Int
-    var perGameCPUCLUT: Int
-    var perGameGPUTargetCLUT: Int
-    var perGameVsyncQueue: Int
-    var perGameLoadTextureReplacements: Int
-    var perGameLoadTextureReplacementsAsync: Int
-    var perGamePrecacheTextureReplacements: Int
-    var perGameSyncToHostRefresh: Int
-    var perGameBufferMS: Int
-    var perGameOutputLatencyMS: Int
-    var perGameFramePacingPreset: Int
-    var perGameFrameLimiter: Int
-    var perGameTargetFPS: Float
-    var statusMessage: String?
-    var savedFingerprint: Int = 0
-    var shaderParameterPreviewSequence: UInt64 = 0
+    @Tracked var perGameVU1Thread: Int
+    @Tracked var perGameGSSplit: Int
+    @Tracked var perGameEEFpuRound: Int
+    @Tracked var perGameVU0Round: Int
+    @Tracked var perGameVU1Round: Int
+    @Tracked var perGameEEClamp: Int
+    @Tracked var perGameVUClamp: Int
+    @Tracked var perGameHWDownloadMode: Int
+    @Tracked var perGameCPUCLUT: Int
+    @Tracked var perGameGPUTargetCLUT: Int
+    @Tracked var perGameVsyncQueue: Int
+    @Tracked var perGameLoadTextureReplacements: Int
+    @Tracked var perGameLoadTextureReplacementsAsync: Int
+    @Tracked var perGamePrecacheTextureReplacements: Int
+    @Tracked var perGameSyncToHostRefresh: Int
+    @Tracked var perGameBufferMS: Int
+    @Tracked var perGameOutputLatencyMS: Int
+    @Tracked var perGameFramePacingPreset: Int
+    @Tracked var perGameFrameLimiter: Int
+    @Tracked var perGameTargetFPS: Float
+    @Tracked var statusMessage: String?
+    @Tracked var savedFingerprint: Int = 0
+    @Tracked var shaderParameterPreviewSequence: UInt64 = 0
     let globalRAEnabled: Bool
     let globalRAHardcore: Bool
-    var raEnabledOverride: Int
-    var raHardcoreOverride: Int
+    @Tracked var raEnabledOverride: Int
+    @Tracked var raHardcoreOverride: Int
     // The Virtual Pad page writes these at once, so Save leaves them alone.
-    var stickInversion: [String: Int]
-    var pressureModifierPercent: Int
+    @Tracked var stickInversion: [String: Int]
+    @Tracked var pressureModifierPercent: Int
     /// What the file was last given, and every setting that differed from it since the panel
     /// opened. A preview puts the old file back, so Save writes all of those again.
-    var lastWrittenValues: [String: AnyHashable] = [:]
-    var touchedOverrides: Set<String> = []
+    @Tracked var lastWrittenValues: [String: AnyHashable] = [:]
+    @Tracked var touchedOverrides: Set<String> = []
 
     init(
         game: ISOEntry,

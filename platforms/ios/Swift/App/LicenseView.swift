@@ -37,6 +37,7 @@ private let licenses: [LicenseEntry] = [
 ]
 
 struct LicenseView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @Environment(\.uiAccentColour) private var accentColour
 
     var body: some View {

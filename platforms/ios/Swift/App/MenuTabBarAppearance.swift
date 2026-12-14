@@ -2,42 +2,40 @@
 // SPDX-License-Identifier: GPL-3.0+
 
 import SwiftUI
-import Observation
 
 @MainActor
-@Observable
-final class MenuTabBarAppearance {
+final class MenuTabBarAppearance: ObservationShimObject {
     static let shared = MenuTabBarAppearance()
-    @ObservationIgnored private let defaults = UserDefaults.standard
+    private let defaults = UserDefaults.standard
 
-    var portraitBottomNavigationTabBarHeight: Double {
+    @Tracked var portraitBottomNavigationTabBarHeight: Double {
         didSet { defaults.set(portraitBottomNavigationTabBarHeight, forKey: "ARMSX2iOSPortraitBottomNavigationTabBarHeight") }
     }
-    var landscapeBottomNavigationTabBarHeight: Double {
+    @Tracked var landscapeBottomNavigationTabBarHeight: Double {
         didSet { defaults.set(landscapeBottomNavigationTabBarHeight, forKey: "ARMSX2iOSLandscapeBottomNavigationTabBarHeight") }
     }
-    var portraitBottomNavigationTabBarIconScale: Double {
+    @Tracked var portraitBottomNavigationTabBarIconScale: Double {
         didSet { defaults.set(portraitBottomNavigationTabBarIconScale, forKey: "ARMSX2iOSPortraitBottomNavigationTabBarIconScale") }
     }
-    var landscapeBottomNavigationTabBarIconScale: Double {
+    @Tracked var landscapeBottomNavigationTabBarIconScale: Double {
         didSet { defaults.set(landscapeBottomNavigationTabBarIconScale, forKey: "ARMSX2iOSLandscapeBottomNavigationTabBarIconScale") }
     }
-    var portraitBottomNavigationTabBarLabelScale: Double {
+    @Tracked var portraitBottomNavigationTabBarLabelScale: Double {
         didSet { defaults.set(portraitBottomNavigationTabBarLabelScale, forKey: "ARMSX2iOSPortraitBottomNavigationTabBarLabelScale") }
     }
-    var landscapeBottomNavigationTabBarLabelScale: Double {
+    @Tracked var landscapeBottomNavigationTabBarLabelScale: Double {
         didSet { defaults.set(landscapeBottomNavigationTabBarLabelScale, forKey: "ARMSX2iOSLandscapeBottomNavigationTabBarLabelScale") }
     }
-    var portraitBottomNavigationTabBarClearance: Double {
+    @Tracked var portraitBottomNavigationTabBarClearance: Double {
         didSet { defaults.set(portraitBottomNavigationTabBarClearance, forKey: "ARMSX2iOSPortraitBottomNavigationTabBarClearance") }
     }
-    var landscapeBottomNavigationTabBarClearance: Double {
+    @Tracked var landscapeBottomNavigationTabBarClearance: Double {
         didSet { defaults.set(landscapeBottomNavigationTabBarClearance, forKey: "ARMSX2iOSLandscapeBottomNavigationTabBarClearance") }
     }
-    var portraitBottomNavigationTabBarShowsLabels: Int {
+    @Tracked var portraitBottomNavigationTabBarShowsLabels: Int {
         didSet { defaults.set(portraitBottomNavigationTabBarShowsLabels, forKey: "ARMSX2iOSPortraitBottomNavigationTabBarShowsLabels") }
     }
-    var landscapeBottomNavigationTabBarShowsLabels: Int {
+    @Tracked var landscapeBottomNavigationTabBarShowsLabels: Int {
         didSet { defaults.set(landscapeBottomNavigationTabBarShowsLabels, forKey: "ARMSX2iOSLandscapeBottomNavigationTabBarShowsLabels") }
     }
 

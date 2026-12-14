@@ -64,8 +64,7 @@ enum PerGameControllerColumn: String {
 }
 
 @MainActor
-@Observable
-final class PerGameSettingsControllerCoordinator {
+final class PerGameSettingsControllerCoordinator: ObservationShimObject {
     static let closeControllerTargetID = "per-game.footer.close"
     static let saveControllerTargetID = "per-game.footer.save"
     static let detailBackControllerTargetID = "per-game.detail.back"
@@ -75,13 +74,13 @@ final class PerGameSettingsControllerCoordinator {
     let settings = SettingsStore.shared
     let layoutPresets = PadLayoutPresetStore.shared
     let skinLibrary = VPadSkinLibraryStore.shared
-    var textureControllerTargets: [String] = []
-    var showResetAllConfirmation = false
-    var showDiscardConfirmation = false
-    var showFramePacingResetConfirmation = false
-    var openCategory: PerGameSettingsCategory = .general
-    var selectedControllerDetail: PerGameSettingsCategory?
-    var shaderWorkspaceControllerTargetOrder: [String] = []
+    @Tracked var textureControllerTargets: [String] = []
+    @Tracked var showResetAllConfirmation = false
+    @Tracked var showDiscardConfirmation = false
+    @Tracked var showFramePacingResetConfirmation = false
+    @Tracked var openCategory: PerGameSettingsCategory = .general
+    @Tracked var selectedControllerDetail: PerGameSettingsCategory?
+    @Tracked var shaderWorkspaceControllerTargetOrder: [String] = []
 
     init(
         draft: PerGameSettingsDraft,
@@ -168,7 +167,7 @@ final class PerGameSettingsControllerCoordinator {
     /// Per-Game Settings is visually a vertical content column followed by a
     /// two-button horizontal footer. Declare that geometry semantically so the
     /// linear fallback cannot reinterpret Close/Save as another vertical row.
-    var perGameControllerDirectionalLinks:
+    @Tracked var perGameControllerDirectionalLinks:
         [ControllerAccessibilityDirectionalLink] {
         let contentOrder = activePerGameContentOrder
         let entryTarget = contentOrder.first ?? Self.closeControllerTargetID

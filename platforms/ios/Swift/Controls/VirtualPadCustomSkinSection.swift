@@ -4,6 +4,7 @@
 import SwiftUI
 
 struct VirtualPadCustomSkinSection: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @Binding var showSkinImporter: Bool
     @Binding var skinPendingRename: VPadSkinDescriptor?
     @Binding var skinRenameDraft: String

@@ -5,80 +5,79 @@ import Foundation
 
 extension SettingsStore {
     @MainActor
-    @Observable
-    final class DynamicThumbsticks {
+    final class DynamicThumbsticks: ObservationShimObject {
         private static let section = "ARMSX2iOS/DynamicThumbsticks"
 
-        var legacyThumbsticks: Bool { didSet { setBool("LegacyThumbsticks", legacyThumbsticks) } }
-        var dynamicThumbsticks: Bool { didSet { setBool("DynamicThumbsticks", dynamicThumbsticks) } }
-        var swipeCamera: Bool { didSet { setBool("SwipeCamera", swipeCamera) } }
-        var gyroscopeCamera: Bool { didSet { setBool("GyroscopeCamera", gyroscopeCamera) } }
+        @Tracked var legacyThumbsticks: Bool { didSet { setBool("LegacyThumbsticks", legacyThumbsticks) } }
+        @Tracked var dynamicThumbsticks: Bool { didSet { setBool("DynamicThumbsticks", dynamicThumbsticks) } }
+        @Tracked var swipeCamera: Bool { didSet { setBool("SwipeCamera", swipeCamera) } }
+        @Tracked var gyroscopeCamera: Bool { didSet { setBool("GyroscopeCamera", gyroscopeCamera) } }
 
-        var movementSensitivity: Double { didSet { setDouble("MovementSensitivity", movementSensitivity) } }
-        var lookSensitivity: Double { didSet { setDouble("LookSensitivity", lookSensitivity) } }
-        var swipeSensitivity: Double { didSet { setDouble("SwipeSensitivity", swipeSensitivity) } }
-        var swipeHorizontalSensitivity: Double {
+        @Tracked var movementSensitivity: Double { didSet { setDouble("MovementSensitivity", movementSensitivity) } }
+        @Tracked var lookSensitivity: Double { didSet { setDouble("LookSensitivity", lookSensitivity) } }
+        @Tracked var swipeSensitivity: Double { didSet { setDouble("SwipeSensitivity", swipeSensitivity) } }
+        @Tracked var swipeHorizontalSensitivity: Double {
             didSet { setDouble("SwipeHorizontalSensitivity", swipeHorizontalSensitivity) }
         }
-        var swipeVerticalSensitivity: Double {
+        @Tracked var swipeVerticalSensitivity: Double {
             didSet { setDouble("SwipeVerticalSensitivity", swipeVerticalSensitivity) }
         }
-        var swipeSensitivityWhileAimingEnabled: Bool {
+        @Tracked var swipeSensitivityWhileAimingEnabled: Bool {
             didSet { setBool("SwipeSensitivityWhileAimingEnabled", swipeSensitivityWhileAimingEnabled) }
         }
-        var swipeSensitivityWhileAiming: Double {
+        @Tracked var swipeSensitivityWhileAiming: Double {
             didSet { setDouble("SwipeSensitivityWhileAiming", swipeSensitivityWhileAiming) }
         }
-        var swipeHorizontalSensitivityWhileAiming: Double {
+        @Tracked var swipeHorizontalSensitivityWhileAiming: Double {
             didSet { setDouble("SwipeHorizontalSensitivityWhileAiming", swipeHorizontalSensitivityWhileAiming) }
         }
-        var swipeVerticalSensitivityWhileAiming: Double {
+        @Tracked var swipeVerticalSensitivityWhileAiming: Double {
             didSet { setDouble("SwipeVerticalSensitivityWhileAiming", swipeVerticalSensitivityWhileAiming) }
         }
-        var swipeSensitivityWhileNotAimingEnabled: Bool {
+        @Tracked var swipeSensitivityWhileNotAimingEnabled: Bool {
             didSet { setBool("SwipeSensitivityWhileNotAimingEnabled", swipeSensitivityWhileNotAimingEnabled) }
         }
-        var swipeSensitivityWhileNotAiming: Double {
+        @Tracked var swipeSensitivityWhileNotAiming: Double {
             didSet { setDouble("SwipeSensitivityWhileNotAiming", swipeSensitivityWhileNotAiming) }
         }
-        var swipeHorizontalSensitivityWhileNotAiming: Double {
+        @Tracked var swipeHorizontalSensitivityWhileNotAiming: Double {
             didSet { setDouble("SwipeHorizontalSensitivityWhileNotAiming", swipeHorizontalSensitivityWhileNotAiming) }
         }
-        var swipeVerticalSensitivityWhileNotAiming: Double {
+        @Tracked var swipeVerticalSensitivityWhileNotAiming: Double {
             didSet { setDouble("SwipeVerticalSensitivityWhileNotAiming", swipeVerticalSensitivityWhileNotAiming) }
         }
-        var gyroSensitivity: Double { didSet { setDouble("GyroSensitivity", gyroSensitivity) } }
-        var gyroAcceleration: Double { didSet { setDouble("GyroAcceleration", gyroAcceleration) } }
-        var gyroSmoothing: Double { didSet { setDouble("GyroSmoothing", gyroSmoothing) } }
-        var gyroDeadZone: Double { didSet { setDouble("GyroDeadZone", gyroDeadZone) } }
-        var gyroMaximumRate: Double { didSet { setDouble("GyroMaximumRate", gyroMaximumRate) } }
-        var invertGyroHorizontal: Bool { didSet { setBool("InvertGyroHorizontal", invertGyroHorizontal) } }
-        var invertGyroVertical: Bool { didSet { setBool("InvertGyroVertical", invertGyroVertical) } }
+        @Tracked var gyroSensitivity: Double { didSet { setDouble("GyroSensitivity", gyroSensitivity) } }
+        @Tracked var gyroAcceleration: Double { didSet { setDouble("GyroAcceleration", gyroAcceleration) } }
+        @Tracked var gyroSmoothing: Double { didSet { setDouble("GyroSmoothing", gyroSmoothing) } }
+        @Tracked var gyroDeadZone: Double { didSet { setDouble("GyroDeadZone", gyroDeadZone) } }
+        @Tracked var gyroMaximumRate: Double { didSet { setDouble("GyroMaximumRate", gyroMaximumRate) } }
+        @Tracked var invertGyroHorizontal: Bool { didSet { setBool("InvertGyroHorizontal", invertGyroHorizontal) } }
+        @Tracked var invertGyroVertical: Bool { didSet { setBool("InvertGyroVertical", invertGyroVertical) } }
 
-        var thumbstickRadius: Double { didSet { setDouble("ThumbstickRadius", thumbstickRadius) } }
-        var leftThumbstickAreaScale: Double {
+        @Tracked var thumbstickRadius: Double { didSet { setDouble("ThumbstickRadius", thumbstickRadius) } }
+        @Tracked var leftThumbstickAreaScale: Double {
             didSet { setDouble("LeftThumbstickAreaScale", leftThumbstickAreaScale) }
         }
-        var rightThumbstickAreaScale: Double {
+        @Tracked var rightThumbstickAreaScale: Double {
             didSet { setDouble("RightThumbstickAreaScale", rightThumbstickAreaScale) }
         }
-        var deadZone: Double { didSet { setDouble("DeadZone", deadZone) } }
-        var leftInstantDeadzoneEnabled: Bool {
+        @Tracked var deadZone: Double { didSet { setDouble("DeadZone", deadZone) } }
+        @Tracked var leftInstantDeadzoneEnabled: Bool {
             didSet { setBool("LeftInstantDeadzoneEnabled", leftInstantDeadzoneEnabled) }
         }
-        var leftNegativeDeadzone: Double {
+        @Tracked var leftNegativeDeadzone: Double {
             didSet { setDouble("LeftNegativeDeadzone", leftNegativeDeadzone) }
         }
-        var rightInstantDeadzoneEnabled: Bool {
+        @Tracked var rightInstantDeadzoneEnabled: Bool {
             didSet { setBool("RightInstantDeadzoneEnabled", rightInstantDeadzoneEnabled) }
         }
-        var rightNegativeDeadzone: Double {
+        @Tracked var rightNegativeDeadzone: Double {
             didSet { setDouble("RightNegativeDeadzone", rightNegativeDeadzone) }
         }
-        var convertSwipeToDynamicJoystick: Bool {
+        @Tracked var convertSwipeToDynamicJoystick: Bool {
             didSet { setBool("ConvertSwipeToDynamicJoystick", convertSwipeToDynamicJoystick) }
         }
-        var convertIntoDynamicThumbstickThreshold: Double {
+        @Tracked var convertIntoDynamicThumbstickThreshold: Double {
             didSet {
                 setDouble(
                     "ConvertIntoDynamicThumbstickThreshold",
@@ -86,60 +85,60 @@ extension SettingsStore {
                 )
             }
         }
-        var pullingBackDistance: Double {
+        @Tracked var pullingBackDistance: Double {
             didSet { setDouble("PullingBackDistance", pullingBackDistance) }
         }
-        var thumbstickOpacity: Double { didSet { setDouble("ThumbstickOpacity", thumbstickOpacity) } }
-        var baseOpacity: Double { didSet { setDouble("BaseOpacity", baseOpacity) } }
-        var trailOpacity: Double { didSet { setDouble("TrailOpacity", trailOpacity) } }
-        var activationHaptics: Bool { didSet { setBool("ActivationHaptics", activationHaptics) } }
+        @Tracked var thumbstickOpacity: Double { didSet { setDouble("ThumbstickOpacity", thumbstickOpacity) } }
+        @Tracked var baseOpacity: Double { didSet { setDouble("BaseOpacity", baseOpacity) } }
+        @Tracked var trailOpacity: Double { didSet { setDouble("TrailOpacity", trailOpacity) } }
+        @Tracked var activationHaptics: Bool { didSet { setBool("ActivationHaptics", activationHaptics) } }
 
-        var leftThumbstickActionsEnabled: Bool { didSet { setBool("LeftThumbstickActionsEnabled", leftThumbstickActionsEnabled) } }
-        var rightThumbstickActionsEnabled: Bool { didSet { setBool("DynamicThumbstickActionsEnabled", rightThumbstickActionsEnabled) } }
-        var holdAimWhileSwipe: Bool { didSet { setBool("HoldAimWhileSwipe", holdAimWhileSwipe) } }
-        var doubleTapToHoldAim: Bool { didSet { setBool("DoubleTapToHoldAim", doubleTapToHoldAim) } }
-        var singleTapActionOnNonAimMode: Bool {
+        @Tracked var leftThumbstickActionsEnabled: Bool { didSet { setBool("LeftThumbstickActionsEnabled", leftThumbstickActionsEnabled) } }
+        @Tracked var rightThumbstickActionsEnabled: Bool { didSet { setBool("DynamicThumbstickActionsEnabled", rightThumbstickActionsEnabled) } }
+        @Tracked var holdAimWhileSwipe: Bool { didSet { setBool("HoldAimWhileSwipe", holdAimWhileSwipe) } }
+        @Tracked var doubleTapToHoldAim: Bool { didSet { setBool("DoubleTapToHoldAim", doubleTapToHoldAim) } }
+        @Tracked var singleTapActionOnNonAimMode: Bool {
             didSet { setBool("SingleTapActionOnNonAimMode", singleTapActionOnNonAimMode) }
         }
-        var actionsOnNonAimMode: Bool { didSet { setBool("ActionsOnNonAimMode", actionsOnNonAimMode) } }
-        var tapToFire: Bool { didSet { setBool("TapToFire", tapToFire) } }
-        var rapidTapFireEnabled: Bool { didSet { setBool("RapidTapFireEnabled", rapidTapFireEnabled) } }
-        var releaseFireWhenTouchEnds: Bool { didSet { setBool("ReleaseFireWhenTouchEnds", releaseFireWhenTouchEnds) } }
-        var extendFireWhileDragging: Bool { didSet { setBool("ExtendFireWhileDragging", extendFireWhileDragging) } }
-        var aimReleaseDelay: Double { didSet { setDouble("AimReleaseDelay", aimReleaseDelay) } }
-        var doubleTapWindow: Double { didSet { setDouble("DoubleTapWindow", doubleTapWindow) } }
-        var tapMaximumDuration: Double { didSet { setDouble("TapMaximumDuration", tapMaximumDuration) } }
-        var tapTravelTolerance: Double { didSet { setDouble("TapTravelTolerance", tapTravelTolerance) } }
-        var rapidTapWindow: Double { didSet { setDouble("RapidTapWindow", rapidTapWindow) } }
-        var rapidTapActivationCount: Int { didSet { setInt("RapidTapActivationCount", rapidTapActivationCount) } }
-        var fireReleaseDelay: Double { didSet { setDouble("FireReleaseDelay", fireReleaseDelay) } }
-        var automaticFireInterval: Double { didSet { setDouble("AutomaticFireInterval", automaticFireInterval) } }
-        var dynamicCrosshairEnabled: Bool { didSet { setBool("DynamicCrosshairEnabled", dynamicCrosshairEnabled) } }
-        var showCrosshairWhileHoldingSwipe: Bool {
+        @Tracked var actionsOnNonAimMode: Bool { didSet { setBool("ActionsOnNonAimMode", actionsOnNonAimMode) } }
+        @Tracked var tapToFire: Bool { didSet { setBool("TapToFire", tapToFire) } }
+        @Tracked var rapidTapFireEnabled: Bool { didSet { setBool("RapidTapFireEnabled", rapidTapFireEnabled) } }
+        @Tracked var releaseFireWhenTouchEnds: Bool { didSet { setBool("ReleaseFireWhenTouchEnds", releaseFireWhenTouchEnds) } }
+        @Tracked var extendFireWhileDragging: Bool { didSet { setBool("ExtendFireWhileDragging", extendFireWhileDragging) } }
+        @Tracked var aimReleaseDelay: Double { didSet { setDouble("AimReleaseDelay", aimReleaseDelay) } }
+        @Tracked var doubleTapWindow: Double { didSet { setDouble("DoubleTapWindow", doubleTapWindow) } }
+        @Tracked var tapMaximumDuration: Double { didSet { setDouble("TapMaximumDuration", tapMaximumDuration) } }
+        @Tracked var tapTravelTolerance: Double { didSet { setDouble("TapTravelTolerance", tapTravelTolerance) } }
+        @Tracked var rapidTapWindow: Double { didSet { setDouble("RapidTapWindow", rapidTapWindow) } }
+        @Tracked var rapidTapActivationCount: Int { didSet { setInt("RapidTapActivationCount", rapidTapActivationCount) } }
+        @Tracked var fireReleaseDelay: Double { didSet { setDouble("FireReleaseDelay", fireReleaseDelay) } }
+        @Tracked var automaticFireInterval: Double { didSet { setDouble("AutomaticFireInterval", automaticFireInterval) } }
+        @Tracked var dynamicCrosshairEnabled: Bool { didSet { setBool("DynamicCrosshairEnabled", dynamicCrosshairEnabled) } }
+        @Tracked var showCrosshairWhileHoldingSwipe: Bool {
             didSet { setBool("ShowCrosshairWhileHoldingSwipe", showCrosshairWhileHoldingSwipe) }
         }
-        var swipeCrosshairHideDelay: Double {
+        @Tracked var swipeCrosshairHideDelay: Double {
             didSet { setDouble("SwipeCrosshairHideDelay", swipeCrosshairHideDelay) }
         }
-        var triggerButtonWhenUnholdingSwipe: Int {
+        @Tracked var triggerButtonWhenUnholdingSwipe: Int {
             didSet { setInt("TriggerButtonWhenUnholdingSwipe", triggerButtonWhenUnholdingSwipe) }
         }
-        var dynamicCrosshairSize: Double { didSet { setDouble("DynamicCrosshairSize", dynamicCrosshairSize) } }
-        var dynamicCrosshairOpacity: Double {
+        @Tracked var dynamicCrosshairSize: Double { didSet { setDouble("DynamicCrosshairSize", dynamicCrosshairSize) } }
+        @Tracked var dynamicCrosshairOpacity: Double {
             didSet { setDouble("DynamicCrosshairOpacity", dynamicCrosshairOpacity) }
         }
-        var dynamicCrosshairType: DynamicCrosshairType {
+        @Tracked var dynamicCrosshairType: DynamicCrosshairType {
             didSet { setInt("DynamicCrosshairType", dynamicCrosshairType.rawValue) }
         }
-        var dynamicCrosshairAnimation: DynamicCrosshairAnimation {
+        @Tracked var dynamicCrosshairAnimation: DynamicCrosshairAnimation {
             didSet { setInt("DynamicCrosshairAnimation", dynamicCrosshairAnimation.rawValue) }
         }
-        var leftAimButton: VirtualPadActionButton { didSet { setInt("LeftAimButton", leftAimButton.rawValue) } }
-        var leftFireButton: VirtualPadActionButton { didSet { setInt("LeftFireButton", leftFireButton.rawValue) } }
-        var leftHoldFireButton: VirtualPadActionButton { didSet { setInt("LeftHoldFireButton", leftHoldFireButton.rawValue) } }
-        var rightAimButton: VirtualPadActionButton { didSet { setInt("AimButton", rightAimButton.rawValue) } }
-        var rightFireButton: VirtualPadActionButton { didSet { setInt("FireButton", rightFireButton.rawValue) } }
-        var rightHoldFireButton: VirtualPadActionButton { didSet { setInt("HoldFireButton", rightHoldFireButton.rawValue) } }
+        @Tracked var leftAimButton: VirtualPadActionButton { didSet { setInt("LeftAimButton", leftAimButton.rawValue) } }
+        @Tracked var leftFireButton: VirtualPadActionButton { didSet { setInt("LeftFireButton", leftFireButton.rawValue) } }
+        @Tracked var leftHoldFireButton: VirtualPadActionButton { didSet { setInt("LeftHoldFireButton", leftHoldFireButton.rawValue) } }
+        @Tracked var rightAimButton: VirtualPadActionButton { didSet { setInt("AimButton", rightAimButton.rawValue) } }
+        @Tracked var rightFireButton: VirtualPadActionButton { didSet { setInt("FireButton", rightFireButton.rawValue) } }
+        @Tracked var rightHoldFireButton: VirtualPadActionButton { didSet { setInt("HoldFireButton", rightHoldFireButton.rawValue) } }
 
         init() {
             legacyThumbsticks = Self.bool("LegacyThumbsticks", default: true)

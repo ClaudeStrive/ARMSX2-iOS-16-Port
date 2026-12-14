@@ -10,6 +10,7 @@ import UIKit
 /// ownership of their own drags.
 @MainActor
 struct NativeMenuTabSwipeRecognizer: UIViewRepresentable {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let isEnabled: Bool
     let onSwipe: (CGFloat) -> Void
 

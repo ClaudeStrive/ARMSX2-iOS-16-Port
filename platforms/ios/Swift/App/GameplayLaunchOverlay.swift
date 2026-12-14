@@ -7,6 +7,7 @@ import SwiftUI
 /// menu tree is dismantled underneath it. The cover and text scale with the
 /// glass geometry, then the complete surface fades into the live Metal view.
 struct GameplayLaunchOverlay: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let transition: GameplayLaunchTransition
     let onBeginAudioFade: (TimeInterval) -> Void
     let onRevealGameplay: () -> Void
@@ -102,6 +103,7 @@ struct GameplayLaunchOverlay: View {
 }
 
 struct FluidGameplayLaunchCard: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let transition: GameplayLaunchTransition
     var showsUnselectedFavoriteIndicator = false
 

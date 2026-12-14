@@ -4,6 +4,7 @@
 import SwiftUI
 
 struct GameLibraryListLayout: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let library: GameLibraryModel
     let controller: GameLibraryControllerCoordinator
     let style: GameLibraryCardStyle
@@ -184,6 +185,7 @@ struct GameLibraryListLayout: View {
 }
 
 struct GameLibraryGridLayout: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let library: GameLibraryModel
     let controller: GameLibraryControllerCoordinator
     let style: GameLibraryCardStyle
@@ -391,6 +393,7 @@ struct GameLibraryGridLayout: View {
 }
 
 struct GameLibraryEmptyLayout: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let controller: GameLibraryControllerCoordinator
     let containerSize: CGSize
     let controllerInput: MenuControllerInputRouter?
@@ -454,6 +457,7 @@ struct GameLibraryEmptyLayout: View {
 }
 
 struct GameLibraryEmptyState: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let controller: GameLibraryControllerCoordinator
     let controllerInput: MenuControllerInputRouter?
 
@@ -520,6 +524,7 @@ struct GameLibraryEmptyState: View {
 }
 
 struct GameLibraryTouchLongPressLayer: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let library: GameLibraryModel
     let controller: GameLibraryControllerCoordinator
 
@@ -538,6 +543,7 @@ struct GameLibraryTouchLongPressLayer: View {
 }
 
 private struct GameLibraryScrollPhaseModifier: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let activity: GameLibraryActivityState
 
     @ViewBuilder
@@ -561,6 +567,7 @@ extension View {
 }
 
 private struct GameLibraryListTopEdgeEffectModifier: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @ViewBuilder
     func body(content: Content) -> some View {
         if #available(iOS 26.0, *) {

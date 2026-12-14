@@ -6,6 +6,7 @@ import UIKit
 
 @MainActor
 struct SafeAreaProtectedMenuTabContent<Content: View>: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @Environment(\.layoutDirection) private var layoutDirection
     @State private var safeAreaInsets = KeyWindowSafeArea.horizontalInsets()
     let appliesLegacyLandscapeInsets: Bool
@@ -45,7 +46,7 @@ struct SafeAreaProtectedMenuTabContent<Content: View>: View {
                 .padding(.leading, layoutDirection == .rightToLeft ? insets.right : insets.left)
                 .padding(.trailing, layoutDirection == .rightToLeft ? insets.left : insets.right)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .onChange(of: geometry.size) { _, _ in
+                .onChangeCompat(of: geometry.size) { _, _ in
                     safeAreaInsets = KeyWindowSafeArea.horizontalInsets()
                 }
         }

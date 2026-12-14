@@ -6,6 +6,7 @@ import SwiftUI
 import Combine
 
 struct AccessibilityHUDMirror: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @State private var battery: Int = -1
     @State private var thermalState: String = "Nominal"
     @State private var ramGB: Double = 0.0

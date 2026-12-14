@@ -6,6 +6,7 @@ import SwiftUI
 import UIKit
 
 struct BootSplashView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     private static let hardTimeout: UInt64 = 6_000_000_000
     nonisolated static let stopPlaybackForAudioHandoff = Notification.Name(
         "ARMSX2iOSBootSplashStopPlaybackForAudioHandoff"
@@ -75,6 +76,7 @@ struct BootSplashView: View {
 }
 
 private struct BootSplashPlayerView: UIViewRepresentable {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let shouldPlay: Bool
     let onPlaybackStarted: () -> Void
     let onFinished: () -> Void

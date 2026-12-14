@@ -17,6 +17,7 @@ private enum AudioFilePickerDestination {
 }
 
 struct MenuSoundsSettingsView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @State private var settings = SettingsStore.shared
     @State private var audioPack = MenuAudioPackManager.shared
     @Environment(\.menuControllerInputRouter) private var controllerInput
@@ -58,7 +59,7 @@ struct MenuSoundsSettingsView: View {
             message: audioPackMessage?.detail ?? "",
             actions: [.ok]
         )
-        .onChange(of: audioPackMessage?.id) { _, messageID in
+        .onChangeCompat(of: audioPackMessage?.id) { _, messageID in
             guard messageID != nil else { return }
             MenuAudioPackManager.shared.playEvent(.uiToast)
             controllerInput?.playTouchHaptics(.contextMenu)

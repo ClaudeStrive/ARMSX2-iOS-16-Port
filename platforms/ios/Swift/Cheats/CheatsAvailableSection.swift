@@ -4,6 +4,7 @@
 import SwiftUI
 
 struct CheatsAvailableSection: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let controllerInput: MenuControllerInputRouter?
     let controllerTarget: CheatsPatchesManagerView.ControllerTarget
     let onDownload: (_ asCheat: Bool) -> Void

@@ -4,6 +4,7 @@
 import SwiftUI
 
 struct AppearanceInterfaceSections: View, AppearanceSettingsEditing {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @State private var settings = SettingsStore.shared
 
     var body: some View {
@@ -43,6 +44,7 @@ struct AppearanceInterfaceSections: View, AppearanceSettingsEditing {
 }
 
 struct AppearanceNavigationModeSections: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @State private var frameRates = UIFrameRateSettings.shared
 
     var body: some View {

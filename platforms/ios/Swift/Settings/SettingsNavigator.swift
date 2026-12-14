@@ -4,14 +4,13 @@
 import SwiftUI
 
 @MainActor
-@Observable
-final class SettingsNavigator {
+final class SettingsNavigator: ObservationShimObject {
     static let shared = SettingsNavigator()
 
     /// The row a page scrolls to and lights up.
-    private(set) var target: String?
-    @ObservationIgnored private var clearTask: Task<Void, Never>?
-    @ObservationIgnored private var focusedInfo: (owner: UUID, title: String, text: String)?
+    @Tracked private(set) var target: String?
+    private var clearTask: Task<Void, Never>?
+    private var focusedInfo: (owner: UUID, title: String, text: String)?
 
     func jump(to row: String) {
         target = row

@@ -16,9 +16,8 @@ struct RetroAchievementsToast: Equatable {
 /// the only view which observes this object, so holding Left/Right no longer invalidates Metal,
 /// virtual-pad, Quick Menu, and overlay layout on every repeated percentage step.
 @MainActor
-@Observable
-final class PerGameLivePreviewToastState {
-    private(set) var status: PerGameLivePreviewStatus?
+final class PerGameLivePreviewToastState: ObservationShimObject {
+    @Tracked private(set) var status: PerGameLivePreviewStatus?
 
     func present(_ next: PerGameLivePreviewStatus) {
         guard status?.value != next.value else { return }
@@ -36,6 +35,7 @@ final class PerGameLivePreviewToastState {
 }
 
 struct GameScreenStatusToastOverlay: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let livePreview: PerGameLivePreviewToastState?
     @ObservedObject var fallback: TransientBannerController<String>
     let bottomPadding: CGFloat
@@ -68,6 +68,7 @@ struct GameScreenStatusToastOverlay: View {
 /// consumed here, rather than being delivered to either gameplay or the
 /// invisible Per-Game Settings graph, and requests restoration of the editor.
 struct PerGameLivePreviewExitOverlay: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let controllerInput: MenuControllerInputRouter?
     let stopsWithCircle: Bool
     let onExit: () -> Void
@@ -119,7 +120,7 @@ struct PerGameLivePreviewExitOverlay: View {
                 priority: 1_000
             )
         }
-        .onChange(of: controllerInput?.latestEvent) { _, event in
+        .onChangeCompat(of: controllerInput?.latestEvent) { _, event in
             guard let event,
                   event.captureOwner
                     == MenuControllerNavigationCaptureOwner

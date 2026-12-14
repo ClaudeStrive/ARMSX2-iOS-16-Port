@@ -20,6 +20,7 @@ private extension View {
 }
 
 struct SettingsRootView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let resetToRootRequest: Int
     let onNavigationPathActivityChanged: (Bool) -> Void
     let controllerInput: MenuControllerInputRouter?
@@ -155,7 +156,7 @@ struct SettingsRootView: View {
         .scrollDisabled(false)
         .scrollBounceBehavior(.always)
         .scrollDismissesKeyboard(.immediately)
-        .onChange(of: searchQuery) { _, query in
+        .onChangeCompat(of: searchQuery) { _, query in
             searchResults = SettingsSearch.results(for: query)
         }
         .environment(\.openSettingsPane, openPane)
@@ -233,7 +234,7 @@ struct SettingsRootView: View {
                 .controllerNavigation(covered: navigationPath.last != pane)
         }
         }
-        .onChange(of: resetToRootRequest) { _, _ in
+        .onChangeCompat(of: resetToRootRequest) { _, _ in
             guard !navigationPath.isEmpty else { return }
             var transaction = Transaction(animation: nil)
             transaction.disablesAnimations = true
@@ -241,7 +242,7 @@ struct SettingsRootView: View {
                 navigationPath.removeAll()
             }
         }
-        .onChange(of: navigationPath) { previousPath, currentPath in
+        .onChangeCompat(of: navigationPath) { previousPath, currentPath in
             // Read from the route: the List can drop its focused probe before the session sees
             // the scope change, which could leave Language remembered instead of the pane.
             if previousPath.isEmpty, let selectedPane = currentPath.first {

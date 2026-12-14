@@ -7,6 +7,7 @@ import UIKit
 
 @MainActor
 struct OrbitKeysKeyboardView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let title: String
     let game: ISOEntry?
     let onCommit: (String) -> Void
@@ -149,7 +150,7 @@ struct OrbitKeysKeyboardView: View {
         .preferredColorScheme(.dark)
         .tint(accentColour)
         .onAppear(perform: openKeyboard)
-        .onChange(of: model.isKeyboardVisible, handleVisibilityChange)
+        .onChangeCompat(of: model.isKeyboardVisible, handleVisibilityChange)
         .onDisappear(perform: releaseResources)
         .accessibilityElement(children: .contain)
         .accessibilityLabel(title)

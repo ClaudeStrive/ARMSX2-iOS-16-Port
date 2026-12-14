@@ -7,6 +7,7 @@ import SwiftUI
 // MARK: - DynamicBackgroundSettingsControls
 
 struct DynamicBackgroundSettingsControls: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @Binding var particleSettings: DynamicParticleSettings
     @Binding var isPlayStation3XMBPresetExplicit: Bool
     let dynamicBackground: DynamicBackgroundStyle
@@ -18,7 +19,7 @@ struct DynamicBackgroundSettingsControls: View {
     var body: some View {
         settingsContent
             .onAppear(perform: expandCurrentBackgroundSettings)
-            .onChange(of: dynamicBackground) { _, _ in
+            .onChangeCompat(of: dynamicBackground) { _, _ in
                 expandCurrentBackgroundSettings()
             }
     }

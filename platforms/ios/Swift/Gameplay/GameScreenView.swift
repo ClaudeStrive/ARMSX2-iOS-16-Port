@@ -4,7 +4,6 @@
 import SwiftUI
 import UIKit
 import GameController
-import Observation
 
 private struct GameScreenSizePreferenceKey: PreferenceKey {
     static let defaultValue: CGSize = .zero
@@ -14,6 +13,7 @@ private struct GameScreenSizePreferenceKey: PreferenceKey {
 }
 
 struct GameScreenView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let showsGameplayControllerShortcutHelp: Bool
 
     init(showsGameplayControllerShortcutHelp: Bool) {
@@ -177,7 +177,7 @@ struct GameScreenView: View {
             }
             .preference(key: GameScreenSizePreferenceKey.self, value: screen)
             // Off the safe region, not the preference: the status bar moves one, not the other.
-            .onChange(of: geo.size) { _, _ in syncFullscreenStateFromWindow() }
+            .onChangeCompat(of: geo.size) { _, _ in syncFullscreenStateFromWindow() }
         }
         // Gameplay must not move when an overlay raises a keyboard.
         .ignoresSafeArea(.keyboard)
@@ -251,7 +251,7 @@ struct GameScreenView: View {
             leaveGameplaySystemChromeMode()
         }
         // VM pause follows `overlayRoute` alone: any route but `.hidden` keeps it paused.
-        .onChange(of: overlay.overlayRoute) { _, route in
+        .onChangeCompat(of: overlay.overlayRoute) { _, route in
             if route == .hidden { (overlay.pauseMenuChild, overlay.pauseCardFoldMemory) = (nil, nil) }
             if route == .paused {
                 // Child dismissal and background re-entry reach the card without an open action.
@@ -261,11 +261,11 @@ struct GameScreenView: View {
             updateRuntimeControllerMenuOwnership()
             overlay.scheduleInactiveQuickMenuResourceRelease(for: route, reduceMotion: reduceMotion)
         }
-        .onChange(of: shortcuts.operationActive) { _, _ in
+        .onChangeCompat(of: shortcuts.operationActive) { _, _ in
             overlay.updateRuntimeOverlayPause()
             updateRuntimeControllerMenuOwnership()
         }
-        .onChange(of: controllerInput?.latestQuickPauseRequest) { _, request in
+        .onChangeCompat(of: controllerInput?.latestQuickPauseRequest) { _, request in
             guard request != nil,
                   overlay.overlayRoute == .hidden,
                   !shortcuts.operationActive else { return }
@@ -275,7 +275,7 @@ struct GameScreenView: View {
             refreshRuntimeMenuState()
             overlay.overlayRoute = .paused
         }
-        .onChange(of: controllerInput?.latestEmulationShortcutRequest) { _, request in
+        .onChangeCompat(of: controllerInput?.latestEmulationShortcutRequest) { _, request in
             guard let request, overlay.overlayRoute == .hidden else { return }
             shortcuts.handleEmulationControllerShortcut(request.shortcut)
         }
@@ -292,31 +292,31 @@ struct GameScreenView: View {
             }
             wasBackgrounded = false
         }
-        .onChange(of: fullScreen) { _, isEnabled in
+        .onChangeCompat(of: fullScreen) { _, isEnabled in
             applyFullscreenState(isEnabled)
         }
-        .onChange(of: session.gameplayLaunchTransition?.id) { previous, current in
+        .onChangeCompat(of: session.gameplayLaunchTransition?.id) { previous, current in
             // Keep system chrome still until the launch card's transition has faded away.
             guard previous != nil, current == nil else { return }
             applyFullscreenState(fullScreen)
         }
-        .onChange(of: settings.appearance.hideGameplayStatusBar) { _, _ in
+        .onChangeCompat(of: settings.appearance.hideGameplayStatusBar) { _, _ in
             updateGameplayStatusBar(forFullscreen: fullScreen)
         }
-        .onChange(of: settings.controller.hideMenuButton) { _, isHidden in
+        .onChangeCompat(of: settings.controller.hideMenuButton) { _, isHidden in
             if menuButtonHidden != isHidden {
                 menuButtonHidden = isHidden
             }
             cancelMenuButtonReveal()
         }
-        .onChange(of: settings.emulationOnlyModeEnabled) { _, isEnabled in
+        .onChangeCompat(of: settings.emulationOnlyModeEnabled) { _, isEnabled in
             if isEnabled {
                 enterEmulationOnlyModeIfReady()
             } else {
                 session.cancelEmulationOnlyTransition()
             }
         }
-        .onChange(of: session.emulationOnlyStartupReady) { _, isReady in
+        .onChangeCompat(of: session.emulationOnlyStartupReady) { _, isReady in
             if isReady {
                 enterEmulationOnlyModeIfReady()
             }
@@ -632,10 +632,10 @@ struct GameScreenView: View {
                 .transition(.move(edge: .top).combined(with: .opacity))
             }
         }
-        .onChange(of: saveStateUndo.item?.id) { _, id in
+        .onChangeCompat(of: saveStateUndo.item?.id) { _, id in
             controllerInput?.saveStateUndoPending = id != nil
         }
-        .onChange(of: controllerInput?.saveStateUndoRequest) { _, _ in
+        .onChangeCompat(of: controllerInput?.saveStateUndoRequest) { _, _ in
             shortcuts.undoSaveStateAction()
         }
         .task(id: session.emulationSessionID) {

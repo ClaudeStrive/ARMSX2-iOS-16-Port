@@ -4,9 +4,10 @@
 import SwiftUI
 
 struct PerGameCategoryDetail: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let category: PerGameSettingsCategory
     let draft: PerGameSettingsDraft
-    @Bindable var controller: PerGameSettingsControllerCoordinator
+    @ObservedObject var controller: PerGameSettingsControllerCoordinator
     @Binding var showPadLayoutEditor: Bool
     @Binding var showCheatsManager: Bool
     @Binding var shaderPresetRequest: ShaderPresetBrowserRequest?

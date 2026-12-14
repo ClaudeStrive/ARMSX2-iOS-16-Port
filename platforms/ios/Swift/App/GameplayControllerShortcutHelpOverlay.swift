@@ -7,6 +7,7 @@ import SwiftUI
 /// GameScreenView inserts this beneath its Quick Menu; RootView uses the same
 /// view only when Emulation-Only Mode replaces the complete gameplay hierarchy.
 struct GameplayControllerShortcutHelpOverlay: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let settings: SettingsStore
     let controllerInput: MenuControllerInputRouter?
     /// Clear glass reads as part of the game; under the pause card it needs the card's frost.

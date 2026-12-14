@@ -10,8 +10,7 @@ struct FolderScanResult {
 }
 
 @MainActor
-@Observable
-final class InitialContentBootstrap {
+final class InitialContentBootstrap: ObservationShimObject {
     static let shared = InitialContentBootstrap()
     nonisolated static let didChangeNotification = Notification.Name("ARMSX2iOSInitialContentDidChange")
 
@@ -20,8 +19,8 @@ final class InitialContentBootstrap {
     private static let logoImportDateKey = "ARMSX2iOSFolderLogoImportDate"
     private static let audioPackImportDateKey = "ARMSX2iOSFolderAudioPackImportDate"
 
-    private(set) var selectedFolderName: String?
-    private(set) var isRunning = false
+    @Tracked private(set) var selectedFolderName: String?
+    @Tracked private(set) var isRunning = false
 
     var hasSelectedFolder: Bool {
         UserDefaults.standard.data(forKey: Self.bookmarkKey) != nil

@@ -58,54 +58,53 @@ private enum EmulationOnlyNativeReleaseFlag {
 }
 
 @MainActor
-@Observable
-final class GameSession {
+final class GameSession: ObservationShimObject {
     static let shared = GameSession()
 
-    var runningGameName: String? = nil
-    private(set) var vmShutdownPending = false
-    var bootDisclaimerMessage: String?
-    var bootDisclaimerTitle = "BIOS"
-    var pendingJITGameBoot: PendingJITGameBoot?
-    var pendingRestartGame: String?
-    private(set) var automaticGameStartupPending: Bool
-    @ObservationIgnored private var automaticGameStartupStarted = false
-    var gameplayLaunchTransition: GameplayLaunchTransition?
-    var gameplayLaunchControlsVisible = true
-    var gameplayLaunchBackgroundVisible = false
+    @Tracked var runningGameName: String? = nil
+    @Tracked private(set) var vmShutdownPending = false
+    @Tracked var bootDisclaimerMessage: String?
+    @Tracked var bootDisclaimerTitle = "BIOS"
+    @Tracked var pendingJITGameBoot: PendingJITGameBoot?
+    @Tracked var pendingRestartGame: String?
+    @Tracked private(set) var automaticGameStartupPending: Bool
+    private var automaticGameStartupStarted = false
+    @Tracked var gameplayLaunchTransition: GameplayLaunchTransition?
+    @Tracked var gameplayLaunchControlsVisible = true
+    @Tracked var gameplayLaunchBackgroundVisible = false
     /// Serial supplied by the library before the VM has published its CRC.
     /// This lets gameplay resolve a serial-scoped automatic pad assignment on
     /// its very first SwiftUI frame instead of briefly drawing Global Default.
-    private(set) var gameplayPadSerial: String?
+    @Tracked private(set) var gameplayPadSerial: String?
     /// Library-resolved identity available before the VM publishes its own
     /// settings identity. This prevents the first virtual-pad frame from
     /// falling back to the default layout.
-    private(set) var gameplayPadIdentity: PadLayoutGameIdentity?
+    @Tracked private(set) var gameplayPadIdentity: PadLayoutGameIdentity?
     /// Changes only when a new VM boot begins. The root gameplay overlay uses
     /// this identity to show startup guidance once per emulation session,
     /// rather than every time GameScreenView remounts after visiting the menu.
-    private(set) var emulationSessionID: UUID? {
+    @Tracked private(set) var emulationSessionID: UUID? {
         didSet {
             userVirtualPadVisible = true
             runtimeShortcutSpeedPercent = nil
         }
     }
     /// The pad toggle and the speed shortcut outlive GameScreenView, which the menu unmounts.
-    var userVirtualPadVisible = true
-    var runtimeShortcutSpeedPercent: Int?
-    var isEmulationOnlyMode: Bool = false
-    var emulationOnlyPresentation = EmulationOnlyPresentation.minimal
-    private(set) var emulationOnlyStartupReady: Bool = false
-    private var emulationOnlyTransitionTask: Task<Void, Never>?
-    private var emulationOnlyActivationInFlight = false
-    private var pendingEmulationOnlyPresentation: EmulationOnlyPresentation?
+    @Tracked var userVirtualPadVisible = true
+    @Tracked var runtimeShortcutSpeedPercent: Int?
+    @Tracked var isEmulationOnlyMode: Bool = false
+    @Tracked var emulationOnlyPresentation = EmulationOnlyPresentation.minimal
+    @Tracked private(set) var emulationOnlyStartupReady: Bool = false
+    @Tracked private var emulationOnlyTransitionTask: Task<Void, Never>?
+    @Tracked private var emulationOnlyActivationInFlight = false
+    @Tracked private var pendingEmulationOnlyPresentation: EmulationOnlyPresentation?
 
-    @ObservationIgnored private var pendingBootAction: (() -> Void)?
-    @ObservationIgnored private var leaveSave = 0
-    @ObservationIgnored private var shutdownObserver: NSObjectProtocol?
+    private var pendingBootAction: (() -> Void)?
+    private var leaveSave = 0
+    private var shutdownObserver: NSObjectProtocol?
 
-    @ObservationIgnored private var autoBootObserver: NSObjectProtocol?
-    @ObservationIgnored private var emulationOnlyStartupReadyObserver: NSObjectProtocol?
+    private var autoBootObserver: NSObjectProtocol?
+    private var emulationOnlyStartupReadyObserver: NSObjectProtocol?
 
     private var currentScreen: AppState.Screen {
         get { AppState.shared.currentScreen }

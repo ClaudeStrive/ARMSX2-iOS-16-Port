@@ -6,6 +6,7 @@ import UniformTypeIdentifiers
 import UIKit
 
 struct ImportDocumentPicker: UIViewControllerRepresentable {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let allowedContentTypes: [UTType]
     let allowsMultipleSelection: Bool
     let asCopy: Bool

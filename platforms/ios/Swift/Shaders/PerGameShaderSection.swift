@@ -10,6 +10,7 @@ private struct PerGameShaderCatalogRequest: Identifiable {
 /// Three states, not the global section's two: Same, Off, and a preset of this game's own.
 /// The preset row is a Button and not a link, because the wide panel has no navigation stack.
 struct PerGameShaderSection: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let enabled: Bool
     @Binding var chain: Int
     @Binding var presetRef: String

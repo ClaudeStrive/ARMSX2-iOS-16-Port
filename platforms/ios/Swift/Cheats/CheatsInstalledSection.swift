@@ -4,6 +4,7 @@
 import SwiftUI
 
 struct CheatsInstalledSection: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let controllerInput: MenuControllerInputRouter?
     let controllerTarget: CheatsPatchesManagerView.ControllerTarget
     @Binding var pendingRemoval: InstalledFileRemoval?

@@ -4,6 +4,7 @@
 import SwiftUI
 
 struct SettingsForm<Content: View>: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     private let order: [String]
     private let content: () -> Content
     private var navigator: SettingsNavigator { .shared }
@@ -43,6 +44,7 @@ struct SettingsForm<Content: View>: View {
 
 /// Rows that belong together, with an optional title above them.
 struct SettingsGroup<Content: View>: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     private let title: String?
     private let note: String?
     private let content: () -> Content
@@ -71,6 +73,7 @@ struct SettingsGroup<Content: View>: View {
 }
 
 struct SettingsGroupTitle: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     private let title: String
     @Environment(\.uiContentTextColour) private var colour
 
@@ -85,6 +88,7 @@ struct SettingsGroupTitle: View {
 }
 
 struct SettingsNote: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     private let text: String
     private let warning: Bool
 
@@ -105,6 +109,7 @@ struct SettingsNote: View {
 
 @available(iOS 26.0, *)
 private struct SettingsRowGlass: UIViewRepresentable {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let isClear: Bool
 
     // UIKit glass, because the page's GlassEffectContainer would melt SwiftUI glass rows together.
@@ -127,6 +132,7 @@ private struct SettingsRowGlass: UIViewRepresentable {
 }
 
 struct SettingsCardBackground: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     /// Keeps small text above 4.5:1 on a dark row, even over a white background.
     static let quietText = 0.82
     static let rowSpacing: CGFloat = 10
@@ -162,6 +168,7 @@ struct SettingsCardBackground: View {
 }
 
 private struct SettingsRowBackground: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let rowID: String?
     let isPlain: Bool
     let isCapturing: Bool
@@ -210,6 +217,7 @@ extension View {
 }
 
 private struct SettingsCardRows: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @Environment(\.usesPerGamePanelRows) private var usesPanelRows
 

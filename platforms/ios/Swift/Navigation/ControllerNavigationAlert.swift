@@ -27,6 +27,7 @@ struct ControllerNavigationAlertDetail: Identifiable {
 }
 
 private struct ControllerNavigationAlertDetailRow: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let detail: ControllerNavigationAlertDetail
     let isSelected: Bool
     let secondaryContentColour: Color
@@ -146,6 +147,7 @@ private struct ControllerNavigationAlertDetailRow: View {
 }
 
 private struct ControllerNavigationAlertDetailFocusModifier: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let detail: ControllerNavigationAlertDetail
 
     @ViewBuilder
@@ -168,6 +170,7 @@ private struct ControllerNavigationAlertDetailFocusModifier: ViewModifier {
 /// A stable controller-first confirmation surface. Unlike a system alert, its
 /// selected row remains visible while the D-pad moves between actions.
 struct ControllerNavigationAlert: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let title: String
     var titleColour: Color? = nil
     var contentColour: Color? = nil

@@ -11,6 +11,7 @@ struct ReportSheetRequest: Identifiable, Equatable {
 }
 
 struct ReportSheet: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let request: ReportSheetRequest
     var onClose: (() -> Void)? = nil
     // Owned here so the presenting closure never reads it.

@@ -6,6 +6,7 @@ import AVKit
 import ImageIO
 
 struct BackgroundContainerView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @State private var settings = SettingsStore.shared
     @State private var gameCoverThemePreview = GameCoverThemePreviewStore.shared
     let size: CGSize
@@ -152,6 +153,7 @@ struct BackgroundContainerView: View {
 /// image can be much larger than the display, so ImageIO downsamples it before
 /// UIKit and SwiftUI retain the decoded pixels.
 private struct StaticLibraryBackgroundImageView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let url: URL
     let fitMode: BackgroundFitMode
     let size: CGSize

@@ -4,6 +4,7 @@
 import SwiftUI
 
 struct LandscapeCommandBar: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let settings: SettingsStore
     let gameTitle: String?
     let stopControllerNavigationID: String
@@ -87,6 +88,7 @@ struct LandscapeCommandBar: View {
 }
 
 struct QuickMenuFooter: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let settings: SettingsStore
     let compact: Bool
     let stopControllerNavigationID: String
@@ -195,6 +197,7 @@ private extension View {
 }
 
 private struct QuickMenuStopButton: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let controllerNavigationID: String
     let accessibilityLabel: String
     let compact: Bool

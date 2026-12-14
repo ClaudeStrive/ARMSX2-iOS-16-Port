@@ -4,6 +4,7 @@
 import SwiftUI
 
 struct TexturePackPage: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let pack: TextureCatalogPack
     let model: TextureCatalogModel
     let controllerInput: MenuControllerInputRouter?

@@ -12,6 +12,7 @@ enum PlayStationRibbonSizing {
 }
 
 struct PlayStation3SplinesBackground: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let theme: DynamicBackgroundTheme
     let ribbonSizing: PlayStationRibbonSizing
     @Environment(\.uiFrameRateConfiguration) private var frameRates

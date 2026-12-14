@@ -42,6 +42,7 @@ private struct ControllerNavigationResolvedOrbTarget: Equatable {
 /// the same presentation-level model: a new 0.34-second anchor transition starts
 /// from the field's currently displayed position instead of creating a new field.
 private struct ControllerNavigationMovingOrbOverlay: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let target: ControllerNavigationResolvedOrbTarget?
     let controllerInput: MenuControllerInputRouter?
 
@@ -84,7 +85,7 @@ private struct ControllerNavigationMovingOrbOverlay: View {
         .onAppear {
             updateDisplayedTarget(target)
         }
-        .onChange(of: target) { _, next in
+        .onChangeCompat(of: target) { _, next in
             updateDisplayedTarget(next)
         }
         .onDisappear {
@@ -131,6 +132,7 @@ private struct ControllerNavigationMovingOrbOverlay: View {
 }
 
 private struct ControllerNavigationOrbTargetModifier: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let id: String
     let isActive: Bool
     let isEnabled: Bool
@@ -170,6 +172,7 @@ private struct ControllerNavigationOrbTargetModifier: ViewModifier {
 }
 
 private struct ControllerNavigationOrbOverlayHostModifier: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let controllerInput: MenuControllerInputRouter?
 
     func body(content: Content) -> some View {

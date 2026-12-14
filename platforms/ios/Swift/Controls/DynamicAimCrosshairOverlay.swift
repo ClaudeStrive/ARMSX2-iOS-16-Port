@@ -4,6 +4,7 @@
 import SwiftUI
 
 struct DynamicAimCrosshairOverlay: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let settings: SettingsStore.DynamicThumbsticks
     let leftRuntime: DynamicCrosshairRuntimeState
     let rightRuntime: DynamicCrosshairRuntimeState
@@ -41,6 +42,7 @@ struct DynamicAimCrosshairOverlay: View {
 }
 
 private struct DynamicAimCrosshairView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let type: DynamicCrosshairType
     let animation: DynamicCrosshairAnimation
     let configuredSize: CGFloat

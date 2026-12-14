@@ -20,6 +20,7 @@ private struct ThemePresetFocusAnimation: CustomAnimation {
 }
 
 struct MenuThemePresetShortcutOverlay: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let controllerInput: MenuControllerInputRouter
     let isEnabled: Bool
 
@@ -119,7 +120,7 @@ struct MenuThemePresetShortcutOverlay: View {
         .allowsHitTesting(pendingChange != nil)
         .accessibilityElement(children: .combine)
         .animation(focusAnimation, value: presentation)
-        .onChange(of: controllerInput.latestThemePresetRequest) { _, request in
+        .onChangeCompat(of: controllerInput.latestThemePresetRequest) { _, request in
             guard let request, isEnabled, controllerInput.canChangeMainMenuTheme else { return }
             let selections = themeGallery.orderedSelections
             let current = themeGallery.currentSelection(for: settings.appearance)
@@ -149,7 +150,7 @@ struct MenuThemePresetShortcutOverlay: View {
             )
             controllerInput.playFeedback(.contextMenu)
         }
-        .onChange(of: controllerInput.latestEvent) { _, event in
+        .onChangeCompat(of: controllerInput.latestEvent) { _, event in
             guard let event,
                   event.captureOwner
                     == MenuControllerNavigationCaptureOwner.themePresetShortcut,
@@ -164,7 +165,7 @@ struct MenuThemePresetShortcutOverlay: View {
                 presentation = nil
             } catch { }
         }
-        .onChange(of: isEnabled) { _, enabled in
+        .onChangeCompat(of: isEnabled) { _, enabled in
             if !enabled {
                 presentation = nil
                 cancelPendingChange(playsFeedback: false)

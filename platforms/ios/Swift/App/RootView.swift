@@ -6,6 +6,7 @@ import UIKit
 import GameController
 
 private struct RootControllerAlertCommandListener: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let controllerInput: MenuControllerInputRouter
     let onCommand: (MenuControllerCommand) -> Void
 
@@ -14,7 +15,7 @@ private struct RootControllerAlertCommandListener: View {
             .frame(width: 0, height: 0)
             .allowsHitTesting(false)
             .accessibilityHidden(true)
-            .onChange(of: controllerInput.latestEvent) { _, event in
+            .onChangeCompat(of: controllerInput.latestEvent) { _, event in
                 guard let event,
                       event.captureOwner
                         == MenuControllerNavigationCaptureOwner.rootAlert else {
@@ -29,6 +30,7 @@ private struct RootControllerAlertCommandListener: View {
 /// while a prompt is up and never becomes key, so controller events still reach
 /// the main window's event host.
 private struct RootAlertWindow: UIViewRepresentable {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let content: AnyView?
 
     func makeUIView(context: Context) -> RootAlertWindowAnchor {
@@ -100,6 +102,7 @@ private enum RootControllerAlertKind: Equatable {
 }
 
 struct RootView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @State private var appState = AppState.shared
     @State private var session = GameSession.shared
     @State private var settings = SettingsStore.shared
@@ -323,7 +326,7 @@ struct RootView: View {
             scheduleGameplayControllerHelpIfReady: scheduleGameplayControllerHelpIfReady,
             handleMenuScreenActiveChange: handleMenuScreenActiveChange
         ))
-        .onChange(of: activeControllerAlertKind, initial: true) { previous, kind in
+        .onChangeCompat(of: activeControllerAlertKind, initial: true) { previous, kind in
             rootControllerAlertSelection = 0
             updateRootAlertNavigationCapture(isPresented: kind != nil)
             guard let kind, kind != previous else { return }
@@ -338,7 +341,7 @@ struct RootView: View {
                 MenuAudioPackManager.shared.playEvent(.uiToast)
             }
         }
-        .onChange(
+        .onChangeCompat(
             of: session.pendingJITGameBoot != nil,
             initial: true
         ) { _, isPresented in

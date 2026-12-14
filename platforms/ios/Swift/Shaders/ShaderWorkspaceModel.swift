@@ -19,16 +19,15 @@ struct ShaderWorkspaceHost {
 }
 
 @MainActor
-@Observable
-final class ShaderWorkspaceModel {
-    var workspaceLayers: [ShaderWorkspaceLayerConfiguration] = []
-    var hiddenLayerIDs = Set<String>()
-    var expandedLayerIDs = Set<String>()
-    var expandedPassIDs = Set<String>()
-    var layerScrollRequest: ShaderLayerScrollRequest?
-    var layerScrollSequence = 0
-    @ObservationIgnored private let settings = SettingsStore.shared
-    @ObservationIgnored private var host: ShaderWorkspaceHost?
+final class ShaderWorkspaceModel: ObservationShimObject {
+    @Tracked var workspaceLayers: [ShaderWorkspaceLayerConfiguration] = []
+    @Tracked var hiddenLayerIDs = Set<String>()
+    @Tracked var expandedLayerIDs = Set<String>()
+    @Tracked var expandedPassIDs = Set<String>()
+    @Tracked var layerScrollRequest: ShaderLayerScrollRequest?
+    @Tracked var layerScrollSequence = 0
+    private let settings = SettingsStore.shared
+    private var host: ShaderWorkspaceHost?
 
     private var enabled: Bool {
         get { host?.enabled ?? false }

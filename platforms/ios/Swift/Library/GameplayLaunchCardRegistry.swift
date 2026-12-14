@@ -60,6 +60,7 @@ final class GameplayLaunchCardRegistry {
 
 @MainActor
 struct GameplayLaunchCardRegistrationView: UIViewRepresentable {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let gameID: String
     let registry: GameplayLaunchCardRegistry
 

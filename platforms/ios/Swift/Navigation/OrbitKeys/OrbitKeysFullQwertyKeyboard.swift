@@ -235,6 +235,7 @@ enum OrbitKeysFullQwertyLayout {
 }
 
 struct OrbitKeysFullQwerty: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @ObservedObject var model: OrbitKeysModel
     let compact: Bool
     /// Above 0 the keys split into two panels this far apart.
@@ -581,6 +582,7 @@ private struct OrbitKeysFullQwertyKeyboardMetrics {
 }
 
 private struct OrbitKeysFullQwertyKeyButton: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let key: OrbitKeysFullQwertyKey
     let accent: Color
     let isSelected: Bool
@@ -635,7 +637,7 @@ private struct OrbitKeysFullQwertyKeyButton: View {
                 .buttonStyle(.plain)
             }
         }
-        .onChange(of: feedbackTrigger) { _, newValue in
+        .onChangeCompat(of: feedbackTrigger) { _, newValue in
             guard newValue > 0 else { return }
             pulse()
         }

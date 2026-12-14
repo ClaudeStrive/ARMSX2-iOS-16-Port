@@ -165,6 +165,7 @@ struct UIAccentIconLabelStyle: LabelStyle {
 }
 
 private struct UICriticalForegroundStyleModifier: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @Environment(\.uiCriticalTextColour) private var criticalTextColour
 
     func body(content: Content) -> some View {
@@ -181,6 +182,7 @@ extension View {
 }
 
 private struct UISecondaryForegroundStyleModifier: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let color: Color?
 
     func body(content: Content) -> some View {

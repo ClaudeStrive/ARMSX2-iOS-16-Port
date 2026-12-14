@@ -4,6 +4,7 @@
 import SwiftUI
 
 private struct ControllerAccessibilityTargetOrderModifier: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let navigationIDs: [String]
     let links: [ControllerAccessibilityDirectionalLink]
     @Environment(\.controllerAccessibilityNavigationSession) private var session
@@ -13,15 +14,15 @@ private struct ControllerAccessibilityTargetOrderModifier: ViewModifier {
     func body(content: Content) -> some View {
         content
             .onAppear { publishOrderIfActive() }
-            .onChange(of: navigationIDs) { _, value in
+            .onChangeCompat(of: navigationIDs) { _, value in
                 if isActive, !isSuppressed, session?.ownerDeclaresOrder != true {
                     session?.setDeclaredOrder(value)
                     session?.setPageDirectionalLinks(links)
                 }
             }
-            .onChange(of: isActive) { _, _ in publishOrderIfActive() }
-            .onChange(of: isSuppressed) { _, _ in publishOrderIfActive() }
-            .onChange(of: session?.scopeRevision) { _, _ in publishOrderIfActive() }
+            .onChangeCompat(of: isActive) { _, _ in publishOrderIfActive() }
+            .onChangeCompat(of: isSuppressed) { _, _ in publishOrderIfActive() }
+            .onChangeCompat(of: session?.scopeRevision) { _, _ in publishOrderIfActive() }
     }
 
     private func publishOrderIfActive() {
@@ -34,6 +35,7 @@ private struct ControllerAccessibilityTargetOrderModifier: ViewModifier {
 }
 
 private struct ControllerAccessibilityTargetIDModifier: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let navigationID: String
 
     func body(content: Content) -> some View {

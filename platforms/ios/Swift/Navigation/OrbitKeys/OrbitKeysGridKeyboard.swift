@@ -5,6 +5,7 @@ import SwiftUI
 // MARK: - OrbitKeys Grid
 
 struct OrbitKeysGridView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @ObservedObject var model: OrbitKeysModel
     @Namespace private var glassNamespace
     @Namespace private var dotNamespace
@@ -160,6 +161,7 @@ struct OrbitKeysGridView: View {
 }
 
 private struct OrbitKeysCellView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let position: OrbitKeysGridPosition
     let mode: OrbitKeysKeyboardMode
     let arrangement: OrbitKeysArrangement
@@ -443,6 +445,7 @@ private struct OrbitKeysCellView: View {
 }
 
 private struct OrbitKeysSelectionDot: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let trigger: Int
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -462,7 +465,7 @@ private struct OrbitKeysSelectionDot: View {
             .onAppear {
                 pulse(for: trigger)
             }
-            .onChange(of: trigger) { _, newValue in
+            .onChangeCompat(of: trigger) { _, newValue in
                 pulse(for: newValue)
             }
             .onDisappear {

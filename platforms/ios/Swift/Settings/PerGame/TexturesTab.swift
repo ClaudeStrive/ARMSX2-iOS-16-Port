@@ -4,7 +4,8 @@
 import SwiftUI
 
 struct TexturesTab: View {
-    @Bindable var draft: PerGameSettingsDraft
+    @ObservedObject private var observationShim = ObservationShim.shared
+    @ObservedObject var draft: PerGameSettingsDraft
     @Binding var controllerTargets: [String]
     @State private var settings = SettingsStore.shared
 

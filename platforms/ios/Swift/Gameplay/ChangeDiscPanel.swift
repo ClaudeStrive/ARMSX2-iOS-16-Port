@@ -6,6 +6,7 @@ import SwiftUI
 /// Pause → Change Disc, built from the pause menu's own shell, header and cards. Insert
 /// and Restart sit side by side when there is room, so each disc's two actions share a line.
 struct ChangeDiscPanel: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @Environment(\.menuControllerInputRouter) private var controllerInput
 
     let settings: SettingsStore

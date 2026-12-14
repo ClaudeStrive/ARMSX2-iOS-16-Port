@@ -4,6 +4,7 @@
 import SwiftUI
 
 struct UpscalingHacksSettingsView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @State private var settings = SettingsStore.shared
 
     private var skipDrawStartBinding: Binding<Int> {

@@ -4,9 +4,8 @@
 import SwiftUI
 
 @MainActor
-@Observable
-final class GameLibraryControllerCardFocusState {
-    var isFocused: Bool
+final class GameLibraryControllerCardFocusState: ObservationShimObject {
+    @Tracked var isFocused: Bool
 
     init(isFocused: Bool) {
         self.isFocused = isFocused
@@ -41,12 +40,12 @@ enum GameLibraryNowRunningControllerAction: Int, CaseIterable {
 }
 
 @MainActor
-@Observable
-final class GameLibraryNowRunningControllerFocusState {
-    var selectedAction: GameLibraryNowRunningControllerAction?
+final class GameLibraryNowRunningControllerFocusState: ObservationShimObject {
+    @Tracked var selectedAction: GameLibraryNowRunningControllerAction?
 }
 
 struct GameLibraryNowRunningControllerFocusModifier: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let state: GameLibraryNowRunningControllerFocusState
     let action: GameLibraryNowRunningControllerAction
     let controllerInput: MenuControllerInputRouter?
@@ -104,18 +103,17 @@ struct GameLibraryNowRunningControllerFocusModifier: ViewModifier {
 }
 
 @MainActor
-@Observable
-final class GameLibraryControllerFocusState {
-    @ObservationIgnored private var storedSelectedGameID: String?
-    @ObservationIgnored private var storedIsActive = false
-    @ObservationIgnored private var isLibraryZone = true
-    @ObservationIgnored private var isLibraryVisible = true
-    @ObservationIgnored private var cardStates: [String: GameLibraryControllerCardFocusState] = [:]
-    @ObservationIgnored private var gameIndexByID: [String: Int] = [:]
-    @ObservationIgnored private var scrollSequence: UInt64 = 0
-    @ObservationIgnored private var suppressNextSelectionScroll = false
+final class GameLibraryControllerFocusState: ObservationShimObject {
+    private var storedSelectedGameID: String?
+    private var storedIsActive = false
+    private var isLibraryZone = true
+    private var isLibraryVisible = true
+    private var cardStates: [String: GameLibraryControllerCardFocusState] = [:]
+    private var gameIndexByID: [String: Int] = [:]
+    private var scrollSequence: UInt64 = 0
+    private var suppressNextSelectionScroll = false
 
-    var selectionScrollRequest: GameLibrarySelectionScrollRequest?
+    @Tracked var selectionScrollRequest: GameLibrarySelectionScrollRequest?
 
     var selectedGameID: String? {
         get { storedSelectedGameID }
@@ -225,6 +223,7 @@ final class GameLibraryControllerFocusState {
 }
 
 struct GameLibraryControllerCommandListener: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let controllerInput: MenuControllerInputRouter?
     let focusState: GameLibraryControllerFocusState
     let libraryVisible: Bool
@@ -239,36 +238,36 @@ struct GameLibraryControllerCommandListener: View {
             .frame(width: 0, height: 0)
             .allowsHitTesting(false)
             .accessibilityHidden(true)
-            .onChange(of: controllerInput?.latestEvent) { _, event in
+            .onChangeCompat(of: controllerInput?.latestEvent) { _, event in
                 guard let event else { return }
                 onCommand(event)
             }
-            .onChange(of: controllerInput?.latestLibraryEntryRequest) { _, request in
+            .onChangeCompat(of: controllerInput?.latestLibraryEntryRequest) { _, request in
                 guard let request else { return }
                 onLibraryEntry(request.preferLast)
             }
-            .onChange(of: controllerInput?.focusReleaseSequence) { _, _ in
+            .onChangeCompat(of: controllerInput?.focusReleaseSequence) { _, _ in
                 onFocusRelease()
             }
-            .onChange(
+            .onChangeCompat(
                 of: controllerInput?.rightStickScrollEndSequence
             ) { _, _ in
                 onRightStickScrollEnded()
             }
-            .onChange(
+            .onChangeCompat(
                 of: controllerInput?.isControllerNavigationEnabled
             ) { _, enabled in
                 if enabled == false { onFocusRelease() }
                 onInputAvailabilityChanged()
             }
-            .onChange(of: controllerInput?.navigationZone, initial: true) { _, zone in
+            .onChangeCompat(of: controllerInput?.navigationZone, initial: true) { _, zone in
                 focusState.setLibraryZoneActive(zone == .library)
                 onInputAvailabilityChanged()
             }
-            .onChange(of: controllerInput?.isNavigationCaptured, initial: true) { _, _ in
+            .onChangeCompat(of: controllerInput?.isNavigationCaptured, initial: true) { _, _ in
                 onInputAvailabilityChanged()
             }
-            .onChange(of: libraryVisible, initial: true) { _, visible in
+            .onChangeCompat(of: libraryVisible, initial: true) { _, visible in
                 focusState.setLibraryVisible(visible)
                 onInputAvailabilityChanged()
             }
@@ -276,12 +275,12 @@ struct GameLibraryControllerCommandListener: View {
 }
 
 @MainActor
-@Observable
-final class GameLibraryControllerScrollAvailability {
-    var isEnabled = false
+final class GameLibraryControllerScrollAvailability: ObservationShimObject {
+    @Tracked var isEnabled = false
 }
 
 struct GameLibraryControllerRightStickTarget: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let controllerInput: MenuControllerInputRouter?
     let availability: GameLibraryControllerScrollAvailability
     let axes: MenuControllerScrollAxes
@@ -302,10 +301,9 @@ struct GameLibraryControllerRightStickTarget: View {
 }
 
 @MainActor
-@Observable
-final class GameLibraryScrollRestoreState {
-    var topRequestSequence: UInt64 = 0
-    @ObservationIgnored private var consumedTopRequestSequence: UInt64 = 0
+final class GameLibraryScrollRestoreState: ObservationShimObject {
+    @Tracked var topRequestSequence: UInt64 = 0
+    private var consumedTopRequestSequence: UInt64 = 0
 
     func requestTopRestore() {
         topRequestSequence &+= 1
@@ -324,6 +322,7 @@ enum GameLibraryFocusScrollAxis {
 }
 
 struct GameLibraryControllerFocusScope<Content: View>: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let focusState: GameLibraryControllerFocusState
     let gameID: String
     let isEnabled: Bool
@@ -341,6 +340,7 @@ struct GameLibraryControllerFocusScope<Content: View>: View {
 /// Register one reusable launch/context-menu geometry view here instead of one
 /// GeometryReader plus UIViewRepresentable on every materialized card.
 struct GameLibraryControllerCoverFlowLaunchAnchor: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let focusState: GameLibraryControllerFocusState
     let registry: GameplayLaunchCardRegistry
     let width: CGFloat
@@ -362,6 +362,7 @@ struct GameLibraryControllerCoverFlowLaunchAnchor: View {
 }
 
 struct GameLibraryControllerFocusModifier: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let isFocused: Bool
     let cornerRadius: CGFloat
     var isFavorite = false
@@ -442,9 +443,8 @@ enum GameLibraryControllerToolbarAction: Int, CaseIterable {
 }
 
 @MainActor
-@Observable
-final class GameLibraryControllerToolbarFocusState {
-    var selectedAction: GameLibraryControllerToolbarAction = .importGames
+final class GameLibraryControllerToolbarFocusState: ObservationShimObject {
+    @Tracked var selectedAction: GameLibraryControllerToolbarAction = .importGames
 }
 
 enum GameLibraryControllerAlertKind: String, Equatable {
@@ -505,14 +505,14 @@ struct DeferredControllerContextMenuSelection {
 }
 
 @MainActor
-@Observable
-final class GameLibraryControllerContextMenuState {
-    var gameID: String?
-    var section: GameLibraryControllerMenuSection = .root
-    var selectedAction: GameLibraryControllerMenuAction?
+final class GameLibraryControllerContextMenuState: ObservationShimObject {
+    @Tracked var gameID: String?
+    @Tracked var section: GameLibraryControllerMenuSection = .root
+    @Tracked var selectedAction: GameLibraryControllerMenuAction?
 }
 
 struct GameLibraryControllerContextMenuPresenter<Content: View>: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let state: GameLibraryControllerContextMenuState
     let content: (
         _ gameID: String,
@@ -541,6 +541,7 @@ struct GameLibraryControllerContextMenuPresenter<Content: View>: View {
 }
 
 struct ControllerToolbarFocusModifier: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let focusState: GameLibraryControllerToolbarFocusState
     let action: GameLibraryControllerToolbarAction
     let controllerInput: MenuControllerInputRouter?

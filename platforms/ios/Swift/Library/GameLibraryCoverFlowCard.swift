@@ -7,6 +7,7 @@ import SwiftUI
 /// presentation. The complete card zooms from its center while its layout
 /// footprint remains stable inside the Cover Flow rail.
 struct GameLibraryCoverFlowCard: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let game: ISOEntry
     let running: Bool
     let stopping: Bool

@@ -5,6 +5,7 @@ import SwiftUI
 
 /// Ten fixed rows with Save and Load on each. The pad moves by row and keeps its column.
 struct SaveStatesPanel: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @Environment(\.menuControllerInputRouter) private var controllerInput
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
@@ -205,7 +206,7 @@ struct SaveStatesPanel: View {
             .presentationBackground(.clear)
             .appStatusBarHidden()
         }
-        .onChange(of: landscape) { _, _ in
+        .onChangeCompat(of: landscape) { _, _ in
             // The menu is anchored to a row that a new layout may have scrolled away.
             if menuSlot != nil { closeMenu() }
         }
@@ -706,6 +707,7 @@ struct SaveStateMenuItem {
 }
 
 private struct SaveStateMenuView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let title: String
     let subtitle: String?
     let items: [SaveStateMenuItem]

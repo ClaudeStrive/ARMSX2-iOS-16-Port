@@ -320,6 +320,7 @@ final class GameLibraryFocusScrollCoordinator: NSObject {
 
 @MainActor
 struct GameLibraryFocusScrollRegistrationView: UIViewRepresentable {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let gameID: String
     let coordinator: GameLibraryFocusScrollCoordinator
 

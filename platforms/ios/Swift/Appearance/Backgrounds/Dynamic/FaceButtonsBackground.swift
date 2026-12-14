@@ -7,6 +7,7 @@ import SwiftUI
 // MARK: - FaceButtonsBackground
 
 struct FaceButtonsBackground: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let theme: DynamicBackgroundTheme
     var showsBackdrop = true
     var showsLightBands = true
@@ -127,7 +128,7 @@ struct FaceButtonsBackground: View {
             }
             .ignoresSafeArea()
         }
-        .onChange(of: theme) { _, newTheme in
+        .onChangeCompat(of: theme) { _, newTheme in
             previousTheme = displayedTheme
             displayedTheme = newTheme
             paletteTransitionStartTime = Date.timeIntervalSinceReferenceDate

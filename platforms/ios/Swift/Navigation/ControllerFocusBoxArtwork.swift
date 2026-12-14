@@ -4,6 +4,7 @@
 import SwiftUI
 
 struct ControllerFocusBoxArtwork: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let style: ControllerFocusBoxStyle
     let palette: ThemePalette
     var customColors: [Color]? = nil

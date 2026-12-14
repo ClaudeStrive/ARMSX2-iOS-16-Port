@@ -6,6 +6,7 @@ import SwiftUI
 /// Touch-first row retained from Master. Controller-only glass and padding
 /// never enter this subtree when no gamepad is connected.
 struct GameLibraryTouchRow: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let game: ISOEntry
     let running: Bool
     let stopping: Bool
@@ -126,6 +127,7 @@ struct GameLibraryTouchRow: View {
 }
 
 struct GameLibraryControllerRow: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let game: ISOEntry
     let running: Bool
     let stopping: Bool

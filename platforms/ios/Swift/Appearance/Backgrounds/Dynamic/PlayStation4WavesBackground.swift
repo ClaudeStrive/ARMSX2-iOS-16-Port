@@ -7,6 +7,7 @@ import SwiftUI
 // MARK: - PlayStation4WavesBackground
 
 struct PlayStation4WavesBackground: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let theme: DynamicBackgroundTheme
     var showsWaves = true
     @Environment(\.uiFrameRateConfiguration) private var frameRates

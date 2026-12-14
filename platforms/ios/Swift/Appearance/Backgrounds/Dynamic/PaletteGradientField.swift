@@ -7,6 +7,7 @@ import UIKit
 // MARK: - PaletteGradientField
 
 struct PaletteGradientField: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let colors: [Color]
     let startPoint: UnitPoint
     let endPoint: UnitPoint
@@ -193,6 +194,7 @@ private struct PaletteGradientColor {
 }
 
 struct PaletteGradientEditor: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let title: String
     @Binding var colors: [Color]
     var isEnabled: Binding<Bool>?

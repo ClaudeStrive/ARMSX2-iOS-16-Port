@@ -4,6 +4,7 @@
 import SwiftUI
 
 struct RootAppearanceEnvironment: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @State private var settings = SettingsStore.shared
     @State private var frameRates = UIFrameRateSettings.shared
     @State private var gameCoverThemePreview = GameCoverThemePreviewStore.shared

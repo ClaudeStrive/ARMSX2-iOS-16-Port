@@ -4,6 +4,7 @@
 import SwiftUI
 
 struct PerGameCategoryList: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let controller: PerGameSettingsControllerCoordinator
     let controllerInput: MenuControllerInputRouter?
     let showsRail: Bool
@@ -111,6 +112,7 @@ struct PerGameCategoryList: View {
 }
 
 private struct CategoryRailLabel: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let title: String
     let systemImage: String
     let count: Int

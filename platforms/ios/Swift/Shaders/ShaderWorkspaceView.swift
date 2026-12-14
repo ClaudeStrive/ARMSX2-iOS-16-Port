@@ -10,6 +10,7 @@ private struct ShaderLayerBrowserRequest: Identifiable {
 /// Shared by Settings, the Game Library and the in-game Quick Menu. The host
 /// owns persistence; this view owns only shader browsing and presentation.
 struct ShaderWorkspaceView: View, ShaderWorkspaceTargetIDs {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @Binding var enabled: Bool
     @Binding var presetRef: String
     var perGameChain: Binding<Int>?
@@ -72,26 +73,26 @@ struct ShaderWorkspaceView: View, ShaderWorkspaceTargetIDs {
             normalizeSelection()
             publishControllerOrder()
         }
-        .onChange(of: passLibrary.passes) { _, _ in
+        .onChangeCompat(of: passLibrary.passes) { _, _ in
             normalizeSelection()
             publishControllerOrder()
         }
-        .onChange(of: selectedCategoryID) { _, _ in
+        .onChangeCompat(of: selectedCategoryID) { _, _ in
             publishControllerOrder()
         }
-        .onChange(of: detailPresented) { _, _ in
+        .onChangeCompat(of: detailPresented) { _, _ in
             publishControllerOrder()
         }
-        .onChange(of: showsExtra) { _, _ in
+        .onChangeCompat(of: showsExtra) { _, _ in
             publishControllerOrder()
         }
-        .onChange(of: model.expandedPassIDs) { _, _ in
+        .onChangeCompat(of: model.expandedPassIDs) { _, _ in
             publishControllerOrder()
         }
-        .onChange(of: model.expandedLayerIDs) { _, _ in
+        .onChangeCompat(of: model.expandedLayerIDs) { _, _ in
             publishControllerOrder()
         }
-        .onChange(of: params.params) { _, _ in
+        .onChangeCompat(of: params.params) { _, _ in
             publishControllerOrder()
         }
         .onAppear { publishControllerOrder() }
@@ -205,7 +206,7 @@ struct ShaderWorkspaceView: View, ShaderWorkspaceTargetIDs {
                 )
                 .allowsHitTesting(false)
             }
-            .onChange(of: model.layerScrollRequest) { _, request in
+            .onChangeCompat(of: model.layerScrollRequest) { _, request in
                 guard let request else { return }
                 Task { @MainActor in
                     // First let Form adopt the expanded row height. The

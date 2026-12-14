@@ -4,6 +4,7 @@
 import SwiftUI
 
 struct FramePacingTab: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let draft: PerGameSettingsDraft
     @Binding var showResetConfirmation: Bool
     @State private var settings = SettingsStore.shared

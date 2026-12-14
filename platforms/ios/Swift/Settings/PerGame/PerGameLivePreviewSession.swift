@@ -26,19 +26,18 @@ struct PerGameLivePreviewStatus: Equatable {
 }
 
 @MainActor
-@Observable
-final class PerGameLivePreviewSession {
+final class PerGameLivePreviewSession: ObservationShimObject {
     let draft: PerGameSettingsDraft
     let settings = SettingsStore.shared
-    var livePreviewToken: String?
-    var livePreviewTask: Task<Void, Never>?
-    var livePreviewPendingFingerprint: Int?
-    var livePreviewChangeSequence: UInt64 = 0
-    var livePreviewInitialization: Task<String?, Never>?
-    var livePreviewSessionIsFinishing = false
-    var lastPreviewedFingerprint = 0
-    var suppressNextLivePreviewChange = false
-    var livePreviewPresentation:
+    @Tracked var livePreviewToken: String?
+    @Tracked var livePreviewTask: Task<Void, Never>?
+    @Tracked var livePreviewPendingFingerprint: Int?
+    @Tracked var livePreviewChangeSequence: UInt64 = 0
+    @Tracked var livePreviewInitialization: Task<String?, Never>?
+    @Tracked var livePreviewSessionIsFinishing = false
+    @Tracked var lastPreviewedFingerprint = 0
+    @Tracked var suppressNextLivePreviewChange = false
+    @Tracked var livePreviewPresentation:
         PerGameLivePreviewPresentation = .editing
 
     private let onLivePreviewPresentationChange:

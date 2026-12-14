@@ -8,6 +8,7 @@ import SwiftUI
 /// detent scroll view and isolates the retained Game Library from touch and
 /// right-stick scrolling while per-game controls are active.
 struct LibraryPerGameSettingsOverlay: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let game: ISOEntry
     let preloadedSettings: [ARMSX2PerGameKey: Any]?
     let initiallySelectsShaders: Bool
@@ -37,6 +38,7 @@ struct LibraryPerGameSettingsOverlay: View {
 /// surface still blocks and dismisses touch input; only the destination window
 /// is visible.
 struct GameLibraryForegroundPanel<Content: View>: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let maximumWidth: CGFloat
     let maximumHeight: CGFloat
     let isContentVisible: Bool
@@ -97,6 +99,7 @@ struct GameLibraryForegroundPanel<Content: View>: View {
 }
 
 struct GameInfoPanel: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @Environment(\.dismiss) private var dismiss
     @State private var settings = SettingsStore.shared
 
@@ -181,6 +184,7 @@ struct GameInfoPanel: View {
 }
 
 struct DiscLinkPicker: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @Environment(\.dismiss) private var dismiss
     @State private var settings = SettingsStore.shared
 

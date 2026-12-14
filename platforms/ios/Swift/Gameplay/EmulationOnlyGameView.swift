@@ -94,6 +94,7 @@ func landscapePadInsets(_ geo: GeometryProxy, screen: CGSize) -> EdgeInsets {
 /// Gameplay presentation used after Emulation-Only Mode finishes startup cleanup.
 /// With every release switch enabled, this keeps only the existing Metal surface.
 struct EmulationOnlyGameView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @State private var appState = AppState.shared
     @State private var session = GameSession.shared
     @State private var settings = SettingsStore.shared

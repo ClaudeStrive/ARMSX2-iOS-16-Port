@@ -42,6 +42,7 @@ enum SaveStateRowLayout {
 }
 
 struct SaveStateRowView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let row: SaveStateSlot
     let layout: SaveStateRowLayout
     let settings: SettingsStore
@@ -292,6 +293,7 @@ private extension View {
 /// Tonal until the pad focuses it; only the focused button, or on touch the one the pad would
 /// start on, is filled with the accent.
 private struct SaveStateButton: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let id: String
     let title: String
     let systemImage: String
@@ -330,6 +332,7 @@ private struct SaveStateButton: View {
 }
 
 private struct SaveStateButtonLabel: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let title: String
     let systemImage: String
     let tonal: Bool

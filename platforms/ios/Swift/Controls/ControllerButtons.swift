@@ -6,6 +6,7 @@ import UIKit
 
 // MARK: - D-Pad
 struct DPadView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let size: CGFloat
     @Environment(\.padOpacity) private var padOpacity
 
@@ -24,6 +25,7 @@ struct DPadView: View {
 
 // MARK: - Action Buttons
 struct ActionButtonsView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let size: CGFloat
     @Environment(\.padOpacity) private var padOpacity
 
@@ -40,6 +42,7 @@ struct ActionButtonsView: View {
 }
 
 struct PSBtn: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let sym: String; let clr: Color; let sz: CGFloat; let btn: ARMSX2PadButton
     var visibleScaleX: CGFloat = 1.0
     var visibleScaleY: CGFloat = 1.0
@@ -164,6 +167,7 @@ struct PSBtn: View {
 // Reusable render-only visual for a pad button. PadBtn drives its own press
 // state; the composite D-pad drives this view directly for diagonal highlighting.
 struct PadButtonFace: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let button: ARMSX2PadButton
     let label: String
     let baseW: CGFloat
@@ -239,6 +243,7 @@ struct PadButtonFace: View {
 }
 
 struct PadBtn: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let label: String; let w: CGFloat; let h: CGFloat; let btn: ARMSX2PadButton
     var visibleScaleX: CGFloat = 1.0
     var visibleScaleY: CGFloat = 1.0
@@ -329,6 +334,7 @@ struct PadBtn: View {
 
 // MARK: - Analog Stick with L3/R3 tap
 struct StickView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let isLeft: Bool
     let sizeScale: CGFloat
     var layoutScale: CGFloat = 1.0

@@ -4,6 +4,7 @@
 import SwiftUI
 
 struct ShaderSettingsView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @State private var settings = SettingsStore.shared
     @Environment(\.menuControllerInputRouter) private var controllerInput
     @Environment(\.menuBackgroundHost) private var backgroundHost

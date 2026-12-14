@@ -5,6 +5,7 @@ import SwiftUI
 import UIKit
 
 struct SkinManifestControllerOverlay<InputZones: View>: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let layout: SkinManifestRuntimeLayout
     let assetsDirectory: URL
     let descriptor: VPadSkinDescriptor
@@ -195,6 +196,7 @@ struct SkinManifestControllerOverlay<InputZones: View>: View {
 
 // MARK: - Manifest v2 single button
 private struct SkinManifestButtonView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let button: ARMSX2PadButton
     let visualRect: CGRect
     let hitRect: CGRect

@@ -36,6 +36,7 @@ func controllerFocusCornerRadius(
 }
 
 struct ControllerFocusBox: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     var cornerRadius: CGFloat = 12
     var performanceOptimized = false
     var animatesArtwork = true
@@ -84,6 +85,7 @@ struct ControllerFocusBox: View {
 /// palette-aware neon outline and its glow. Other focus surfaces continue to
 /// use `ControllerFocusBox` and therefore retain the selected artwork style.
 struct ControllerBottomNavigationFocusGlow: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     var cornerRadius: CGFloat = 18
 
     @State private var settings = SettingsStore.shared
@@ -134,6 +136,7 @@ struct ControllerBottomNavigationFocusGlow: View {
 }
 
 private struct ControllerFocusBoxDepthPresentationModifier: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let isVisible: Bool
     let cornerRadius: CGFloat
     let performanceOptimized: Bool
@@ -172,6 +175,7 @@ struct ControllerFocusDepthAnchorPreferenceKey: PreferenceKey {
 }
 
 private struct ControllerFocusDepthAnchorModifier: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let id: String
     let isFocused: Bool
     @Environment(\.controllerNavigationDepthEffectEnabled)
@@ -190,6 +194,7 @@ private struct ControllerFocusDepthAnchorModifier: ViewModifier {
 }
 
 private struct ControllerFocusDepthBehindGlassModifier: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let isEnabled: Bool
     let force: Bool
     let cornerRadius: CGFloat
@@ -280,6 +285,7 @@ private struct ControllerFocusDepthBehindGlassModifier: ViewModifier {
 }
 
 private struct ControllerFocusBoxPresentationModifier: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let isVisible: Bool
     let cornerRadius: CGFloat
     let performanceOptimized: Bool

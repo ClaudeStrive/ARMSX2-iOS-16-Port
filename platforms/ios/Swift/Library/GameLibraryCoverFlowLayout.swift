@@ -4,6 +4,7 @@
 import SwiftUI
 
 struct GameLibraryCoverFlowLayout: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let library: GameLibraryModel
     let controller: GameLibraryControllerCoordinator
     let style: GameLibraryCardStyle
@@ -305,6 +306,7 @@ final class GameLibraryCoverFlowPreheater {
 }
 
 struct GameLibraryScrollObserver: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     static let topAnchor = "game-library-top"
 
     let focusState: GameLibraryControllerFocusState
@@ -323,7 +325,7 @@ struct GameLibraryScrollObserver: View {
             .frame(width: 0, height: 0)
             .allowsHitTesting(false)
             .accessibilityHidden(true)
-            .onChange(
+            .onChangeCompat(
                 of: restoreState.topRequestSequence,
                 initial: true
             ) { _, sequence in
@@ -337,7 +339,7 @@ struct GameLibraryScrollObserver: View {
                     }
                 }
             }
-            .onChange(
+            .onChangeCompat(
                 of: focusState.selectionScrollRequest,
                 initial: true
             ) { _, request in
@@ -388,7 +390,7 @@ struct GameLibraryScrollObserver: View {
                     }
                 }
             }
-            .onChange(of: favoriteScrollRequest) { _, request in
+            .onChangeCompat(of: favoriteScrollRequest) { _, request in
                 guard let request else { return }
                 DispatchQueue.main.async {
                     // Resolve the destination after the favorite-first sort

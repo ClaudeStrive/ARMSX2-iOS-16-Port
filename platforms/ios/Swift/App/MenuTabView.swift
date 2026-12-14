@@ -3,9 +3,9 @@
 
 import SwiftUI
 import UIKit
-import Observation
 
 private struct MenuTabControllerCommandListener: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let controllerInput: MenuControllerInputRouter
     let onEvent: (MenuControllerInputEvent) -> Void
 
@@ -14,7 +14,7 @@ private struct MenuTabControllerCommandListener: View {
             .frame(width: 0, height: 0)
             .allowsHitTesting(false)
             .accessibilityHidden(true)
-            .onChange(of: controllerInput.latestEvent) { _, event in
+            .onChangeCompat(of: controllerInput.latestEvent) { _, event in
                 guard let event else { return }
                 onEvent(event)
             }
@@ -22,9 +22,8 @@ private struct MenuTabControllerCommandListener: View {
 }
 
 @MainActor
-@Observable
-final class MenuControllerTabFocusState {
-    var focusedIndex = 0
+final class MenuControllerTabFocusState: ObservationShimObject {
+    @Tracked var focusedIndex = 0
 
     init(focusedIndex: Int = 0) {
         self.focusedIndex = focusedIndex
@@ -40,6 +39,7 @@ struct MenuBottomTabBarLayout {
 }
 
 struct MenuTabView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @State private var settings = SettingsStore.shared
     @State private var logoStore = ARMSX2LogoStore.shared
     @Binding var selectedTab: Int
@@ -520,7 +520,7 @@ struct MenuTabView: View {
                     .onAppear {
                         menuViewportSize = proxy.size
                     }
-                    .onChange(of: proxy.size) { _, size in
+                    .onChangeCompat(of: proxy.size) { _, size in
                         guard menuViewportSize != size else { return }
                         menuViewportSize = size
                     }
@@ -556,13 +556,13 @@ struct MenuTabView: View {
             backgroundHost.reactivateForMenu(isAvailable: settings.hasCustomBackground)
             backgroundHost.setPresentationVisible(selectedTabShowsBackground)
         }
-        .onChange(of: settings.hasCustomBackground) { _, hasBackground in
+        .onChangeCompat(of: settings.hasCustomBackground) { _, hasBackground in
             backgroundHost.setMenuBackgroundAvailable(hasBackground)
         }
-        .onChange(of: settings.appearance.dynamicBackgroundsEnabled) { _, _ in
+        .onChangeCompat(of: settings.appearance.dynamicBackgroundsEnabled) { _, _ in
             backgroundHost.setMenuBackgroundAvailable(settings.hasCustomBackground)
         }
-        .onChange(of: selectedTabShowsBackground) { _, showsBackground in
+        .onChangeCompat(of: selectedTabShowsBackground) { _, showsBackground in
             backgroundHost.setPresentationVisible(showsBackground)
         }
         .onDisappear {

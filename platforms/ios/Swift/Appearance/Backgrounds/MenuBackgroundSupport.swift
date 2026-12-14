@@ -4,6 +4,7 @@
 import SwiftUI
 
 struct MenuBackgroundLayer: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     var isActive = true
     @Environment(\.menuBackgroundHost) private var persistentHost
 
@@ -29,6 +30,7 @@ struct MenuBackgroundLayer: View {
 /// into MenuTabView's one persistent NavigationStack. Standalone previews and
 /// Catalyst call sites retain their original self-contained navigation stack.
 struct OptionalMenuNavigationStack<Content: View>: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let embedded: Bool
     let content: Content
 
@@ -54,6 +56,7 @@ struct OptionalMenuNavigationStack<Content: View>: View {
 /// scroll views in the same NavigationStack; keeping the title in each page's
 /// scroll content makes its visibility and collapse state deterministic.
 struct EmbeddedMenuLargeTitle: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let title: String
     var usesARMSX2Logo = false
     @Environment(\.menuTabIsActive) private var menuTabIsActive
@@ -114,6 +117,7 @@ struct EmbeddedMenuLargeTitle: View {
 /// same matched title identity makes all three labels participate in the tab
 /// morph instead of fading Settings as unrelated toolbar text.
 struct EmbeddedMenuCompactTitle: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let title: String
     var usesARMSX2Logo = false
     @Environment(\.menuTabIsActive) private var menuTabIsActive
@@ -158,6 +162,7 @@ struct EmbeddedMenuCompactTitle: View {
 /// focus value is used by the Games library engine; BIOS inherits focus from
 /// the shared accessibility-navigation target wrapped around the button.
 struct MenuImportActionLabel: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let title: String
     var explicitlyFocused: Bool? = nil
 
@@ -198,6 +203,7 @@ struct MenuImportActionLabel: View {
 }
 
 private struct MenuLargeTitleMorphModifier: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let id: String
     let namespace: Namespace.ID?
     let isEnabled: Bool
@@ -233,6 +239,7 @@ private struct MenuLargeTitleMorphModifier: ViewModifier {
 /// navigation bar keeps its native controls and sizes; only their rendered
 /// positions interpolate, avoiding the landscape resize/layout regression.
 private struct MenuToolbarMorphElementModifier: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let id: String
     @Environment(\.menuLargeTitleNamespace) private var transitionNamespace
     @Environment(\.menuLargeTitleMorphActive) private var morphActive
@@ -266,6 +273,7 @@ extension View {
 }
 
 private struct OptionalMenuNavigationChromeModifier: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let title: String
     let backgroundHidden: Bool
     let embedded: Bool
@@ -286,6 +294,7 @@ private struct OptionalMenuNavigationChromeModifier: ViewModifier {
 }
 
 private struct ClearNavigationContainerBackgroundModifier: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @ViewBuilder
     func body(content: Content) -> some View {
         if #available(iOS 18.0, *) {
@@ -300,6 +309,7 @@ private struct ClearNavigationContainerBackgroundModifier: ViewModifier {
 /// MenuTabView retains every tab page, so this container is not dismantled when
 /// another tab is selected.
 private struct StableMenuContentGlassContainerModifier: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @ViewBuilder
     func body(content: Content) -> some View {
         if #available(iOS 26.0, *) {
@@ -316,6 +326,7 @@ private struct StableMenuContentGlassContainerModifier: ViewModifier {
 /// effect group. Removing the transient surface then cannot cause every
 /// remaining card to rematerialize its Liquid Glass properties.
 private struct IsolatedMenuGlassContainerModifier: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @ViewBuilder
     func body(content: Content) -> some View {
         if #available(iOS 26.0, *) {
@@ -329,6 +340,7 @@ private struct IsolatedMenuGlassContainerModifier: ViewModifier {
 }
 
 struct MenuBackgroundListRowModifier: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let isEnabled: Bool
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
 
@@ -351,6 +363,7 @@ struct MenuBackgroundListRowModifier: ViewModifier {
 /// Gives non-library menu rows the clear Liquid Glass tint used by Games cards
 /// without changing the Games list-mode treatment.
 struct GameCardTintMenuBackgroundListRowModifier: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let isEnabled: Bool
     let glassEnabled: Bool
     let forceClear: Bool
@@ -453,6 +466,7 @@ extension View {
 /// picker. The containing picker remains the single controller-navigation
 /// target, so these buttons do not fragment directional focus.
 struct SettingsValueStepButtons: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let previousAccessibilityLabel: String
     let nextAccessibilityLabel: String
     let canSelectPrevious: Bool

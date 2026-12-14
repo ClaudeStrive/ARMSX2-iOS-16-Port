@@ -4,6 +4,7 @@
 import SwiftUI
 
 struct GameLibraryViewOptionsCover: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let controller: GameLibraryControllerCoordinator
     let appearance: GameLibraryAppearance
     let tabBar: MenuTabBarAppearance
@@ -104,6 +105,7 @@ struct GameLibraryViewOptionsCover: View {
 }
 
 struct GameLibraryContextMenuCover: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let controller: GameLibraryControllerCoordinator
     let library: GameLibraryModel
     let controllerInput: MenuControllerInputRouter?
@@ -148,6 +150,7 @@ struct GameLibraryContextMenuCover: View {
 }
 
 struct GameLibraryAutomaticSkinCover: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let controller: GameLibraryControllerCoordinator
     let settings: SettingsStore
     let kind: GameLibraryControllerAlertKind

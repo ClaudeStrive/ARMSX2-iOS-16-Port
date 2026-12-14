@@ -3,6 +3,7 @@
 import SwiftUI
 
 struct ThemeGalleryView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     private enum Page: String, CaseIterable, Identifiable {
         case themes = "Themes"
         case saved = "Saved"
@@ -107,12 +108,12 @@ struct ThemeGalleryView: View {
             customPreviewSnapshot = gallery.customDraft
             preferences = settings.appearance.dynamicAppearancePreferences
         }
-        .onChange(of: page) { _, page in
+        .onChangeCompat(of: page) { _, page in
             endPreview()
             if page == .shared { paletteTarget = .shared }
             if page == .ribbons { paletteTarget = .ribbons }
         }
-        .onChange(of: preferences) { _, updated in
+        .onChangeCompat(of: preferences) { _, updated in
             // A preset synchronizes the binding too; only a user edit differs.
             guard updated != settings.appearance.dynamicAppearancePreferences else { return }
             rememberUndo()
@@ -120,7 +121,7 @@ struct ThemeGalleryView: View {
             settings.appearance.dynamicAppearancePreferences = updated
             preview(page.rawValue)
         }
-        .onChange(of: livePreview) { _, enabled in
+        .onChangeCompat(of: livePreview) { _, enabled in
             if !enabled { endPreview() }
         }
         .onDisappear {

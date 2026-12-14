@@ -6,6 +6,7 @@ import SwiftUI
 // MARK: - PlayStation3SplinesSettingsControls
 
 struct PlayStation3SplinesSettingsControls: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @Binding var settings: PlayStation3SplinesSettings
     private let defaults = PlayStation3SplinesSettings()
 

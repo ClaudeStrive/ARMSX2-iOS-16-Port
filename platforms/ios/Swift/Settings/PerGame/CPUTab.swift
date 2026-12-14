@@ -4,7 +4,8 @@
 import SwiftUI
 
 struct CPUTab: View {
-    @Bindable var draft: PerGameSettingsDraft
+    @ObservedObject private var observationShim = ObservationShim.shared
+    @ObservedObject var draft: PerGameSettingsDraft
     @State private var settings = SettingsStore.shared
 
     private static let cores: [(id: Int, title: String)] = [(1, "JIT"), (0, "Interpreter")]

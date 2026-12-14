@@ -10,6 +10,7 @@ private struct ShaderCatalogGroup: Identifiable {
 }
 
 struct ShaderCatalogBrowserView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let localized: @MainActor (String) -> String
     let onSelect: @MainActor (String) -> Void
     var controllerInput: MenuControllerInputRouter? = nil

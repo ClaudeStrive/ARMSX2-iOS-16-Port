@@ -4,6 +4,7 @@
 import SwiftUI
 
 struct CheatsControllerFocusModifier: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let targetID: String
     let isFocused: Bool
     let cornerRadius: CGFloat

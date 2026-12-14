@@ -4,6 +4,7 @@
 import SwiftUI
 
 struct GeneralTab: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let draft: PerGameSettingsDraft
     @Binding var showResetAllConfirmation: Bool
     @State private var settings = SettingsStore.shared
@@ -45,6 +46,7 @@ struct GeneralTab: View {
 }
 
 struct PerGameLivePreviewSection: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let savesToRunningGame: Bool
     let settings: SettingsStore
 

@@ -17,12 +17,13 @@ private enum BIOSControllerTarget {
 
 /// Tells the page which toolbar item has focus, so Back there returns to the list.
 private struct BIOSToolbarFocusReporter: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let id: String
     @Binding var focusedID: String?
     @Environment(\.controllerAccessibilityTargetFocused) private var isFocused
 
     func body(content: Content) -> some View {
-        content.onChange(of: isFocused, initial: true) { _, focused in
+        content.onChangeCompat(of: isFocused, initial: true) { _, focused in
             if focused {
                 focusedID = id
             } else if focusedID == id {
@@ -33,6 +34,7 @@ private struct BIOSToolbarFocusReporter: ViewModifier {
 }
 
 private struct BIOSPromptCommandListener: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let controllerInput: MenuControllerInputRouter
     let onCommand: (MenuControllerCommand) -> Void
 
@@ -41,7 +43,7 @@ private struct BIOSPromptCommandListener: View {
             .frame(width: 0, height: 0)
             .allowsHitTesting(false)
             .accessibilityHidden(true)
-            .onChange(of: controllerInput.latestEvent) { _, event in
+            .onChangeCompat(of: controllerInput.latestEvent) { _, event in
                 guard let event,
                       event.captureOwner
                         == MenuControllerNavigationCaptureOwner.biosPrompt else {
@@ -53,6 +55,7 @@ private struct BIOSPromptCommandListener: View {
 }
 
 private struct BIOSLoadingView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     var body: some View {
         ProgressView()
             .controlSize(.large)
@@ -66,6 +69,7 @@ private enum BIOSPromptKind: Equatable {
 }
 
 struct BIOSListView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let embeddedInMenuNavigation: Bool
     let ownsEmbeddedMenuToolbar: Bool
     let controllerInput: MenuControllerInputRouter?
@@ -404,12 +408,12 @@ struct BIOSListView: View {
                 scheduleBIOSRefresh(after: .milliseconds(0))
             }
         }
-        .onChange(of: menuTabIsActive) { _, isActive in
+        .onChangeCompat(of: menuTabIsActive) { _, isActive in
             if isActive {
                 scheduleBIOSRefresh(after: .milliseconds(0))
             }
         }
-        .onChange(of: activePrompt) { previous, prompt in
+        .onChangeCompat(of: activePrompt) { previous, prompt in
             promptSelectedIndex = 0
             updatePromptCapture()
             guard let prompt, prompt != previous else { return }

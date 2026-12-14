@@ -8,6 +8,7 @@ import SwiftUI
 /// preview tied to the selected descriptor also prevents cycling from leaving
 /// the previous skin's failed AsyncImage phase onscreen.
 struct ControllerSkinArtworkPreview: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let descriptor: VPadSkinDescriptor
 
     var body: some View {

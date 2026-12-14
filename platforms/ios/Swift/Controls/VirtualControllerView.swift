@@ -9,6 +9,7 @@ import UIKit
 let gameplaySurfaceTapNotification = Notification.Name("ARMSX2iOSGameplaySurfaceTap")
 
 struct VirtualControllerView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @State private var settings = SettingsStore.shared
     @State private var dynamicSettings = SettingsStore.shared.dynamicThumbsticks
     @State private var skinLibrary = VPadSkinLibraryStore.shared
@@ -111,32 +112,32 @@ struct VirtualControllerView: View {
             activeTouchActionSession.refreshHardcoreAutomaticFireRestriction()
             configureAuxiliaryInputs()
         }
-        .onChange(of: skinLibrary.selectedSkinID) { _, _ in
+        .onChangeCompat(of: skinLibrary.selectedSkinID) { _, _ in
             ARMSX2VirtualPadMaskImageCache.prewarm(descriptor: effectiveSkinDescriptor)
         }
-        .onChange(of: skinDescriptor) { _, _ in
+        .onChangeCompat(of: skinDescriptor) { _, _ in
             ARMSX2VirtualPadMaskImageCache.prewarm(descriptor: effectiveSkinDescriptor)
         }
-        .onChange(of: dynamicSettings.swipeCamera) { _, _ in
+        .onChangeCompat(of: dynamicSettings.swipeCamera) { _, _ in
             resetDynamicInputs()
             configureAuxiliaryInputs()
         }
-        .onChange(of: dynamicSettings.gyroscopeCamera) { _, _ in
+        .onChangeCompat(of: dynamicSettings.gyroscopeCamera) { _, _ in
             configureAuxiliaryInputs()
         }
-        .onChange(of: dynamicSettings.legacyThumbsticks) { _, _ in
+        .onChangeCompat(of: dynamicSettings.legacyThumbsticks) { _, _ in
             resetDynamicInputs()
         }
-        .onChange(of: dynamicSettings.dynamicThumbsticks) { _, _ in
+        .onChangeCompat(of: dynamicSettings.dynamicThumbsticks) { _, _ in
             resetDynamicInputs()
         }
-        .onChange(of: dynamicSettings.convertSwipeToDynamicJoystick) { _, _ in
+        .onChangeCompat(of: dynamicSettings.convertSwipeToDynamicJoystick) { _, _ in
             resetDynamicInputs()
         }
-        .onChange(of: dynamicSettings.leftThumbstickActionsEnabled) { _, _ in
+        .onChangeCompat(of: dynamicSettings.leftThumbstickActionsEnabled) { _, _ in
             resetDynamicInputs()
         }
-        .onChange(of: dynamicSettings.rightThumbstickActionsEnabled) { _, _ in
+        .onChangeCompat(of: dynamicSettings.rightThumbstickActionsEnabled) { _, _ in
             resetDynamicInputs()
         }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.willResignActiveNotification)) { _ in
@@ -165,7 +166,7 @@ struct VirtualControllerView: View {
             )
         }
         // A fold moves the pad to the other screen and its touches never end.
-        .onChange(of: largeLayout) { resetDynamicInputs() }
+        .onChangeCompat(of: largeLayout) { resetDynamicInputs() }
 
     }
 

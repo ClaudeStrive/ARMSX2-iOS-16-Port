@@ -5,6 +5,7 @@ import SwiftUI
 import UIKit
 
 struct GameplayToastOverlays: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let feedback: GameplayFeedback
     let runtimePerGameLivePreviewToast: PerGameLivePreviewToastState?
     @ObservedObject private var statusBanner: TransientBannerController<String>
@@ -29,11 +30,11 @@ struct GameplayToastOverlays: View {
             .overlay(alignment: .top) {
                 retroAchievementsToastOverlay
             }
-            .onChange(of: statusBanner.generation) { oldGeneration, newGeneration in
+            .onChangeCompat(of: statusBanner.generation) { oldGeneration, newGeneration in
                 guard newGeneration > oldGeneration else { return }
                 MenuAudioPackManager.shared.playEvent(.uiToast)
             }
-            .onChange(of: achievementsBanner.generation) { oldGeneration, newGeneration in
+            .onChangeCompat(of: achievementsBanner.generation) { oldGeneration, newGeneration in
                 guard newGeneration > oldGeneration else { return }
                 MenuAudioPackManager.shared.playEvent(.achievementToast)
             }

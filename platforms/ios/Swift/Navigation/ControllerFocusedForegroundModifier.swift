@@ -4,6 +4,7 @@
 import SwiftUI
 
 private struct ControllerFocusedForegroundModifier: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let normal: Color
     let allowsFocusedBlue: Bool
     @Environment(\.controllerAccessibilityTargetFocused) private var isFocused

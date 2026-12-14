@@ -11,6 +11,7 @@ struct ShaderPresetSaveRequest: Identifiable {
 }
 
 struct ShaderPresetSaveSheet: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let localized: @MainActor (String) -> String
     let onSave: @MainActor (String) -> Void
 

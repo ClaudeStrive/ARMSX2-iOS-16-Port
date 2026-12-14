@@ -4,7 +4,8 @@
 import SwiftUI
 
 struct GraphicsTab: View {
-    @Bindable var draft: PerGameSettingsDraft
+    @ObservedObject private var observationShim = ObservationShim.shared
+    @ObservedObject var draft: PerGameSettingsDraft
     let onBrowseShaderPreset: () -> Void
     @State private var settings = SettingsStore.shared
 

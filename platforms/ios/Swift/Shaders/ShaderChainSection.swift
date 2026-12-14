@@ -11,6 +11,7 @@ private struct ShaderPackPickerSource: Identifiable {
 }
 
 private struct ShaderPackInstallOptionsView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let localized: @MainActor (String) -> String
     let controllerInput: MenuControllerInputRouter?
     let onZip: () -> Void
@@ -111,6 +112,7 @@ private struct ShaderCatalogBrowserRequest: Identifiable {
 
 /// Persistence comes from the caller, so Settings and the pause card share these rows.
 struct ShaderChainSection: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @Binding var enabled: Bool
     @Binding var presetRef: String
     let localized: @MainActor (String) -> String

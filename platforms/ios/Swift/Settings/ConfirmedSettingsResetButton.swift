@@ -8,6 +8,7 @@ import UIKit
 /// enough to confirm, but its success feedback should stay in context instead
 /// of replacing the current screen with a second modal.
 struct ConfirmedSettingsResetButton: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let title: String
     let confirmationTitle: String
     let confirmationMessage: String

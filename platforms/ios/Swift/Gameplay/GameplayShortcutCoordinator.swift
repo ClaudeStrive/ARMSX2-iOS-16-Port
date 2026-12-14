@@ -4,9 +4,8 @@
 import SwiftUI
 
 @MainActor
-@Observable
-final class GameplayShortcutCoordinator {
-    private var saveStateShortcutOperationActive = false
+final class GameplayShortcutCoordinator: ObservationShimObject {
+    @Tracked private var saveStateShortcutOperationActive = false
     private let saveStateUndo = SaveStateUndoModel.shared
     private let session = GameSession.shared
     private let settings = SettingsStore.shared

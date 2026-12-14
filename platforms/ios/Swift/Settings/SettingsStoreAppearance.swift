@@ -6,10 +6,9 @@ import SwiftUI
 
 extension SettingsStore {
     @MainActor
-    @Observable
-    final class Appearance {
+    final class Appearance: ObservationShimObject {
         // ── Library Background ──
-        var dynamicBackgroundsEnabled: Bool = true {
+        @Tracked var dynamicBackgroundsEnabled: Bool = true {
             didSet {
                 UserDefaults.standard.set(
                     dynamicBackgroundsEnabled,
@@ -17,22 +16,22 @@ extension SettingsStore {
                 )
             }
         }
-        var dynamicAppearancePreferences: DynamicAppearancePreferences = .standard {
+        @Tracked var dynamicAppearancePreferences: DynamicAppearancePreferences = .standard {
             didSet { dynamicAppearancePreferences.save() }
         }
-        var clearLiquidGlassUI: Bool = true {
+        @Tracked var clearLiquidGlassUI: Bool = true {
             didSet {
                 UserDefaults.standard.set(clearLiquidGlassUI, forKey: "ARMSX2iOSClearLiquidGlassUI")
             }
         }
-        var darkSettingsRows: Bool = false {
+        @Tracked var darkSettingsRows: Bool = false {
             didSet {
                 UserDefaults.standard.set(darkSettingsRows, forKey: "ARMSX2iOSDarkSettingsRows")
             }
         }
         static let perGameLivePreviewDurationRange: ClosedRange<Double> = 2...10
         static let perGameBeforeChangesPreviewDurationRange: ClosedRange<Double> = 0...10
-        var temporalSaveStateToLivePreviewChanges: Bool = true {
+        @Tracked var temporalSaveStateToLivePreviewChanges: Bool = true {
             didSet {
                 UserDefaults.standard.set(
                     temporalSaveStateToLivePreviewChanges,
@@ -40,7 +39,7 @@ extension SettingsStore {
                 )
             }
         }
-        var perGameLivePreviewDuration: Double = 2 {
+        @Tracked var perGameLivePreviewDuration: Double = 2 {
             didSet {
                 UserDefaults.standard.set(
                     perGameLivePreviewDuration,
@@ -48,7 +47,7 @@ extension SettingsStore {
                 )
             }
         }
-        var perGameBeforeChangesPreviewDuration: Double = 0 {
+        @Tracked var perGameBeforeChangesPreviewDuration: Double = 0 {
             didSet {
                 UserDefaults.standard.set(
                     perGameBeforeChangesPreviewDuration,
@@ -56,7 +55,7 @@ extension SettingsStore {
                 )
             }
         }
-        var perGameLivePreviewStopsWithCircle: Bool = true {
+        @Tracked var perGameLivePreviewStopsWithCircle: Bool = true {
             didSet {
                 UserDefaults.standard.set(
                     perGameLivePreviewStopsWithCircle,
@@ -64,7 +63,7 @@ extension SettingsStore {
                 )
             }
         }
-        var gameCardZoomAnimationEnabled: Bool = true {
+        @Tracked var gameCardZoomAnimationEnabled: Bool = true {
             didSet {
                 UserDefaults.standard.set(
                     gameCardZoomAnimationEnabled,
@@ -72,7 +71,7 @@ extension SettingsStore {
                 )
             }
         }
-        var favoriteGlowingEffectEnabled: Bool = false {
+        @Tracked var favoriteGlowingEffectEnabled: Bool = false {
             didSet {
                 UserDefaults.standard.set(
                     favoriteGlowingEffectEnabled,
@@ -80,7 +79,7 @@ extension SettingsStore {
                 )
             }
         }
-        var gameMenuCoverColoursEnabled: Bool = true {
+        @Tracked var gameMenuCoverColoursEnabled: Bool = true {
             didSet {
                 UserDefaults.standard.set(
                     gameMenuCoverColoursEnabled,
@@ -88,7 +87,7 @@ extension SettingsStore {
                 )
             }
         }
-        var hideGameplayStatusBar: Bool = true {
+        @Tracked var hideGameplayStatusBar: Bool = true {
             didSet {
                 UserDefaults.standard.set(
                     hideGameplayStatusBar,
@@ -96,7 +95,7 @@ extension SettingsStore {
                 )
             }
         }
-        var hideIntroStatusBar: Bool = true {
+        @Tracked var hideIntroStatusBar: Bool = true {
             didSet {
                 UserDefaults.standard.set(
                     hideIntroStatusBar,
@@ -104,7 +103,7 @@ extension SettingsStore {
                 )
             }
         }
-        var hideMenuStatusBar: Bool = false {
+        @Tracked var hideMenuStatusBar: Bool = false {
             didSet {
                 UserDefaults.standard.set(
                     hideMenuStatusBar,
@@ -112,7 +111,7 @@ extension SettingsStore {
                 )
             }
         }
-        var focusOrbsEnabled: Bool = false {
+        @Tracked var focusOrbsEnabled: Bool = false {
             didSet {
                 UserDefaults.standard.set(
                     focusOrbsEnabled,
@@ -121,14 +120,14 @@ extension SettingsStore {
             }
         }
         // Retain the preset's readable semantic defaults while editing Custom.
-        var controllerCustomThemeBase: ControllerUIThemePreset = ControllerUIThemePreset(
+        @Tracked var controllerCustomThemeBase: ControllerUIThemePreset = ControllerUIThemePreset(
             rawValue: UserDefaults.standard.string(forKey: "ARMSX2iOSCustomThemeBase") ?? ""
         ) ?? .defaultTheme {
             didSet {
                 UserDefaults.standard.set(controllerCustomThemeBase.rawValue, forKey: "ARMSX2iOSCustomThemeBase")
             }
         }
-        var controllerRoleCustomColors: [String: SavedPaletteColor] = {
+        @Tracked var controllerRoleCustomColors: [String: SavedPaletteColor] = {
             guard let data = UserDefaults.standard.data(forKey: "ARMSX2iOSRoleCustomColors") else { return [:] }
             return (try? JSONDecoder().decode([String: SavedPaletteColor].self, from: data)) ?? [:]
         }() {
@@ -138,7 +137,7 @@ extension SettingsStore {
                 }
             }
         }
-        var controllerUIThemePreset: ControllerUIThemePreset = .defaultTheme {
+        @Tracked var controllerUIThemePreset: ControllerUIThemePreset = .defaultTheme {
             didSet {
                 UserDefaults.standard.set(
                     controllerUIThemePreset.rawValue,
@@ -146,7 +145,7 @@ extension SettingsStore {
                 )
             }
         }
-        var controllerNavigationDepthEffectEnabled: Bool = true {
+        @Tracked var controllerNavigationDepthEffectEnabled: Bool = true {
             didSet {
                 UserDefaults.standard.set(
                     controllerNavigationDepthEffectEnabled,
@@ -154,7 +153,7 @@ extension SettingsStore {
                 )
             }
         }
-        var controllerFocusBoxStyle: ControllerFocusBoxStyle = .neonBlue {
+        @Tracked var controllerFocusBoxStyle: ControllerFocusBoxStyle = .neonBlue {
             didSet {
                 UserDefaults.standard.set(
                     controllerFocusBoxStyle.rawValue,
@@ -162,7 +161,7 @@ extension SettingsStore {
                 )
             }
         }
-        var controllerNavigationFocusAnimation: ControllerNavigationFocusTravelStyle = .easeInOut {
+        @Tracked var controllerNavigationFocusAnimation: ControllerNavigationFocusTravelStyle = .easeInOut {
             didSet {
                 UserDefaults.standard.set(
                     controllerNavigationFocusAnimation.rawValue,
@@ -170,7 +169,7 @@ extension SettingsStore {
                 )
             }
         }
-        var controllerFocusBoxPalette: ThemePalette = .multicolor {
+        @Tracked var controllerFocusBoxPalette: ThemePalette = .multicolor {
             didSet {
                 UserDefaults.standard.set(
                     controllerFocusBoxPalette.rawValue,
@@ -178,7 +177,7 @@ extension SettingsStore {
                 )
             }
         }
-        var controllerFocusBoxCustomColor: SavedPaletteColor? {
+        @Tracked var controllerFocusBoxCustomColor: SavedPaletteColor? {
             didSet {
                 Self.persistSavedPaletteColor(
                     controllerFocusBoxCustomColor,
@@ -186,7 +185,7 @@ extension SettingsStore {
                 )
             }
         }
-        var controllerOrbPalette: ThemePalette = .blue {
+        @Tracked var controllerOrbPalette: ThemePalette = .blue {
             didSet {
                 UserDefaults.standard.set(
                     controllerOrbPalette.rawValue,
@@ -194,7 +193,7 @@ extension SettingsStore {
                 )
             }
         }
-        var controllerNavigationAccentPalette: ThemePalette = .henyBlue {
+        @Tracked var controllerNavigationAccentPalette: ThemePalette = .henyBlue {
             didSet {
                 UserDefaults.standard.set(
                     controllerNavigationAccentPalette.rawValue,
@@ -202,7 +201,7 @@ extension SettingsStore {
                 )
             }
         }
-        var controllerNavigationCustomAccentColor: SavedPaletteColor? {
+        @Tracked var controllerNavigationCustomAccentColor: SavedPaletteColor? {
             didSet {
                 Self.persistSavedPaletteColor(
                     controllerNavigationCustomAccentColor,
@@ -210,7 +209,7 @@ extension SettingsStore {
                 )
             }
         }
-        var controllerTextPalette: ThemePalette? = nil {
+        @Tracked var controllerTextPalette: ThemePalette? = nil {
             didSet {
                 if let controllerTextPalette {
                     UserDefaults.standard.set(
@@ -224,7 +223,7 @@ extension SettingsStore {
                 }
             }
         }
-        var controllerTextCustomColor: SavedPaletteColor? {
+        @Tracked var controllerTextCustomColor: SavedPaletteColor? {
             didSet {
                 Self.persistSavedPaletteColor(
                     controllerTextCustomColor,
@@ -232,7 +231,7 @@ extension SettingsStore {
                 )
             }
         }
-        var controllerSecondaryTextPalette: ThemePalette? = nil {
+        @Tracked var controllerSecondaryTextPalette: ThemePalette? = nil {
             didSet {
                 if let controllerSecondaryTextPalette {
                     UserDefaults.standard.set(
@@ -246,7 +245,7 @@ extension SettingsStore {
                 }
             }
         }
-        var controllerCriticalTextPalette: ThemePalette = .crimson {
+        @Tracked var controllerCriticalTextPalette: ThemePalette = .crimson {
             didSet {
                 UserDefaults.standard.set(
                     controllerCriticalTextPalette.rawValue,
@@ -254,7 +253,7 @@ extension SettingsStore {
                 )
             }
         }
-        var controllerTabTitlePalette: ThemePalette? = nil {
+        @Tracked var controllerTabTitlePalette: ThemePalette? = nil {
             didSet {
                 Self.persistOptionalThemePalette(
                     controllerTabTitlePalette,
@@ -262,7 +261,7 @@ extension SettingsStore {
                 )
             }
         }
-        var controllerTabSubtitlePalette: ThemePalette? = nil {
+        @Tracked var controllerTabSubtitlePalette: ThemePalette? = nil {
             didSet {
                 Self.persistOptionalThemePalette(
                     controllerTabSubtitlePalette,
@@ -270,7 +269,7 @@ extension SettingsStore {
                 )
             }
         }
-        var controllerBottomTabBarPalette: ThemePalette? = nil {
+        @Tracked var controllerBottomTabBarPalette: ThemePalette? = nil {
             didSet {
                 Self.persistOptionalThemePalette(
                     controllerBottomTabBarPalette,
@@ -278,7 +277,7 @@ extension SettingsStore {
                 )
             }
         }
-        var controllerBottomTabBarUnselectedPalette: ThemePalette? = nil {
+        @Tracked var controllerBottomTabBarUnselectedPalette: ThemePalette? = nil {
             didSet {
                 Self.persistOptionalThemePalette(
                     controllerBottomTabBarUnselectedPalette,
@@ -286,7 +285,7 @@ extension SettingsStore {
                 )
             }
         }
-        var controllerCardTitlePalette: ThemePalette? = nil {
+        @Tracked var controllerCardTitlePalette: ThemePalette? = nil {
             didSet {
                 Self.persistOptionalThemePalette(
                     controllerCardTitlePalette,
@@ -294,7 +293,7 @@ extension SettingsStore {
                 )
             }
         }
-        var controllerContextMenuPalette: ThemePalette? = nil {
+        @Tracked var controllerContextMenuPalette: ThemePalette? = nil {
             didSet {
                 Self.persistOptionalThemePalette(
                     controllerContextMenuPalette,
@@ -302,7 +301,7 @@ extension SettingsStore {
                 )
             }
         }
-        var controllerImportActionPalette: ThemePalette? = nil {
+        @Tracked var controllerImportActionPalette: ThemePalette? = nil {
             didSet {
                 Self.persistOptionalThemePalette(
                     controllerImportActionPalette,
@@ -310,7 +309,7 @@ extension SettingsStore {
                 )
             }
         }
-        var controllerToolbarPalette: ThemePalette? = nil {
+        @Tracked var controllerToolbarPalette: ThemePalette? = nil {
             didSet {
                 Self.persistOptionalThemePalette(
                     controllerToolbarPalette,
@@ -318,7 +317,7 @@ extension SettingsStore {
                 )
             }
         }
-        var controllerFocusedTextPalette: ThemePalette = .blue {
+        @Tracked var controllerFocusedTextPalette: ThemePalette = .blue {
             didSet {
                 UserDefaults.standard.set(
                     controllerFocusedTextPalette.rawValue,
@@ -326,7 +325,7 @@ extension SettingsStore {
                 )
             }
         }
-        var controllerFocusedTextCustomColor: SavedPaletteColor? {
+        @Tracked var controllerFocusedTextCustomColor: SavedPaletteColor? {
             didSet {
                 Self.persistSavedPaletteColor(
                     controllerFocusedTextCustomColor,
@@ -334,7 +333,7 @@ extension SettingsStore {
                 )
             }
         }
-        var controllerTextShadowStrength: Double = 0 {
+        @Tracked var controllerTextShadowStrength: Double = 0 {
             didSet {
                 UserDefaults.standard.set(
                     controllerTextShadowStrength,
@@ -342,7 +341,7 @@ extension SettingsStore {
                 )
             }
         }
-        var controllerTextShadowPalette: ThemePalette = .obsidian {
+        @Tracked var controllerTextShadowPalette: ThemePalette = .obsidian {
             didSet {
                 UserDefaults.standard.set(
                     controllerTextShadowPalette.rawValue,
@@ -350,7 +349,7 @@ extension SettingsStore {
                 )
             }
         }
-        var controllerTextShadowCustomColor: SavedPaletteColor? {
+        @Tracked var controllerTextShadowCustomColor: SavedPaletteColor? {
             didSet {
                 Self.persistSavedPaletteColor(
                     controllerTextShadowCustomColor,
@@ -358,7 +357,7 @@ extension SettingsStore {
                 )
             }
         }
-        var controllerFocusedTextShadowStrength: Double = 0.1 {
+        @Tracked var controllerFocusedTextShadowStrength: Double = 0.1 {
             didSet {
                 UserDefaults.standard.set(
                     controllerFocusedTextShadowStrength,
@@ -366,7 +365,7 @@ extension SettingsStore {
                 )
             }
         }
-        var controllerFocusedTextShadowPalette: ThemePalette = .obsidian {
+        @Tracked var controllerFocusedTextShadowPalette: ThemePalette = .obsidian {
             didSet {
                 UserDefaults.standard.set(
                     controllerFocusedTextShadowPalette.rawValue,
@@ -374,7 +373,7 @@ extension SettingsStore {
                 )
             }
         }
-        var controllerFocusedTextShadowCustomColor: SavedPaletteColor? {
+        @Tracked var controllerFocusedTextShadowCustomColor: SavedPaletteColor? {
             didSet {
                 Self.persistSavedPaletteColor(
                     controllerFocusedTextShadowCustomColor,
@@ -382,7 +381,7 @@ extension SettingsStore {
                 )
             }
         }
-        var controllerFocusBoxAnimationSpeed: Double = 1 {
+        @Tracked var controllerFocusBoxAnimationSpeed: Double = 1 {
             didSet {
                 UserDefaults.standard.set(
                     controllerFocusBoxAnimationSpeed,
@@ -390,7 +389,7 @@ extension SettingsStore {
                 )
             }
         }
-        var controllerFocusBoxGlowIntensity: Double = 1 {
+        @Tracked var controllerFocusBoxGlowIntensity: Double = 1 {
             didSet {
                 UserDefaults.standard.set(
                     controllerFocusBoxGlowIntensity,
@@ -398,7 +397,7 @@ extension SettingsStore {
                 )
             }
         }
-        var backgroundPrimaryAsset: BackgroundAsset? {
+        @Tracked var backgroundPrimaryAsset: BackgroundAsset? {
             didSet {
                 if let asset = backgroundPrimaryAsset {
                     UserDefaults.standard.set(try? JSONEncoder().encode(asset), forKey: "ARMSX2iOSBackgroundPrimaryAsset")
@@ -407,7 +406,7 @@ extension SettingsStore {
                 }
             }
         }
-        var backgroundLandscapeAsset: BackgroundAsset? {
+        @Tracked var backgroundLandscapeAsset: BackgroundAsset? {
             didSet {
                 if let asset = backgroundLandscapeAsset {
                     UserDefaults.standard.set(try? JSONEncoder().encode(asset), forKey: "ARMSX2iOSBackgroundLandscapeAsset")
@@ -416,33 +415,33 @@ extension SettingsStore {
                 }
             }
         }
-        var backgroundFitMode: BackgroundFitMode {
+        @Tracked var backgroundFitMode: BackgroundFitMode {
             didSet { UserDefaults.standard.set(backgroundFitMode.rawValue, forKey: "ARMSX2iOSBackgroundFitMode") }
         }
-        var backgroundLandscapeFitMode: BackgroundFitMode = .fill {
+        @Tracked var backgroundLandscapeFitMode: BackgroundFitMode = .fill {
             didSet { UserDefaults.standard.set(backgroundLandscapeFitMode.rawValue, forKey: "ARMSX2iOSBackgroundLandscapeFitMode") }
         }
-        var backgroundVideoMuted: Bool {
+        @Tracked var backgroundVideoMuted: Bool {
             didSet { UserDefaults.standard.set(backgroundVideoMuted, forKey: "ARMSX2iOSBackgroundVideoMuted") }
         }
-        var backgroundDim: Double {
+        @Tracked var backgroundDim: Double {
             didSet {
                 let clamped = Self.clampedBackgroundDim(backgroundDim)
                 guard backgroundDim == clamped else { backgroundDim = clamped; return }
                 UserDefaults.standard.set(backgroundDim, forKey: "ARMSX2iOSBackgroundDim")
             }
         }
-        var backgroundEnabledInBIOS: Bool = true {
+        @Tracked var backgroundEnabledInBIOS: Bool = true {
             didSet {
                 UserDefaults.standard.set(backgroundEnabledInBIOS, forKey: "ARMSX2iOSBackgroundEnabledInBIOS")
             }
         }
-        var backgroundEnabledInHelp: Bool = true {
+        @Tracked var backgroundEnabledInHelp: Bool = true {
             didSet {
                 UserDefaults.standard.set(backgroundEnabledInHelp, forKey: "ARMSX2iOSBackgroundEnabledInHelp")
             }
         }
-        var backgroundEnabledInSettings: Bool = true {
+        @Tracked var backgroundEnabledInSettings: Bool = true {
             didSet {
                 UserDefaults.standard.set(backgroundEnabledInSettings, forKey: "ARMSX2iOSBackgroundEnabledInSettings")
             }

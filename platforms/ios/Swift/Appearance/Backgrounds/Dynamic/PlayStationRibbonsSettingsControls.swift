@@ -6,6 +6,7 @@ import SwiftUI
 // MARK: - PlayStationRibbonsSettingsControls
 
 struct PlayStationRibbonsSettingsControls: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @Binding var settings: PlayStationRibbonsSettings
     private let defaults = PlayStationRibbonsSettings()
 

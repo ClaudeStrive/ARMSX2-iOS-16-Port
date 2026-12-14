@@ -4,6 +4,7 @@
 import SwiftUI
 
 struct TextureBrowserView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     private enum Item: Identifiable {
         case pack(TextureCatalogPack)
         case creator(TextureCreatorGroup)
@@ -111,13 +112,13 @@ struct TextureBrowserView: View {
             .presentationBackground(.clear)
             .appStatusBarHidden()
         }
-        .onChange(of: query) { listChanged() }
-        .onChange(of: filter) { listChanged() }
-        .onChange(of: sort) {
+        .onChangeCompat(of: query) { listChanged() }
+        .onChangeCompat(of: filter) { listChanged() }
+        .onChangeCompat(of: sort) {
             creator = nil
             listChanged()
         }
-        .onChange(of: shuffles) { if shuffles { seed = .random(in: 0...UInt64.max) } }
+        .onChangeCompat(of: shuffles) { if shuffles { seed = .random(in: 0...UInt64.max) } }
     }
 
     @ToolbarContentBuilder private var toolbar: some ToolbarContent {
@@ -417,6 +418,7 @@ struct TextureBrowserView: View {
 }
 
 private struct PageSizedOnPad: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     func body(content: Content) -> some View {
         if #available(iOS 18.0, *) {
             content.presentationSizing(.page)

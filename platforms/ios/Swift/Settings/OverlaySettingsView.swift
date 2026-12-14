@@ -4,6 +4,7 @@
 import SwiftUI
 
 struct OverlaySettingsView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @State private var settings = SettingsStore.shared
 
     static let controllerTargetOrder = [

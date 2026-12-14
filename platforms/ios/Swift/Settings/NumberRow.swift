@@ -90,6 +90,7 @@ extension View {
 /// background editor both force dark, so .primary and .secondary land correctly in all three and
 /// OverlayTheme never has to be reached for.
 struct NumberRow: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     enum Style {
         case slider
         case stepper
@@ -246,11 +247,11 @@ struct NumberRow: View {
                 onIncrement: { controllerAdjust(by: 1) },
                 onDecrement: { controllerAdjust(by: -1) }
             )
-            .onChange(of: store.wrappedValue) { _, _ in
+            .onChangeCompat(of: store.wrappedValue) { _, _ in
                 guard isDragging else { return }
                 activity.update(localizedTitle, displayText, true)
             }
-            .onChange(of: fieldFocused) { _, focused in
+            .onChangeCompat(of: fieldFocused) { _, focused in
                 if !focused { commit() }
             }
             .onDisappear(perform: release)
@@ -724,6 +725,7 @@ struct NumberRow: View {
 
 /// An empty hint still announces a pause, so only apply it when there is one.
 private struct OptionalHint: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let text: String?
 
     @ViewBuilder

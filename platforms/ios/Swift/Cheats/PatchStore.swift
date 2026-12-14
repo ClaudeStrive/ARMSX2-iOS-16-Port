@@ -10,8 +10,7 @@ import Foundation
 import SwiftUI
 
 @MainActor
-@Observable
-final class PatchStore {
+final class PatchStore: ObservationShimObject {
     static let shared = PatchStore()
 
     static let cheatsSection = "Cheats"
@@ -60,21 +59,21 @@ final class PatchStore {
     private let fileManager = FileManager.default
 
     // Current game (manager UI context)
-    private(set) var isoName: String = ""
-    private(set) var launchContext: CheatsPatchesLaunchContext = .library
-    private(set) var identityState: PatchIdentityState = .libraryAwaitingFirstLaunch
-    private(set) var hasGameIdentity: Bool = false
-    private(set) var canManageInstalledFiles: Bool = false
-    private(set) var installed: [PatchEntry] = []
-    private(set) var lastMessage: String?
-    private(set) var lastMessageKind: PatchFeedbackKind = .information
-    private(set) var showMessage = false
-    var isDownloading = false
+    @Tracked private(set) var isoName: String = ""
+    @Tracked private(set) var launchContext: CheatsPatchesLaunchContext = .library
+    @Tracked private(set) var identityState: PatchIdentityState = .libraryAwaitingFirstLaunch
+    @Tracked private(set) var hasGameIdentity: Bool = false
+    @Tracked private(set) var canManageInstalledFiles: Bool = false
+    @Tracked private(set) var installed: [PatchEntry] = []
+    @Tracked private(set) var lastMessage: String?
+    @Tracked private(set) var lastMessageKind: PatchFeedbackKind = .information
+    @Tracked private(set) var showMessage = false
+    @Tracked var isDownloading = false
 
-    var currentSerial = ""
-    var currentCRC = ""
-    var currentTitle = ""
-    var presentationGeneration: UInt64 = 0
+    @Tracked var currentSerial = ""
+    @Tracked var currentCRC = ""
+    @Tracked var currentTitle = ""
+    @Tracked var presentationGeneration: UInt64 = 0
 
     var patchDatabaseURLTemplates: [String] {
         get {

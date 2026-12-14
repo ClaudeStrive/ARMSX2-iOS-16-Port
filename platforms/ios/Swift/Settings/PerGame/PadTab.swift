@@ -5,7 +5,8 @@ import SwiftUI
 
 /// Everything here is written at once, so none of it waits for Save.
 struct PadTab: View {
-    @Bindable var draft: PerGameSettingsDraft
+    @ObservedObject private var observationShim = ObservationShim.shared
+    @ObservedObject var draft: PerGameSettingsDraft
     @Binding var showPadLayoutEditor: Bool
     @State private var settings = SettingsStore.shared
     @State private var layoutPresets = PadLayoutPresetStore.shared

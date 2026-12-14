@@ -4,6 +4,7 @@
 import SwiftUI
 
 struct AppearanceBackgroundOptionsView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @State private var settings = SettingsStore.shared
     @State private var dynamicPreferences = SettingsStore.shared.appearance.dynamicAppearancePreferences
     @State private var paletteTarget: ThemePaletteTarget = .shared

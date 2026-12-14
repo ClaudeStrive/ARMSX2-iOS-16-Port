@@ -4,6 +4,7 @@
 import SwiftUI
 
 struct VirtualPadDynamicControlSections: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @State private var settings = SettingsStore.shared
     @State private var dynamicSettings = SettingsStore.shared.dynamicThumbsticks
 
@@ -233,6 +234,7 @@ struct VirtualPadDynamicControlSections: View {
 
 /// A NumberRow that always steps.
 struct DynamicControlSlider: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let title: String
     let id: String
     @Binding var value: Double
@@ -257,6 +259,7 @@ struct DynamicControlSlider: View {
 }
 
 private struct DynamicSwipeSensitivityControl: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let title: String
     let id: String
     let showsEnableToggle: Bool

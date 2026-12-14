@@ -4,6 +4,7 @@ import SwiftUI
 /// Dark command decks share the context menu's surface palette,
 /// not the text colours chosen for the dynamic background beneath the deck.
 private struct ContextMenuPanelTextAppearance: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @Environment(\.controllerTextAppearance) private var inheritedAppearance
     @Environment(\.uiContextMenuColour) private var primary
     @Environment(\.uiContextMenuSecondaryColour) private var secondary

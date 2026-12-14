@@ -7,6 +7,7 @@ import UIKit
 #endif
 
 struct NetworkSettingsView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @State private var settings = SettingsStore.shared
     @State private var hosts: [DEV9Host] = []
     @State private var lastPersistedHosts: [DEV9Host] = []
@@ -104,7 +105,7 @@ struct NetworkSettingsView: View {
             loadNetworkAdaptersIfNeeded()
             loadHosts()
         }
-        .onChange(of: hosts) { _, newHosts in
+        .onChangeCompat(of: hosts) { _, newHosts in
             guard hasLoadedHosts, newHosts != lastPersistedHosts else {
                 return
             }

@@ -52,6 +52,7 @@ extension View {
 }
 
 private struct StopConfirmationSourceModifier: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @Environment(\.stopConfirmationPresented) private var isPresented
 
     func body(content: Content) -> some View {
@@ -82,6 +83,7 @@ private struct StopConfirmationSourceModifier: ViewModifier {
 /// Glass on iOS 26, the frosted graphite panel before that. Its buttons keep
 /// the alert's action ids and selection index, so controller input is as before.
 struct StopGameConfirmation: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let gameTitle: String
     let anchor: StopConfirmationAnchor?
     let selectedIndex: Int

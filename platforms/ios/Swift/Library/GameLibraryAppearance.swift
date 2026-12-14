@@ -2,177 +2,175 @@
 // SPDX-License-Identifier: GPL-3.0+
 
 import SwiftUI
-import Observation
 
 @MainActor
-@Observable
-final class GameLibraryAppearance {
+final class GameLibraryAppearance: ObservationShimObject {
     static let shared = GameLibraryAppearance()
-    @ObservationIgnored private let defaults = UserDefaults.standard
+    private let defaults = UserDefaults.standard
 
-    var libraryLayout: String {
+    @Tracked var libraryLayout: String {
         didSet { defaults.set(libraryLayout, forKey: "ARMSX2iOSGameLibraryLayout") }
     }
-    var landscapeCoverFlowEnabled: Bool {
+    @Tracked var landscapeCoverFlowEnabled: Bool {
         didSet { defaults.set(landscapeCoverFlowEnabled, forKey: "ARMSX2iOSLandscapeCoverFlowEnabled") }
     }
     // Keep the legacy value as the initial fallback, then persist independent
     // portrait and landscape values as soon as either layout is adjusted.
     // A single shared key made changes in one orientation leak into the other.
-    var portraitUseGamesLogo: Int {
+    @Tracked var portraitUseGamesLogo: Int {
         didSet { defaults.set(portraitUseGamesLogo, forKey: "ARMSX2iOSPortraitUseGamesLogo") }
     }
-    var landscapeUseGamesLogo: Int {
+    @Tracked var landscapeUseGamesLogo: Int {
         didSet { defaults.set(landscapeUseGamesLogo, forKey: "ARMSX2iOSLandscapeUseGamesLogo") }
     }
-    var legacyHideGamesScreenTitle: Bool {
+    @Tracked var legacyHideGamesScreenTitle: Bool {
         didSet { defaults.set(legacyHideGamesScreenTitle, forKey: "ARMSX2iOSHideGamesScreenTitle") }
     }
-    var portraitHideGamesScreenTitle: Int {
+    @Tracked var portraitHideGamesScreenTitle: Int {
         didSet { defaults.set(portraitHideGamesScreenTitle, forKey: "ARMSX2iOSPortraitHideGamesScreenTitle") }
     }
-    var landscapeHideGamesScreenTitle: Int {
+    @Tracked var landscapeHideGamesScreenTitle: Int {
         didSet { defaults.set(landscapeHideGamesScreenTitle, forKey: "ARMSX2iOSLandscapeHideGamesScreenTitle") }
     }
-    var legacyHideGameName: Bool {
+    @Tracked var legacyHideGameName: Bool {
         didSet { defaults.set(legacyHideGameName, forKey: "ARMSX2iOSHideGameName") }
     }
-    var portraitHideGameName: Int {
+    @Tracked var portraitHideGameName: Int {
         didSet { defaults.set(portraitHideGameName, forKey: "ARMSX2iOSPortraitHideGameName") }
     }
-    var landscapeHideGameName: Int {
+    @Tracked var landscapeHideGameName: Int {
         didSet { defaults.set(landscapeHideGameName, forKey: "ARMSX2iOSLandscapeHideGameName") }
     }
-    var legacyHideGameInfo: Bool {
+    @Tracked var legacyHideGameInfo: Bool {
         didSet { defaults.set(legacyHideGameInfo, forKey: "ARMSX2iOSHideGameInfo") }
     }
-    var portraitHideGameInfo: Int {
+    @Tracked var portraitHideGameInfo: Int {
         didSet { defaults.set(portraitHideGameInfo, forKey: "ARMSX2iOSPortraitHideGameInfo") }
     }
-    var landscapeHideGameInfo: Int {
+    @Tracked var landscapeHideGameInfo: Int {
         didSet { defaults.set(landscapeHideGameInfo, forKey: "ARMSX2iOSLandscapeHideGameInfo") }
     }
-    var legacyHideFavoriteButton: Bool {
+    @Tracked var legacyHideFavoriteButton: Bool {
         didSet { defaults.set(legacyHideFavoriteButton, forKey: "ARMSX2iOSHideFavoriteButton") }
     }
-    var portraitHideFavoriteButton: Int {
+    @Tracked var portraitHideFavoriteButton: Int {
         didSet { defaults.set(portraitHideFavoriteButton, forKey: "ARMSX2iOSPortraitHideFavoriteButton") }
     }
-    var landscapeHideFavoriteButton: Int {
+    @Tracked var landscapeHideFavoriteButton: Int {
         didSet { defaults.set(landscapeHideFavoriteButton, forKey: "ARMSX2iOSLandscapeHideFavoriteButton") }
     }
-    var legacyHideRegionFlag: Bool {
+    @Tracked var legacyHideRegionFlag: Bool {
         didSet { defaults.set(legacyHideRegionFlag, forKey: "ARMSX2iOSHideRegionFlag") }
     }
-    var portraitHideRegionFlag: Int {
+    @Tracked var portraitHideRegionFlag: Int {
         didSet { defaults.set(portraitHideRegionFlag, forKey: "ARMSX2iOSPortraitHideRegionFlag") }
     }
-    var landscapeHideRegionFlag: Int {
+    @Tracked var landscapeHideRegionFlag: Int {
         didSet { defaults.set(landscapeHideRegionFlag, forKey: "ARMSX2iOSLandscapeHideRegionFlag") }
     }
-    var legacySingleLineGameNames: Bool {
+    @Tracked var legacySingleLineGameNames: Bool {
         didSet { defaults.set(legacySingleLineGameNames, forKey: "ARMSX2iOSSingleLineGameNames") }
     }
-    var portraitSingleLineGameNames: Int {
+    @Tracked var portraitSingleLineGameNames: Int {
         didSet { defaults.set(portraitSingleLineGameNames, forKey: "ARMSX2iOSPortraitSingleLineGameNames") }
     }
-    var landscapeSingleLineGameNames: Int {
+    @Tracked var landscapeSingleLineGameNames: Int {
         didSet { defaults.set(landscapeSingleLineGameNames, forKey: "ARMSX2iOSLandscapeSingleLineGameNames") }
     }
-    var legacyHideRunningIndicator: Bool {
+    @Tracked var legacyHideRunningIndicator: Bool {
         didSet { defaults.set(legacyHideRunningIndicator, forKey: "ARMSX2iOSHideRunningIndicator") }
     }
-    var portraitHideRunningIndicator: Int {
+    @Tracked var portraitHideRunningIndicator: Int {
         didSet { defaults.set(portraitHideRunningIndicator, forKey: "ARMSX2iOSPortraitHideRunningIndicator") }
     }
-    var landscapeHideRunningIndicator: Int {
+    @Tracked var landscapeHideRunningIndicator: Int {
         didSet { defaults.set(landscapeHideRunningIndicator, forKey: "ARMSX2iOSLandscapeHideRunningIndicator") }
     }
     // Experimental presentation metrics are deliberately orientation-specific.
     // Only the complete card surface changes size; cover/title children retain
     // their shared center, preserving the proven focus-zoom geometry.
-    var portraitGameCardScale: Double {
+    @Tracked var portraitGameCardScale: Double {
         didSet { defaults.set(portraitGameCardScale, forKey: "ARMSX2iOSExperimentalPortraitGameCardScale") }
     }
-    var landscapeGameCardScale: Double {
+    @Tracked var landscapeGameCardScale: Double {
         didSet { defaults.set(landscapeGameCardScale, forKey: "ARMSX2iOSExperimentalLandscapeGameCardScale") }
     }
-    var portraitGameCardWidthScale: Double {
+    @Tracked var portraitGameCardWidthScale: Double {
         didSet { defaults.set(portraitGameCardWidthScale, forKey: "ARMSX2iOSExperimentalPortraitGameCardWidthScale") }
     }
-    var landscapeGameCardWidthScale: Double {
+    @Tracked var landscapeGameCardWidthScale: Double {
         didSet { defaults.set(landscapeGameCardWidthScale, forKey: "ARMSX2iOSExperimentalLandscapeGameCardWidthScale") }
     }
-    var portraitGameCardHeightScale: Double {
+    @Tracked var portraitGameCardHeightScale: Double {
         didSet { defaults.set(portraitGameCardHeightScale, forKey: "ARMSX2iOSExperimentalPortraitGameCardHeightScale") }
     }
-    var landscapeGameCardHeightScale: Double {
+    @Tracked var landscapeGameCardHeightScale: Double {
         didSet { defaults.set(landscapeGameCardHeightScale, forKey: "ARMSX2iOSExperimentalLandscapeGameCardHeightScale") }
     }
-    var portraitGameLibraryVerticalPosition: Double {
+    @Tracked var portraitGameLibraryVerticalPosition: Double {
         didSet { defaults.set(portraitGameLibraryVerticalPosition, forKey: "ARMSX2iOSPortraitGameLibraryVerticalPosition") }
     }
-    var landscapeGameLibraryVerticalPosition: Double {
+    @Tracked var landscapeGameLibraryVerticalPosition: Double {
         didSet { defaults.set(landscapeGameLibraryVerticalPosition, forKey: "ARMSX2iOSLandscapeGameLibraryVerticalPosition") }
     }
-    var portraitGameCardGapScale: Double {
+    @Tracked var portraitGameCardGapScale: Double {
         didSet { defaults.set(portraitGameCardGapScale, forKey: "ARMSX2iOSExperimentalPortraitGameCardGapScale") }
     }
-    var landscapeGameCardGapScale: Double {
+    @Tracked var landscapeGameCardGapScale: Double {
         didSet { defaults.set(landscapeGameCardGapScale, forKey: "ARMSX2iOSExperimentalLandscapeGameCardGapScale") }
     }
-    var portraitGameCardContentPaddingScale: Double {
+    @Tracked var portraitGameCardContentPaddingScale: Double {
         didSet { defaults.set(portraitGameCardContentPaddingScale, forKey: "ARMSX2iOSExperimentalPortraitGameCardContentPaddingScale") }
     }
-    var landscapeGameCardContentPaddingScale: Double {
+    @Tracked var landscapeGameCardContentPaddingScale: Double {
         didSet { defaults.set(landscapeGameCardContentPaddingScale, forKey: "ARMSX2iOSExperimentalLandscapeGameCardContentPaddingScale") }
     }
-    var portraitGameCardVerticalPaddingScale: Double {
+    @Tracked var portraitGameCardVerticalPaddingScale: Double {
         didSet { defaults.set(portraitGameCardVerticalPaddingScale, forKey: "ARMSX2iOSExperimentalPortraitGameCardVerticalPaddingScale") }
     }
-    var landscapeGameCardVerticalPaddingScale: Double {
+    @Tracked var landscapeGameCardVerticalPaddingScale: Double {
         didSet { defaults.set(landscapeGameCardVerticalPaddingScale, forKey: "ARMSX2iOSExperimentalLandscapeGameCardVerticalPaddingScale") }
     }
-    var portraitGameCardTextSpacingScale: Double {
+    @Tracked var portraitGameCardTextSpacingScale: Double {
         didSet { defaults.set(portraitGameCardTextSpacingScale, forKey: "ARMSX2iOSExperimentalPortraitGameCardTextSpacingScale") }
     }
-    var landscapeGameCardTextSpacingScale: Double {
+    @Tracked var landscapeGameCardTextSpacingScale: Double {
         didSet { defaults.set(landscapeGameCardTextSpacingScale, forKey: "ARMSX2iOSExperimentalLandscapeGameCardTextSpacingScale") }
     }
-    var portraitGameNameTextScale: Double {
+    @Tracked var portraitGameNameTextScale: Double {
         didSet { defaults.set(portraitGameNameTextScale, forKey: "ARMSX2iOSExperimentalPortraitGameNameTextScale") }
     }
-    var landscapeGameNameTextScale: Double {
+    @Tracked var landscapeGameNameTextScale: Double {
         didSet { defaults.set(landscapeGameNameTextScale, forKey: "ARMSX2iOSExperimentalLandscapeGameNameTextScale") }
     }
-    var portraitGameInfoTextScale: Double {
+    @Tracked var portraitGameInfoTextScale: Double {
         didSet { defaults.set(portraitGameInfoTextScale, forKey: "ARMSX2iOSExperimentalPortraitGameInfoTextScale") }
     }
-    var landscapeGameInfoTextScale: Double {
+    @Tracked var landscapeGameInfoTextScale: Double {
         didSet { defaults.set(landscapeGameInfoTextScale, forKey: "ARMSX2iOSExperimentalLandscapeGameInfoTextScale") }
     }
-    var portraitGameCardCornerRadius: Double {
+    @Tracked var portraitGameCardCornerRadius: Double {
         didSet { defaults.set(portraitGameCardCornerRadius, forKey: "ARMSX2iOSExperimentalPortraitGameCardCornerRadius") }
     }
-    var landscapeGameCardCornerRadius: Double {
+    @Tracked var landscapeGameCardCornerRadius: Double {
         didSet { defaults.set(landscapeGameCardCornerRadius, forKey: "ARMSX2iOSExperimentalLandscapeGameCardCornerRadius") }
     }
-    var portraitGameCoverCornerRadius: Double {
+    @Tracked var portraitGameCoverCornerRadius: Double {
         didSet { defaults.set(portraitGameCoverCornerRadius, forKey: "ARMSX2iOSExperimentalPortraitGameCoverCornerRadius") }
     }
-    var landscapeGameCoverCornerRadius: Double {
+    @Tracked var landscapeGameCoverCornerRadius: Double {
         didSet { defaults.set(landscapeGameCoverCornerRadius, forKey: "ARMSX2iOSExperimentalLandscapeGameCoverCornerRadius") }
     }
-    var portraitGameCoverShadowStrength: Double {
+    @Tracked var portraitGameCoverShadowStrength: Double {
         didSet { defaults.set(portraitGameCoverShadowStrength, forKey: "ARMSX2iOSExperimentalPortraitGameCoverShadow") }
     }
-    var landscapeGameCoverShadowStrength: Double {
+    @Tracked var landscapeGameCoverShadowStrength: Double {
         didSet { defaults.set(landscapeGameCoverShadowStrength, forKey: "ARMSX2iOSExperimentalLandscapeGameCoverShadow") }
     }
-    var portraitGameCoverOpacity: Double {
+    @Tracked var portraitGameCoverOpacity: Double {
         didSet { defaults.set(portraitGameCoverOpacity, forKey: "ARMSX2iOSExperimentalPortraitGameCoverOpacity") }
     }
-    var landscapeGameCoverOpacity: Double {
+    @Tracked var landscapeGameCoverOpacity: Double {
         didSet { defaults.set(landscapeGameCoverOpacity, forKey: "ARMSX2iOSExperimentalLandscapeGameCoverOpacity") }
     }
 

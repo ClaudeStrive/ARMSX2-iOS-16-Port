@@ -99,6 +99,7 @@ enum DynamicThumbstickMath {
 }
 
 struct DynamicThumbstickView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let isLeft: Bool
     let radius: CGFloat
     let maximumRadius: CGFloat
@@ -258,6 +259,7 @@ struct DynamicThumbstickView: View {
 }
 
 private struct DynamicThumbstickVisual: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let radius: CGFloat
     let maximumRadius: CGFloat
     let dragOffset: CGSize
@@ -322,6 +324,7 @@ private struct DynamicThumbstickVisual: View {
 }
 
 struct VirtualPadCameraSwipeView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let maximumTapDuration: TimeInterval
     let tapTravelTolerance: CGFloat
     let convertsToDynamicJoystick: Bool

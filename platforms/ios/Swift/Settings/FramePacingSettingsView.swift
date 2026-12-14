@@ -4,6 +4,7 @@
 import SwiftUI
 
 struct FramePacingSettingsView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @State private var settings = SettingsStore.shared
     @Environment(\.uiAccentColour) private var accentColour
 

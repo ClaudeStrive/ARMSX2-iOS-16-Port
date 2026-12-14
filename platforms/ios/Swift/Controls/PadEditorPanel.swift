@@ -16,6 +16,7 @@ import SwiftUI
 }
 
 struct PadPiecePanel: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let editor: PadEditor
     let id: String
     var controllerInput: MenuControllerInputRouter?

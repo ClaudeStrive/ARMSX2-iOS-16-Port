@@ -33,6 +33,7 @@ private struct ControllerNavigationOrbFrameTransition {
 /// Geometry moves directly while a focus-ID change uses the selected travel
 /// curve, preventing scroll-layout updates from queuing animations.
 struct ControllerNavigationAnimatedOrbField: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let targetID: String
     let targetFrame: CGRect
     let primaryColor: Color
@@ -98,27 +99,27 @@ struct ControllerNavigationAnimatedOrbField: View {
             retarget(to: MotionTarget(id: targetID, frame: targetFrame))
             updateOrbActivity(isEnabled: showsOrbs)
         }
-        .onChange(of: MotionTarget(id: targetID, frame: targetFrame)) { _, next in
+        .onChangeCompat(of: MotionTarget(id: targetID, frame: targetFrame)) { _, next in
             retarget(to: next)
         }
-        .onChange(of: tracksTargetFrameDirectly) { _, tracksDirectly in
+        .onChangeCompat(of: tracksTargetFrameDirectly) { _, tracksDirectly in
             guard tracksDirectly else { return }
             retarget(to: MotionTarget(id: targetID, frame: targetFrame))
         }
-        .onChange(of: resolvedFocusTravelStyle) { _, _ in
+        .onChangeCompat(of: resolvedFocusTravelStyle) { _, _ in
             // Settle an in-flight effect before the new choice takes over.
             // The session still owns any currently scrolling geometry.
             setFrameDirectly(targetFrame, at: Date.timeIntervalSinceReferenceDate)
         }
-        .onChange(of: reduceMotion) { _, reducesMotion in
+        .onChangeCompat(of: reduceMotion) { _, reducesMotion in
             if reducesMotion {
                 setFrameDirectly(targetFrame, at: Date.timeIntervalSinceReferenceDate)
             }
         }
-        .onChange(of: showsOrbs) { _, isEnabled in
+        .onChangeCompat(of: showsOrbs) { _, isEnabled in
             updateOrbActivity(isEnabled: isEnabled)
         }
-        .onChange(of: showsOrbs ? resolvedInteraction : nil) { _, interaction in
+        .onChangeCompat(of: showsOrbs ? resolvedInteraction : nil) { _, interaction in
             guard let interaction else { return }
             react(to: interaction.command)
         }

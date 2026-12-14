@@ -4,6 +4,7 @@
 import SwiftUI
 
 struct ShaderParameterRow: View, ShaderWorkspaceTargetIDs {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let param: ShaderParam
     let pass: ShaderPassDescriptor
     @ObservedObject var params: ShaderParams

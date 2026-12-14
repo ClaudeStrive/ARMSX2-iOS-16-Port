@@ -159,6 +159,7 @@ private final class CompositeDPadTouchView: UIView {
 
 @MainActor
 private struct CompositeDPadTouchSurface: UIViewRepresentable {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let onBegan: () -> Void
     let onLocation: (CGPoint) -> Void
     let onEnded: () -> Void
@@ -213,6 +214,7 @@ struct DirectionalFaceArt {
 }
 
 struct CompositeDPadView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let faces: [CompositeDPadFaceInfo]
     let centroid: CGPoint
     let captureDiameter: CGFloat
@@ -339,6 +341,7 @@ struct CompositeFaceButtonInfo {
 
 // Render-only visual for an action (face) button; the cluster owns all press/release.
 private struct PSButtonFace: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let button: ARMSX2PadButton
     let symbol: String
     let color: Color
@@ -496,6 +499,7 @@ private final class CompositeFaceTouchView: UIView {
 
 @MainActor
 private struct CompositeFaceTouchSurface: UIViewRepresentable {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let onOffsets: ([CGPoint]) -> Void
 
     func makeCoordinator() -> Coordinator {
@@ -530,6 +534,7 @@ private struct CompositeFaceTouchSurface: UIViewRepresentable {
 // buttons; the union of active touches is pressed. Buttons leaving the union
 // release immediately so no press goes stale.
 struct CompositeFaceView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let faces: [CompositeFaceButtonInfo]
     let centroid: CGPoint
     let captureDiameter: CGFloat

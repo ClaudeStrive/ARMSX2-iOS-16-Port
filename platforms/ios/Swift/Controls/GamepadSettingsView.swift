@@ -64,6 +64,7 @@ private func sdlButtonName(_ idx: Int) -> String {
 }
 
 struct GamepadSettingsView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     static func controllerTargetOrder(
         leftInstantDeadzoneEnabled: Bool,
         rightInstantDeadzoneEnabled: Bool
@@ -343,6 +344,7 @@ struct GamepadSettingsView: View {
 }
 
 private struct GamepadLinkedSettingsSheet: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     private static let doneControllerTargetID =
         "per-game.game-controller.linked.done"
 
@@ -429,6 +431,7 @@ private struct GamepadLinkedSettingsSheet: View {
 }
 
 struct ControllerMacrosSettingsView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     static var controllerTargetOrder: [String] {
         ControllerMacroAction.allCases.flatMap { action in
             [
@@ -514,6 +517,7 @@ struct ControllerMacrosSettingsView: View {
 }
 
 struct LocalMultiplayerSettingsView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     static let controllerTargetOrder = [
         "settings.local-multiplayer.multitap-mode",
     ]

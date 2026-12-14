@@ -1,7 +1,6 @@
 // UIFrameRateSettings.swift — user-selectable UI and effect frame pacing
 // SPDX-License-Identifier: GPL-3.0+
 
-import Observation
 import QuartzCore
 import SwiftUI
 import UIKit
@@ -238,17 +237,16 @@ struct UIFrameRateConfiguration: Equatable, Sendable {
 }
 
 @MainActor
-@Observable
-final class UIFrameRateSettings {
+final class UIFrameRateSettings: ObservationShimObject {
     static let shared = UIFrameRateSettings()
 
     static let dynamicParticleAmountRange: ClosedRange<Double> = 0.25...1.0
     static let dynamicFaceButtonAmountRange: ClosedRange<Double> = 0.25...2.0
 
-    var refreshChoice: UIRefreshChoice {
+    @Tracked var refreshChoice: UIRefreshChoice {
         didSet { UserDefaults.standard.set(refreshChoice.rawValue, forKey: Keys.refreshChoice) }
     }
-    var dynamicWallpaperResolution: DynamicWallpaperResolution {
+    @Tracked var dynamicWallpaperResolution: DynamicWallpaperResolution {
         didSet {
             UserDefaults.standard.set(
                 dynamicWallpaperResolution.rawValue,
@@ -256,7 +254,7 @@ final class UIFrameRateSettings {
             )
         }
     }
-    var dynamicParticleAmount: Double {
+    @Tracked var dynamicParticleAmount: Double {
         didSet {
             persist(
                 dynamicParticleAmount,
@@ -265,7 +263,7 @@ final class UIFrameRateSettings {
             )
         }
     }
-    var dynamicFaceButtonResolution: DynamicWallpaperResolution {
+    @Tracked var dynamicFaceButtonResolution: DynamicWallpaperResolution {
         didSet {
             UserDefaults.standard.set(
                 dynamicFaceButtonResolution.rawValue,
@@ -273,7 +271,7 @@ final class UIFrameRateSettings {
             )
         }
     }
-    var dynamicFaceButtonAmount: Double {
+    @Tracked var dynamicFaceButtonAmount: Double {
         didSet {
             persist(
                 dynamicFaceButtonAmount,
@@ -282,7 +280,7 @@ final class UIFrameRateSettings {
             )
         }
     }
-    var usesOriginalFullQualityLiveWallpapers: Bool {
+    @Tracked var usesOriginalFullQualityLiveWallpapers: Bool {
         didSet {
             UserDefaults.standard.set(
                 usesOriginalFullQualityLiveWallpapers,
@@ -290,7 +288,7 @@ final class UIFrameRateSettings {
             )
         }
     }
-    var usesLightweightQualityOnHotTemperature: Bool {
+    @Tracked var usesLightweightQualityOnHotTemperature: Bool {
         didSet {
             UserDefaults.standard.set(
                 usesLightweightQualityOnHotTemperature,
@@ -301,15 +299,15 @@ final class UIFrameRateSettings {
     /// Presentation-only quality suppression used by dense foreground editors.
     /// This deliberately is not persisted and never rewrites the user's full-
     /// quality preference.
-    private(set) var lightweightLiveWallpaperOverrideCount = 0
-    var asksBeforeControllerNavigation: Bool {
+    @Tracked private(set) var lightweightLiveWallpaperOverrideCount = 0
+    @Tracked var asksBeforeControllerNavigation: Bool {
         didSet { UserDefaults.standard.set(asksBeforeControllerNavigation, forKey: Keys.askController) }
     }
-    var asksBeforeTouchNavigation: Bool {
+    @Tracked var asksBeforeTouchNavigation: Bool {
         didSet { UserDefaults.standard.set(asksBeforeTouchNavigation, forKey: Keys.askTouch) }
     }
     // Off by default: a pad set down on a table pressed the triggers and switched themes.
-    var changesThemeWithTriggers: Bool {
+    @Tracked var changesThemeWithTriggers: Bool {
         didSet { UserDefaults.standard.set(changesThemeWithTriggers, forKey: Keys.themeTriggers) }
     }
 
@@ -505,6 +503,7 @@ struct AdaptiveAnimationTimelineContext {
 }
 
 struct AdaptiveAnimationTimeline<Content: View>: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     typealias Context = AdaptiveAnimationTimelineContext
 
     let domain: UIFrameRateDomain

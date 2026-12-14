@@ -16,6 +16,7 @@ extension UIWindow {
 /// This gives the bar its native system appearance while guaranteeing that it
 /// remains a foreground sibling rather than being composited below tab content.
 struct NativeMenuTabBar: UIViewRepresentable {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @Binding var selection: Int
     let controllerFocusedIndex: Int?
     @Binding var controllerFocusFrame: CGRect?

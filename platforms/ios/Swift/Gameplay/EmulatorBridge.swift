@@ -78,16 +78,15 @@ enum StikDebugLauncher {
 }
 
 @MainActor
-@Observable
-final class EmulatorBridge {
+final class EmulatorBridge: ObservationShimObject {
     static let shared = EmulatorBridge()
 
-    @ObservationIgnored private var virtualRightTouchX: Float = 0
-    @ObservationIgnored private var virtualRightTouchY: Float = 0
-    @ObservationIgnored private var virtualRightMotionX: Float = 0
-    @ObservationIgnored private var virtualRightMotionY: Float = 0
+    private var virtualRightTouchX: Float = 0
+    private var virtualRightTouchY: Float = 0
+    private var virtualRightMotionX: Float = 0
+    private var virtualRightMotionY: Float = 0
     /// Set while the pad editor's try mode lights the pad up, so none of it reaches the game.
-    @ObservationIgnored var muted = false
+    var muted = false
 
     private init() {}
 

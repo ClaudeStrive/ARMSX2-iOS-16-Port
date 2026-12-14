@@ -33,6 +33,7 @@ final class TextureCoverCache {
 
 /// A pack's game cover; while a game runs, or with no cover, its title and serial.
 struct TexturePackCover: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let title: String
     let serial: String
     let width: CGFloat
@@ -87,6 +88,7 @@ extension Color {
 
 /// A creator's picture over their initials, so a picture that fails to load leaves the initials.
 struct CreatorAvatar: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let name: String
     let avatar: URL?
     let size: CGFloat

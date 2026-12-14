@@ -11,9 +11,8 @@ enum FilePickMode {
 }
 
 // The copies are deleted when the sheet's state goes away, however the sheet is dismissed.
-@Observable
-final class CrashCopies {
-    var urls: [URL] = []
+final class CrashCopies: ObservationShimObject {
+    @Tracked var urls: [URL] = []
 
     deinit {
         for url in urls { try? FileManager.default.removeItem(at: url) }
@@ -134,7 +133,7 @@ extension ReportSheet {
                 .init(title: settings.localized("Choose from Files")) { pick(.photo) },
             ])
             .photosPicker(isPresented: $showPhotoPicker, selection: $photoItem, matching: .images)
-            .onChange(of: photoItem) { _, item in
+            .onChangeCompat(of: photoItem) { _, item in
                 guard let item else { return }
                 photoItem = nil
                 setPhoto { try? await item.loadTransferable(type: Data.self) }

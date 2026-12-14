@@ -5,22 +5,21 @@ import Foundation
 import SwiftUI
 
 @MainActor
-@Observable
-final class SettingsStore {
+final class SettingsStore: ObservationShimObject {
     static let shared = SettingsStore()
 
-    @ObservationIgnored private(set) var suppressINIWrites = false
-    @ObservationIgnored var isProgrammaticOsdFlagChange = false
-    @ObservationIgnored var isAutoMarkingCustom = false
-    @ObservationIgnored var isProgrammaticFramePacingFlagChange = false
-    @ObservationIgnored var isAutoMarkingFramePacingCustom = false
-    @ObservationIgnored var graphicsApplyWorkItem: DispatchWorkItem?
-    @ObservationIgnored var visualSliderDragCount = 0
-    @ObservationIgnored var graphicsApplyDeferred = false
-    @ObservationIgnored var visualSliderWatchdog: DispatchWorkItem?
+    private(set) var suppressINIWrites = false
+    var isProgrammaticOsdFlagChange = false
+    var isAutoMarkingCustom = false
+    var isProgrammaticFramePacingFlagChange = false
+    var isAutoMarkingFramePacingCustom = false
+    var graphicsApplyWorkItem: DispatchWorkItem?
+    var visualSliderDragCount = 0
+    var graphicsApplyDeferred = false
+    var visualSliderWatchdog: DispatchWorkItem?
 
     // ── Emulator / CPU ──
-    var eeCoreType: Int {
+    @Tracked var eeCoreType: Int {
         didSet {
             guard !suppressINIWrites else { return }
             ARMSX2Bridge.setINIInt("EmuCore/CPU", key: "CoreType", value: Int32(eeCoreType))
@@ -29,75 +28,75 @@ final class SettingsStore {
             ARMSX2Bridge.setINIBool("EmuCore/CPU/Recompiler", key: "EnableEE", value: eeCoreType != 1)
         }
     }
-    var iopRecompiler: Bool = true { didSet { commit(Self._iopRecompilerConfig, iopRecompiler) } }
-    var vu0Recompiler: Bool = true { didSet { commit(Self._vu0RecompilerConfig, vu0Recompiler) } }
-    var vu1Recompiler: Bool = true { didSet { commit(Self._vu1RecompilerConfig, vu1Recompiler) } }
-    var fastBoot: Bool {
+    @Tracked var iopRecompiler: Bool = true { didSet { commit(Self._iopRecompilerConfig, iopRecompiler) } }
+    @Tracked var vu0Recompiler: Bool = true { didSet { commit(Self._vu0RecompilerConfig, vu0Recompiler) } }
+    @Tracked var vu1Recompiler: Bool = true { didSet { commit(Self._vu1RecompilerConfig, vu1Recompiler) } }
+    @Tracked var fastBoot: Bool {
         didSet {
             guard !suppressINIWrites else { return }
             ARMSX2Bridge.setINIBool("GameISO", key: "FastBoot", value: fastBoot)
             ARMSX2Bridge.setINIBool("EmuCore", key: "EnableFastBoot", value: fastBoot)
         }
     }
-    var automaticLoadLastSaveState = false {
+    @Tracked var automaticLoadLastSaveState = false {
         didSet { commit(Self._automaticLoadLastSaveStateConfig, automaticLoadLastSaveState) }
     }
-    var autoSaveEnabled = true {
+    @Tracked var autoSaveEnabled = true {
         didSet { commit(Self._autoSaveEnabledConfig, autoSaveEnabled) }
     }
-    var autoSaveIntervalMinutes = 10 {
+    @Tracked var autoSaveIntervalMinutes = 10 {
         didSet { commit(Self._autoSaveIntervalConfig, autoSaveIntervalMinutes) }
     }
-    var autoSaveOnLeave = true {
+    @Tracked var autoSaveOnLeave = true {
         didSet { commit(Self._autoSaveOnLeaveConfig, autoSaveOnLeave) }
     }
-    var autoSaveOnLowBattery = true {
+    @Tracked var autoSaveOnLowBattery = true {
         didSet { commit(Self._autoSaveOnLowBatteryConfig, autoSaveOnLowBattery) }
     }
-    var undoSeconds = 5 {
+    @Tracked var undoSeconds = 5 {
         didSet { commit(Self._undoSecondsConfig, undoSeconds) }
     }
-    var automaticLoadLastGame = false {
+    @Tracked var automaticLoadLastGame = false {
         didSet { commit(Self._automaticLoadLastGameConfig, automaticLoadLastGame) }
     }
-    var fastmem: Bool {
+    @Tracked var fastmem: Bool {
         didSet {
             guard !suppressINIWrites else { return }
             ARMSX2Bridge.setINIBool("ARMSX2iOS/Speedhacks", key: "ManualFastmem", value: true)
             ARMSX2Bridge.setINIBool("EmuCore/CPU/Recompiler", key: "EnableFastmem", value: fastmem)
         }
     }
-    var emulationOnlyModeEnabled: Bool = false { didSet { commit(Self._emulationOnlyModeConfig, emulationOnlyModeEnabled) } }
-    var emulationOnlyDisablePatches: Bool = true {
+    @Tracked var emulationOnlyModeEnabled: Bool = false { didSet { commit(Self._emulationOnlyModeConfig, emulationOnlyModeEnabled) } }
+    @Tracked var emulationOnlyDisablePatches: Bool = true {
         didSet { commit(Self._emulationOnlyDisablePatchesConfig, emulationOnlyDisablePatches) }
     }
     // Discord presence is always released by Emulation-Only Mode.
     let emulationOnlyDisableDiscordPresence = true
-    var emulationOnlyDisablePINE: Bool = true {
+    @Tracked var emulationOnlyDisablePINE: Bool = true {
         didSet { commit(Self._emulationOnlyDisablePINEConfig, emulationOnlyDisablePINE) }
     }
-    var emulationOnlyDisableRetroAchievements: Bool = true {
+    @Tracked var emulationOnlyDisableRetroAchievements: Bool = true {
         didSet { commit(Self._emulationOnlyDisableRetroAchievementsConfig, emulationOnlyDisableRetroAchievements) }
     }
-    var emulationOnlyDisableInputRecording: Bool = true {
+    @Tracked var emulationOnlyDisableInputRecording: Bool = true {
         didSet { commit(Self._emulationOnlyDisableInputRecordingConfig, emulationOnlyDisableInputRecording) }
     }
-    var emulationOnlyDisableOSD: Bool = true {
+    @Tracked var emulationOnlyDisableOSD: Bool = true {
         didSet { commit(Self._emulationOnlyDisableOSDConfig, emulationOnlyDisableOSD) }
     }
-    var emulationOnlyDisableFramePacing: Bool = true {
+    @Tracked var emulationOnlyDisableFramePacing: Bool = true {
         didSet { commit(Self._emulationOnlyDisableFramePacingConfig, emulationOnlyDisableFramePacing) }
     }
-    var emulationOnlyDisableVirtualControls: Bool = true {
+    @Tracked var emulationOnlyDisableVirtualControls: Bool = true {
         didSet { commit(Self._emulationOnlyDisableVirtualControlsConfig, emulationOnlyDisableVirtualControls) }
     }
-    var emulationOnlyDisableQuickMenu: Bool = true {
+    @Tracked var emulationOnlyDisableQuickMenu: Bool = true {
         didSet { commit(Self._emulationOnlyDisableQuickMenuConfig, emulationOnlyDisableQuickMenu) }
     }
-    var emulationOnlyClearNetworkCache: Bool = true {
+    @Tracked var emulationOnlyClearNetworkCache: Bool = true {
         didSet { commit(Self._emulationOnlyClearNetworkCacheConfig, emulationOnlyClearNetworkCache) }
     }
-    var emulationOnlyModeDelaySeconds = SettingsStore.defaultEmulationOnlyModeDelaySeconds { didSet {
+    @Tracked var emulationOnlyModeDelaySeconds = SettingsStore.defaultEmulationOnlyModeDelaySeconds { didSet {
         let clamped = Self.clamped(emulationOnlyModeDelaySeconds, to: Self.emulationOnlyModeDelayRange)
         guard emulationOnlyModeDelaySeconds == clamped else {
             emulationOnlyModeDelaySeconds = clamped
@@ -107,29 +106,29 @@ final class SettingsStore {
     }}
 
     // ── CPU Rounding & Clamping ──
-    var eeFpuRoundMode: Int = 3 { didSet { commit(Self._eeFpuRoundModeConfig, eeFpuRoundMode) } }
-    var vu0RoundMode: Int = 3 { didSet { commit(Self._vu0RoundModeConfig, vu0RoundMode) } }
-    var vu1RoundMode: Int = 3 { didSet { commit(Self._vu1RoundModeConfig, vu1RoundMode) } }
-    var eeClampMode: Int {
+    @Tracked var eeFpuRoundMode: Int = 3 { didSet { commit(Self._eeFpuRoundModeConfig, eeFpuRoundMode) } }
+    @Tracked var vu0RoundMode: Int = 3 { didSet { commit(Self._vu0RoundModeConfig, vu0RoundMode) } }
+    @Tracked var vu1RoundMode: Int = 3 { didSet { commit(Self._vu1RoundModeConfig, vu1RoundMode) } }
+    @Tracked var eeClampMode: Int {
         didSet {
             guard !suppressINIWrites else { return }
             Self.applyEEClampMode(Self.clamped(eeClampMode, to: 0...3))
         }
     }
-    var vuClampMode: Int {
+    @Tracked var vuClampMode: Int {
         didSet {
             guard !suppressINIWrites else { return }
             Self.applyVUClampMode(Self.clamped(vuClampMode, to: 0...3))
         }
     }
-    var frameLimiterEnabled: Bool {
+    @Tracked var frameLimiterEnabled: Bool {
         didSet {
             applyFrameLimiterSettings()
             if frameLimiterEnabled != oldValue { markFramePacingCustom() }
         }
     }
-    var fastForwardRuntimeEnabled = false
-    var targetFPS: Float {
+    @Tracked var fastForwardRuntimeEnabled = false
+    @Tracked var targetFPS: Float {
         didSet {
             let normalized = Self.clampedTargetFPS(targetFPS)
             guard abs(targetFPS - normalized) <= 0.001 else {
@@ -142,7 +141,7 @@ final class SettingsStore {
             if abs(targetFPS - Self.clampedTargetFPS(oldValue)) > 0.001 { markFramePacingCustom() }
         }
     }
-    var fastForwardScalar: Float {
+    @Tracked var fastForwardScalar: Float {
         didSet {
             let normalized = Self.clampedSpeedScalar(fastForwardScalar)
             guard abs(fastForwardScalar - normalized) <= 0.001 else {
@@ -153,7 +152,7 @@ final class SettingsStore {
             ARMSX2Bridge.setINIFloat("Framerate", key: "TurboScalar", value: fastForwardScalar)
         }
     }
-    var emulatorVolumePercent: Int {
+    @Tracked var emulatorVolumePercent: Int {
         didSet {
             let normalized = Self.clampedEmulatorVolumePercent(emulatorVolumePercent)
             guard emulatorVolumePercent == normalized else {
@@ -166,18 +165,18 @@ final class SettingsStore {
     }
 
     // ── Audio Output (SPU2/Output) ── applied live by the SPU2 stream.
-    var audioTimeStretch: Bool = true { didSet { commit(Self._audioTimeStretchConfig, audioTimeStretch) } }
-    var audioBufferMs: Int = 50 { didSet {
+    @Tracked var audioTimeStretch: Bool = true { didSet { commit(Self._audioTimeStretchConfig, audioTimeStretch) } }
+    @Tracked var audioBufferMs: Int = 50 { didSet {
         commit(Self._audioBufferMsConfig, audioBufferMs)
         if audioBufferMs != oldValue { markFramePacingCustom() }
     }}
-    var audioOutputLatencyMs: Int = 20 { didSet {
+    @Tracked var audioOutputLatencyMs: Int = 20 { didSet {
         commit(Self._audioOutputLatencyMsConfig, audioOutputLatencyMs)
         if audioOutputLatencyMs != oldValue { markFramePacingCustom() }
     }}
-    var audioFastForwardVolume: Int = 100 { didSet { commit(Self._audioFastForwardVolumeConfig, audioFastForwardVolume) } }
-    var audioSwapChannels: Bool = false { didSet { commit(Self._audioSwapChannelsConfig, audioSwapChannels) } }
-    var ntscFramerate: Float {
+    @Tracked var audioFastForwardVolume: Int = 100 { didSet { commit(Self._audioFastForwardVolumeConfig, audioFastForwardVolume) } }
+    @Tracked var audioSwapChannels: Bool = false { didSet { commit(Self._audioSwapChannelsConfig, audioSwapChannels) } }
+    @Tracked var ntscFramerate: Float {
         didSet {
             guard !suppressINIWrites else { return }
             ARMSX2Bridge.setINIFloat("EmuCore/GS", key: "FramerateNTSC", value: ntscFramerate)
@@ -185,69 +184,69 @@ final class SettingsStore {
             requestGraphicsApplyGuarded()
         }
     }
-    var palFramerate: Float = 50.0 { didSet { commit(Self._palFramerateConfig, palFramerate) } }
+    @Tracked var palFramerate: Float = 50.0 { didSet { commit(Self._palFramerateConfig, palFramerate) } }
 
-    var fastCDVD: Bool = false { didSet { commit(Self._fastCDVDConfig, fastCDVD) } }
+    @Tracked var fastCDVD: Bool = false { didSet { commit(Self._fastCDVDConfig, fastCDVD) } }
 
     // ── Advanced Speedhacks ──
-    var eeCycleRate: Int = 0 { didSet { commit(Self._eeCycleRateConfig, eeCycleRate) } }
-    var vu1Instant: Bool = true { didSet { commit(Self._vu1InstantConfig, vu1Instant) } }
-    var vu1ThreadChoice: Int = 0 { didSet { commit(Self._vu1ThreadChoiceConfig, vu1ThreadChoice) } }
-    var waitLoop: Bool = true { didSet { commit(Self._waitLoopConfig, waitLoop) } }
-    var intcStat: Bool = true { didSet { commit(Self._intcStatConfig, intcStat) } }
-    var eeCycleSkip: Int = 0 { didSet { commit(Self._eeCycleSkipConfig, eeCycleSkip) } }
-    var vuFlagHack: Bool = true { didSet { commit(Self._vuFlagHackConfig, vuFlagHack) } }
-    var enableCheats: Bool = false { didSet { commit(Self._enableCheatsConfig, enableCheats) } }
-    var enablePatches: Bool = true { didSet { commit(Self._enablePatchesConfig, enablePatches) } }
-    var enableGameFixes: Bool = true { didSet { commit(Self._enableGameFixesConfig, enableGameFixes) } }
-    var enableGameDBHardwareFixes: Bool = true {
+    @Tracked var eeCycleRate: Int = 0 { didSet { commit(Self._eeCycleRateConfig, eeCycleRate) } }
+    @Tracked var vu1Instant: Bool = true { didSet { commit(Self._vu1InstantConfig, vu1Instant) } }
+    @Tracked var vu1ThreadChoice: Int = 0 { didSet { commit(Self._vu1ThreadChoiceConfig, vu1ThreadChoice) } }
+    @Tracked var waitLoop: Bool = true { didSet { commit(Self._waitLoopConfig, waitLoop) } }
+    @Tracked var intcStat: Bool = true { didSet { commit(Self._intcStatConfig, intcStat) } }
+    @Tracked var eeCycleSkip: Int = 0 { didSet { commit(Self._eeCycleSkipConfig, eeCycleSkip) } }
+    @Tracked var vuFlagHack: Bool = true { didSet { commit(Self._vuFlagHackConfig, vuFlagHack) } }
+    @Tracked var enableCheats: Bool = false { didSet { commit(Self._enableCheatsConfig, enableCheats) } }
+    @Tracked var enablePatches: Bool = true { didSet { commit(Self._enablePatchesConfig, enablePatches) } }
+    @Tracked var enableGameFixes: Bool = true { didSet { commit(Self._enableGameFixesConfig, enableGameFixes) } }
+    @Tracked var enableGameDBHardwareFixes: Bool = true {
         didSet { commit(Self._enableGameDBHardwareFixesConfig, enableGameDBHardwareFixes) }
     }
-    var enableWidescreenPatches: Bool = false {
+    @Tracked var enableWidescreenPatches: Bool = false {
         didSet { commit(Self._enableWidescreenPatchesConfig, enableWidescreenPatches) }
     }
-    var enableNoInterlacingPatches: Bool = false {
+    @Tracked var enableNoInterlacingPatches: Bool = false {
         didSet { commit(Self._enableNoInterlacingPatchesConfig, enableNoInterlacingPatches) }
     }
-    var hostFilesystem: Bool = false { didSet { commit(Self._hostFilesystemConfig, hostFilesystem) } }
-    var autoTune: Bool = false { didSet { commit(Self._autoTuneConfig, autoTune) } }
+    @Tracked var hostFilesystem: Bool = false { didSet { commit(Self._hostFilesystemConfig, hostFilesystem) } }
+    @Tracked var autoTune: Bool = false { didSet { commit(Self._autoTuneConfig, autoTune) } }
 
     // ── Manual Game Fixes (EmuCore/Gamefixes/<key>) ──
     // Dictionary-backed because the 17 fixes are alike; each writes only its own INI key,
     // and they apply only while GameDB Core Fixes (enableGameFixes) is on.
-    var gameFixes: [String: Bool] = [:]
+    @Tracked var gameFixes: [String: Bool] = [:]
 
-    var renderer: Int = 17 { didSet { commit(Self._rendererConfig, renderer) } }
-    var upscaleMultiplier: Float = 1.0 { didSet { commit(Self._upscaleMultiplierConfig, upscaleMultiplier) } }
-    var vsyncQueueSize: Int = 8 { didSet {
+    @Tracked var renderer: Int = 17 { didSet { commit(Self._rendererConfig, renderer) } }
+    @Tracked var upscaleMultiplier: Float = 1.0 { didSet { commit(Self._upscaleMultiplierConfig, upscaleMultiplier) } }
+    @Tracked var vsyncQueueSize: Int = 8 { didSet {
         commit(Self._vsyncQueueSizeConfig, vsyncQueueSize)
         if vsyncQueueSize != oldValue { markFramePacingCustom() }
     }}
-    var textureFiltering: Int = 2 { didSet { commit(Self._textureFilteringConfig, textureFiltering) } }
-    var gsSplitChoice: Int = 0 { didSet { commit(Self._gsSplitChoiceConfig, gsSplitChoice) } }
-    var hardwareMipmapping: Bool = true { didSet { commit(Self._hardwareMipmappingConfig, hardwareMipmapping) } }
-    var fxaa: Bool = false { didSet { commit(Self._fxaaConfig, fxaa) } }
-    var casMode: Int = 0 { didSet { commit(Self._casModeConfig, casMode) } }
-    var casSharpness: Int = 50 { didSet { commit(Self._casSharpnessConfig, casSharpness) } }
-    var shaderChainEnabled: Bool = false { didSet {
+    @Tracked var textureFiltering: Int = 2 { didSet { commit(Self._textureFilteringConfig, textureFiltering) } }
+    @Tracked var gsSplitChoice: Int = 0 { didSet { commit(Self._gsSplitChoiceConfig, gsSplitChoice) } }
+    @Tracked var hardwareMipmapping: Bool = true { didSet { commit(Self._hardwareMipmappingConfig, hardwareMipmapping) } }
+    @Tracked var fxaa: Bool = false { didSet { commit(Self._fxaaConfig, fxaa) } }
+    @Tracked var casMode: Int = 0 { didSet { commit(Self._casModeConfig, casMode) } }
+    @Tracked var casSharpness: Int = 50 { didSet { commit(Self._casSharpnessConfig, casSharpness) } }
+    @Tracked var shaderChainEnabled: Bool = false { didSet {
         commit(Self._shaderChainEnabledConfig, shaderChainEnabled)
         ARMSX2Bridge.retryShaderChain()
     }}
-    var shaderChainPresetRef: String = "" { didSet {
+    @Tracked var shaderChainPresetRef: String = "" { didSet {
         commit(Self._shaderChainPresetRefConfig, shaderChainPresetRef)
         applyShaderChainSelection()
     }}
-    var interlaceMode: Int = 0 { didSet { commit(Self._interlaceModeConfig, interlaceMode) } }
-    var aspectRatio: Int = 1 { didSet { commit(Self._aspectRatioConfig, aspectRatio) } }
-    var blendingAccuracy: Int = 1 { didSet { commit(Self._blendingAccuracyConfig, blendingAccuracy) } }
-    var dithering: Int = 2 { didSet { commit(Self._ditheringConfig, dithering) } }
-    var trilinearFiltering: Int = -1 { didSet { commit(Self._trilinearFilteringConfig, trilinearFiltering) } }
-    var halfPixelOffset: Int = 0 { didSet { commit(Self._halfPixelOffsetConfig, halfPixelOffset) } }
-    var roundSprite: Int = 0 { didSet { commit(Self._roundSpriteConfig, roundSprite) } }
-    var alignSprite: Bool = false { didSet { commit(Self._alignSpriteConfig, alignSprite) } }
-    var mergeSprite: Bool = false { didSet { commit(Self._mergeSpriteConfig, mergeSprite) } }
-    var wildArmsOffset: Bool = false { didSet { commit(Self._wildArmsOffsetConfig, wildArmsOffset) } }
-    var textureOffsetX: Int {
+    @Tracked var interlaceMode: Int = 0 { didSet { commit(Self._interlaceModeConfig, interlaceMode) } }
+    @Tracked var aspectRatio: Int = 1 { didSet { commit(Self._aspectRatioConfig, aspectRatio) } }
+    @Tracked var blendingAccuracy: Int = 1 { didSet { commit(Self._blendingAccuracyConfig, blendingAccuracy) } }
+    @Tracked var dithering: Int = 2 { didSet { commit(Self._ditheringConfig, dithering) } }
+    @Tracked var trilinearFiltering: Int = -1 { didSet { commit(Self._trilinearFilteringConfig, trilinearFiltering) } }
+    @Tracked var halfPixelOffset: Int = 0 { didSet { commit(Self._halfPixelOffsetConfig, halfPixelOffset) } }
+    @Tracked var roundSprite: Int = 0 { didSet { commit(Self._roundSpriteConfig, roundSprite) } }
+    @Tracked var alignSprite: Bool = false { didSet { commit(Self._alignSpriteConfig, alignSprite) } }
+    @Tracked var mergeSprite: Bool = false { didSet { commit(Self._mergeSpriteConfig, mergeSprite) } }
+    @Tracked var wildArmsOffset: Bool = false { didSet { commit(Self._wildArmsOffsetConfig, wildArmsOffset) } }
+    @Tracked var textureOffsetX: Int {
         didSet {
             let normalized = Self.clampedTextureOffset(textureOffsetX)
             guard textureOffsetX == normalized else {
@@ -258,7 +257,7 @@ final class SettingsStore {
             requestGraphicsApplyGuarded()
         }
     }
-    var textureOffsetY: Int {
+    @Tracked var textureOffsetY: Int {
         didSet {
             let normalized = Self.clampedTextureOffset(textureOffsetY)
             guard textureOffsetY == normalized else {
@@ -269,7 +268,7 @@ final class SettingsStore {
             requestGraphicsApplyGuarded()
         }
     }
-    var skipDrawStart: Int {
+    @Tracked var skipDrawStart: Int {
         didSet {
             let normalized = Self.clampedSkipDraw(skipDrawStart)
             guard skipDrawStart == normalized else {
@@ -280,7 +279,7 @@ final class SettingsStore {
             requestGraphicsApplyGuarded()
         }
     }
-    var skipDrawEnd: Int {
+    @Tracked var skipDrawEnd: Int {
         didSet {
             let normalized = Self.clampedSkipDraw(skipDrawEnd)
             guard skipDrawEnd == normalized else {
@@ -291,75 +290,75 @@ final class SettingsStore {
             requestGraphicsApplyGuarded()
         }
     }
-    var loadTextureReplacements: Bool = false {
+    @Tracked var loadTextureReplacements: Bool = false {
         didSet { commit(Self._loadTextureReplacementsConfig, loadTextureReplacements) }
     }
-    var loadTextureReplacementsAsync: Bool = true {
+    @Tracked var loadTextureReplacementsAsync: Bool = true {
         didSet { commit(Self._loadTextureReplacementsAsyncConfig, loadTextureReplacementsAsync) }
     }
-    var precacheTextureReplacements: Bool = false {
+    @Tracked var precacheTextureReplacements: Bool = false {
         didSet { commit(Self._precacheTextureReplacementsConfig, precacheTextureReplacements) }
     }
-    var texturePreloading: Int = 2 { didSet { commit(Self._texturePreloadingConfig, texturePreloading) } }
-    var dumpReplaceableTextures: Bool = false {
+    @Tracked var texturePreloading: Int = 2 { didSet { commit(Self._texturePreloadingConfig, texturePreloading) } }
+    @Tracked var dumpReplaceableTextures: Bool = false {
         didSet { commit(Self._dumpReplaceableTexturesConfig, dumpReplaceableTextures) }
     }
-    var dumpReplaceableMipmaps: Bool = false {
+    @Tracked var dumpReplaceableMipmaps: Bool = false {
         didSet { commit(Self._dumpReplaceableMipmapsConfig, dumpReplaceableMipmaps) }
     }
-    var dumpTexturesWithFMVActive: Bool = false {
+    @Tracked var dumpTexturesWithFMVActive: Bool = false {
         didSet { commit(Self._dumpTexturesWithFMVActiveConfig, dumpTexturesWithFMVActive) }
     }
-    var dumpDirectTextures: Bool = true { didSet { commit(Self._dumpDirectTexturesConfig, dumpDirectTextures) } }
-    var dumpPaletteTextures: Bool = true { didSet { commit(Self._dumpPaletteTexturesConfig, dumpPaletteTextures) } }
+    @Tracked var dumpDirectTextures: Bool = true { didSet { commit(Self._dumpDirectTexturesConfig, dumpDirectTextures) } }
+    @Tracked var dumpPaletteTextures: Bool = true { didSet { commit(Self._dumpPaletteTexturesConfig, dumpPaletteTextures) } }
 
     // ── GS Hardware Fixes (EmuCore/GS) ──
-    var hwAccurateAlphaTest: Bool = false { didSet { commit(Self._hwAccurateAlphaTestConfig, hwAccurateAlphaTest) } }
-    var hwAA1: Bool = false { didSet { commit(Self._hwAA1Config, hwAA1) } }
-    var textureInsideRt: Int = 0 { didSet { commit(Self._textureInsideRtConfig, textureInsideRt) } }
-    var limit24BitDepth: Int = 0 { didSet { commit(Self._limit24BitDepthConfig, limit24BitDepth) } }
-    var nativeScaling: Int = 0 { didSet { commit(Self._nativeScalingConfig, nativeScaling) } }
-    var cpuClutRender: Int = 0 { didSet { commit(Self._cpuClutRenderConfig, cpuClutRender) } }
-    var cpuSpriteRenderBw: Int = 0 { didSet { commit(Self._cpuSpriteRenderBwConfig, cpuSpriteRenderBw) } }
-    var cpuSpriteRenderLevel: Int = 0 { didSet { commit(Self._cpuSpriteRenderLevelConfig, cpuSpriteRenderLevel) } }
-    var gpuTargetClut: Int = 0 { didSet { commit(Self._gpuTargetClutConfig, gpuTargetClut) } }
-    var bilinearUpscaleHack: Int = 0 { didSet { commit(Self._bilinearUpscaleHackConfig, bilinearUpscaleHack) } }
-    var maxAnisotropy: Int = 0 { didSet { commit(Self._maxAnisotropyConfig, maxAnisotropy) } }
-    var hardwareDownloadMode: Int = 0 { didSet { commit(Self._hardwareDownloadModeConfig, hardwareDownloadMode) } }
-    var tvShader: Int = 0 { didSet { commit(Self._tvShaderConfig, tvShader) } }
-    var upscaler: Int = 0 { didSet { commit(Self._upscalerConfig, upscaler) } }
-    var metalFXQuality: Int = 1 { didSet { commit(Self._metalFXQualityConfig, metalFXQuality) } }
+    @Tracked var hwAccurateAlphaTest: Bool = false { didSet { commit(Self._hwAccurateAlphaTestConfig, hwAccurateAlphaTest) } }
+    @Tracked var hwAA1: Bool = false { didSet { commit(Self._hwAA1Config, hwAA1) } }
+    @Tracked var textureInsideRt: Int = 0 { didSet { commit(Self._textureInsideRtConfig, textureInsideRt) } }
+    @Tracked var limit24BitDepth: Int = 0 { didSet { commit(Self._limit24BitDepthConfig, limit24BitDepth) } }
+    @Tracked var nativeScaling: Int = 0 { didSet { commit(Self._nativeScalingConfig, nativeScaling) } }
+    @Tracked var cpuClutRender: Int = 0 { didSet { commit(Self._cpuClutRenderConfig, cpuClutRender) } }
+    @Tracked var cpuSpriteRenderBw: Int = 0 { didSet { commit(Self._cpuSpriteRenderBwConfig, cpuSpriteRenderBw) } }
+    @Tracked var cpuSpriteRenderLevel: Int = 0 { didSet { commit(Self._cpuSpriteRenderLevelConfig, cpuSpriteRenderLevel) } }
+    @Tracked var gpuTargetClut: Int = 0 { didSet { commit(Self._gpuTargetClutConfig, gpuTargetClut) } }
+    @Tracked var bilinearUpscaleHack: Int = 0 { didSet { commit(Self._bilinearUpscaleHackConfig, bilinearUpscaleHack) } }
+    @Tracked var maxAnisotropy: Int = 0 { didSet { commit(Self._maxAnisotropyConfig, maxAnisotropy) } }
+    @Tracked var hardwareDownloadMode: Int = 0 { didSet { commit(Self._hardwareDownloadModeConfig, hardwareDownloadMode) } }
+    @Tracked var tvShader: Int = 0 { didSet { commit(Self._tvShaderConfig, tvShader) } }
+    @Tracked var upscaler: Int = 0 { didSet { commit(Self._upscalerConfig, upscaler) } }
+    @Tracked var metalFXQuality: Int = 1 { didSet { commit(Self._metalFXQualityConfig, metalFXQuality) } }
 
     /// What the running game really has, keyed by INI key. The INI is what the player
     /// asked for; between the two sit the two mask passes and the GameDB, and only the
     /// core can see the result. Empty until a game is running.
-    var graphicsHackStatus: [String: GraphicsHackStatus] = [:]
+    @Tracked var graphicsHackStatus: [String: GraphicsHackStatus] = [:]
 
-    var gsBoolHacks: [String: Bool] = [:]
+    @Tracked var gsBoolHacks: [String: Bool] = [:]
 
     // ── Screen / PCRTC (EmuCore/GS) ── display-output options, applied live.
-    var pcrtcOffsets: Bool = false { didSet { commit(Self._pcrtcOffsetsConfig, pcrtcOffsets) } }
-    var pcrtcOverscan: Bool = false { didSet { commit(Self._pcrtcOverscanConfig, pcrtcOverscan) } }
-    var pcrtcAntiBlur: Bool = true { didSet { commit(Self._pcrtcAntiBlurConfig, pcrtcAntiBlur) } }
-    var disableInterlaceOffset: Bool = false {
+    @Tracked var pcrtcOffsets: Bool = false { didSet { commit(Self._pcrtcOffsetsConfig, pcrtcOffsets) } }
+    @Tracked var pcrtcOverscan: Bool = false { didSet { commit(Self._pcrtcOverscanConfig, pcrtcOverscan) } }
+    @Tracked var pcrtcAntiBlur: Bool = true { didSet { commit(Self._pcrtcAntiBlurConfig, pcrtcAntiBlur) } }
+    @Tracked var disableInterlaceOffset: Bool = false {
         didSet { commit(Self._disableInterlaceOffsetConfig, disableInterlaceOffset) }
     }
-    var skipDuplicateFrames: Bool = true { didSet { commit(Self._skipDuplicateFramesConfig, skipDuplicateFrames) } }
-    var syncToHostRefresh: Bool = false { didSet {
+    @Tracked var skipDuplicateFrames: Bool = true { didSet { commit(Self._skipDuplicateFramesConfig, skipDuplicateFrames) } }
+    @Tracked var syncToHostRefresh: Bool = false { didSet {
         commit(Self._syncToHostRefreshConfig, syncToHostRefresh)
         if syncToHostRefresh != oldValue { markFramePacingCustom() }
     }}
-    var integerScaling: Bool = false { didSet { commit(Self._integerScalingConfig, integerScaling) } }
+    @Tracked var integerScaling: Bool = false { didSet { commit(Self._integerScalingConfig, integerScaling) } }
 
     // ── Shade Boost (EmuCore/GS) ── post-process color adjustment, applied live.
-    var shadeBoost: Bool = false { didSet { commit(Self._shadeBoostConfig, shadeBoost) } }
-    var shadeBoostBrightness: Int = 50 { didSet { commit(Self._shadeBoostBrightnessConfig, shadeBoostBrightness) } }
-    var shadeBoostContrast: Int = 50 { didSet { commit(Self._shadeBoostContrastConfig, shadeBoostContrast) } }
-    var shadeBoostSaturation: Int = 50 { didSet { commit(Self._shadeBoostSaturationConfig, shadeBoostSaturation) } }
-    var shadeBoostGamma: Int = 50 { didSet { commit(Self._shadeBoostGammaConfig, shadeBoostGamma) } }
+    @Tracked var shadeBoost: Bool = false { didSet { commit(Self._shadeBoostConfig, shadeBoost) } }
+    @Tracked var shadeBoostBrightness: Int = 50 { didSet { commit(Self._shadeBoostBrightnessConfig, shadeBoostBrightness) } }
+    @Tracked var shadeBoostContrast: Int = 50 { didSet { commit(Self._shadeBoostContrastConfig, shadeBoostContrast) } }
+    @Tracked var shadeBoostSaturation: Int = 50 { didSet { commit(Self._shadeBoostSaturationConfig, shadeBoostSaturation) } }
+    @Tracked var shadeBoostGamma: Int = 50 { didSet { commit(Self._shadeBoostGammaConfig, shadeBoostGamma) } }
 
     // ── OSD Overlay ──
-    var osdPreset: OsdPreset {
+    @Tracked var osdPreset: OsdPreset {
         didSet {
             // Only a user change cascades into the OSD flags, so a bulk reload keeps them.
             guard !suppressINIWrites else { return }
@@ -381,7 +380,7 @@ final class SettingsStore {
         }
     }
     // Frame Pacing — consolidated EmuCore/GS + SPU2/Output + Framerate surface.
-    var framePacingPreset: FramePacingPreset = .optimal {
+    @Tracked var framePacingPreset: FramePacingPreset = .optimal {
         didSet {
             // Only a user change cascades into the pacing keys, so a bulk reload keeps them.
             guard !suppressINIWrites else { return }
@@ -395,83 +394,83 @@ final class SettingsStore {
             }
         }
     }
-    var adaptiveResolutionEnabled: Bool = false { didSet {
+    @Tracked var adaptiveResolutionEnabled: Bool = false { didSet {
         commit(Self._adaptiveResolutionEnabledConfig, adaptiveResolutionEnabled)
         // Not while the INI is loading: setEnabled reads SettingsStore.shared, and we are inside
         // that very initializer. init starts the controller itself once it has finished.
         guard !suppressINIWrites else { return }
         FrameTimeDynamicResolutionController.shared.setEnabled(adaptiveResolutionEnabled)
     }}
-    var lastActiveOsdPreset: OsdPreset = .simple { didSet { commit(Self._lastActiveOsdPresetConfig, lastActiveOsdPreset) } }
-    var osdPerformancePosition = SettingsStore.defaultOsdPerformancePosition {
+    @Tracked var lastActiveOsdPreset: OsdPreset = .simple { didSet { commit(Self._lastActiveOsdPresetConfig, lastActiveOsdPreset) } }
+    @Tracked var osdPerformancePosition = SettingsStore.defaultOsdPerformancePosition {
         didSet { commit(Self._osdPerformancePositionConfig, osdPerformancePosition) }
     }
-    var osdShowMessages: Bool = true { didSet { commit(Self._osdShowMessagesConfig, osdShowMessages) } }
-    var osdShowFPS: Bool = false { didSet {
+    @Tracked var osdShowMessages: Bool = true { didSet { commit(Self._osdShowMessagesConfig, osdShowMessages) } }
+    @Tracked var osdShowFPS: Bool = false { didSet {
         commit(Self._osdShowFPSConfig, osdShowFPS)
         markOsdCustom()
     }}
-    var osdShowVPS: Bool = false { didSet {
+    @Tracked var osdShowVPS: Bool = false { didSet {
         commit(Self._osdShowVPSConfig, osdShowVPS)
         markOsdCustom()
     }}
-    var osdShowSpeed: Bool = false { didSet {
+    @Tracked var osdShowSpeed: Bool = false { didSet {
         commit(Self._osdShowSpeedConfig, osdShowSpeed)
         markOsdCustom()
     }}
-    var osdShowCPU: Bool = false { didSet {
+    @Tracked var osdShowCPU: Bool = false { didSet {
         commit(Self._osdShowCPUConfig, osdShowCPU)
         markOsdCustom()
     }}
-    var osdShowGPU: Bool = false { didSet {
+    @Tracked var osdShowGPU: Bool = false { didSet {
         commit(Self._osdShowGPUConfig, osdShowGPU)
         markOsdCustom()
     }}
-    var osdShowResolution: Bool = false { didSet {
+    @Tracked var osdShowResolution: Bool = false { didSet {
         commit(Self._osdShowResolutionConfig, osdShowResolution)
         markOsdCustom()
     }}
-    var osdShowGSStats: Bool = false { didSet {
+    @Tracked var osdShowGSStats: Bool = false { didSet {
         commit(Self._osdShowGSStatsConfig, osdShowGSStats)
         markOsdCustom()
     }}
-    var osdShowIndicators: Bool = false { didSet {
+    @Tracked var osdShowIndicators: Bool = false { didSet {
         commit(Self._osdShowIndicatorsConfig, osdShowIndicators)
         markOsdCustom()
     }}
-    var osdShowSettings: Bool = false { didSet {
+    @Tracked var osdShowSettings: Bool = false { didSet {
         commit(Self._osdShowSettingsConfig, osdShowSettings)
         markOsdCustom()
     }}
-    var osdShowInputs: Bool = false { didSet {
+    @Tracked var osdShowInputs: Bool = false { didSet {
         commit(Self._osdShowInputsConfig, osdShowInputs)
         markOsdCustom()
     }}
-    var osdShowFrameTimes: Bool = false { didSet {
+    @Tracked var osdShowFrameTimes: Bool = false { didSet {
         commit(Self._osdShowFrameTimesConfig, osdShowFrameTimes)
         markOsdCustom()
     }}
-    var osdShowVersion: Bool = false { didSet {
+    @Tracked var osdShowVersion: Bool = false { didSet {
         commit(Self._osdShowVersionConfig, osdShowVersion)
         markOsdCustom()
     }}
-    var osdShowHardwareInfo: Bool = false { didSet {
+    @Tracked var osdShowHardwareInfo: Bool = false { didSet {
         commit(Self._osdShowHardwareInfoConfig, osdShowHardwareInfo)
         markOsdCustom()
     }}
-    var osdShowTextureReplacements: Bool = false {
+    @Tracked var osdShowTextureReplacements: Bool = false {
         didSet { commit(Self._osdShowTextureReplacementsConfig, osdShowTextureReplacements) }
     }
-    var osdShowDeviceStats: Bool = false { didSet {
+    @Tracked var osdShowDeviceStats: Bool = false { didSet {
         commit(Self._osdShowDeviceStatsConfig, osdShowDeviceStats)
         markOsdCustom()
     }}
 
     let controller: Controller
-    var appLanguage: AppLanguage = .system { didSet { commit(Self._appLanguageConfig, appLanguage) } }
+    @Tracked var appLanguage: AppLanguage = .system { didSet { commit(Self._appLanguageConfig, appLanguage) } }
 
-    var autoOpenStikDebug: Bool = false { didSet { commit(Self._autoOpenStikDebugConfig, autoOpenStikDebug) } }
-    var jitScriptProtocol = JITScriptProtocol.defaultValue {
+    @Tracked var autoOpenStikDebug: Bool = false { didSet { commit(Self._autoOpenStikDebugConfig, autoOpenStikDebug) } }
+    @Tracked var jitScriptProtocol = JITScriptProtocol.defaultValue {
         didSet { commit(Self._jitScriptProtocolConfig, jitScriptProtocol) }
     }
 

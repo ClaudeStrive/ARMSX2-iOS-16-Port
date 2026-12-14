@@ -28,6 +28,7 @@ private final class ControllerAccessibilityScopeProbeView: UIView {
 }
 
 private struct ControllerAccessibilityScopeProbe: UIViewRepresentable {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let session: ControllerAccessibilityNavigationSession
 
     func makeUIView(context: Context) -> ControllerAccessibilityScopeProbeView {
@@ -81,6 +82,7 @@ private struct ControllerAccessibilityRegisteringToggleStyle: ToggleStyle {
 }
 
 private struct ControllerAccessibilityFocusOverlay: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let session: ControllerAccessibilityNavigationSession
     let controllerInput: MenuControllerInputRouter?
     let style: ControllerNavigationOrbStyle
@@ -134,6 +136,7 @@ private struct ControllerAccessibilityFocusOverlay: View {
 /// the SwiftUI content hierarchy. Install their focus presentation directly in
 /// the window so the neon and orbs cannot be hidden behind the navigation bar.
 private struct ControllerAccessibilityWindowFocusOverlay: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let session: ControllerAccessibilityNavigationSession
     let controllerInput: MenuControllerInputRouter?
     let style: ControllerNavigationOrbStyle
@@ -287,6 +290,7 @@ private struct ControllerAccessibilityWindowFocusOverlayInstaller:
 }
 
 private struct ControllerAccessibilityNavigationModifier: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let controllerInput: MenuControllerInputRouter?
     let isActive: Bool
     let scopeKey: String
@@ -333,37 +337,37 @@ private struct ControllerAccessibilityNavigationModifier: ViewModifier {
         _ content: Body
     ) -> some View {
         content
-            .onChange(of: isActive) { _, _ in updateRegistration() }
-            .onChange(of: scopeKey) { _, _ in updateRegistration() }
-            .onChange(of: boundaryRules) { _, _ in updateRegistration() }
-            .onChange(of: directionalLinks) { _, _ in updateRegistration() }
-            .onChange(of: prioritizesDirectionalLinks) { _, _ in
+            .onChangeCompat(of: isActive) { _, _ in updateRegistration() }
+            .onChangeCompat(of: scopeKey) { _, _ in updateRegistration() }
+            .onChangeCompat(of: boundaryRules) { _, _ in updateRegistration() }
+            .onChangeCompat(of: directionalLinks) { _, _ in updateRegistration() }
+            .onChangeCompat(of: prioritizesDirectionalLinks) { _, _ in
                 updateRegistration()
             }
-            .onChange(of: confinesHorizontalFocusMovement) { _, _ in
+            .onChangeCompat(of: confinesHorizontalFocusMovement) { _, _ in
                 updateRegistration()
             }
-            .onChange(of: wrapsAtListEnds) { _, _ in updateRegistration() }
-            .onChange(of: focusScrollBehavior) { _, _ in updateRegistration() }
-            .onChange(of: focusViewportEdgeMargin) { _, _ in
+            .onChangeCompat(of: wrapsAtListEnds) { _, _ in updateRegistration() }
+            .onChangeCompat(of: focusScrollBehavior) { _, _ in updateRegistration() }
+            .onChangeCompat(of: focusViewportEdgeMargin) { _, _ in
                 updateRegistration()
             }
-            .onChange(of: focusTopAlignmentMargin) { _, _ in
+            .onChangeCompat(of: focusTopAlignmentMargin) { _, _ in
                 updateRegistration()
             }
-            .onChange(of: focusBottomAlignmentMargin) { _, _ in
+            .onChangeCompat(of: focusBottomAlignmentMargin) { _, _ in
                 updateRegistration()
             }
-            .onChange(of: preferredInitialFocusLabel) { _, _ in
+            .onChangeCompat(of: preferredInitialFocusLabel) { _, _ in
                 updateRegistration()
             }
-            .onChange(of: preferredLastEntryLabel) { _, _ in
+            .onChangeCompat(of: preferredLastEntryLabel) { _, _ in
                 updateRegistration()
             }
-            .onChange(of: preferredTrailingFocusLabels) { _, _ in
+            .onChangeCompat(of: preferredTrailingFocusLabels) { _, _ in
                 updateRegistration()
             }
-            .onChange(of: declaredTargetOrder) { _, _ in updateRegistration() }
+            .onChangeCompat(of: declaredTargetOrder) { _, _ in updateRegistration() }
     }
 
     private func inputLifecycle<Body: View>(
@@ -397,18 +401,18 @@ private struct ControllerAccessibilityNavigationModifier: ViewModifier {
                 }
                 updateRegistration()
             }
-            .onChange(of: controllerInput?.hasConnectedController) { _, _ in
+            .onChangeCompat(of: controllerInput?.hasConnectedController) { _, _ in
                 updateRegistration()
             }
-            .onChange(of: controllerInput?.isMenuActive) { _, _ in
+            .onChangeCompat(of: controllerInput?.isMenuActive) { _, _ in
                 updateRegistration()
             }
             // A touch drops every session, and a screen that keeps its router
             // gets no other signal when the pad takes over again.
-            .onChange(of: controllerInput?.isControllerNavigationEnabled) { _, enabled in
+            .onChangeCompat(of: controllerInput?.isControllerNavigationEnabled) { _, enabled in
                 if enabled == true { updateRegistration() }
             }
-            .onChange(of: controllerInput?.focusReleaseSequence) { _, _ in
+            .onChangeCompat(of: controllerInput?.focusReleaseSequence) { _, _ in
                 // Analog begin/end is delivered synchronously to its owner.
                 // A delayed SwiftUI observation must not hide a newer focus.
                 if navigationIsActive,

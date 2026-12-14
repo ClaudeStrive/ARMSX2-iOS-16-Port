@@ -30,6 +30,7 @@ enum AppearancePaletteOptions {
 /// One picker target plus an explicit custom-colour action.
 /// Step buttons stay touch-only so each row has predictable controller order.
 struct AppearanceColourPickerRow<Value: Hashable>: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let title: String
     let id: String
     @Binding var selection: Value

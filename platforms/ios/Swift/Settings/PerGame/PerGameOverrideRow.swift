@@ -6,6 +6,7 @@ import SwiftUI
 /// A menu that starts with "Same", which follows the setting for all games. Not a native Picker:
 /// that one wraps a long value, and the panel has to stay compact over a running game.
 struct PerGamePicker<Value: Hashable>: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     private let title: String
     private let id: String
     @Binding private var selection: Value
@@ -166,6 +167,7 @@ enum PerGameText {
 
 /// How many settings on a page are the game's own. Shows nothing for none.
 struct PerGameChangeCount: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let count: Int
 
     var body: some View {

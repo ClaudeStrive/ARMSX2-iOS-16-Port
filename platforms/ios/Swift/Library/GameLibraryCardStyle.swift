@@ -46,6 +46,7 @@ struct GameLibraryCardStyle: Equatable {
 
 /// The small mark on a game that has settings of its own. VoiceOver reads it from the card.
 struct GameOwnSettingsMark: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let game: ISOEntry
 
     var body: some View {
@@ -82,6 +83,7 @@ private struct RunningCoverGlowPhase {
 /// Instantiated only for a cover that is actively glowing. Ordinary cards do
 /// not own animation state, shadow passes, or background tasks.
 struct GameCoverThemeGlowModifier: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let primaryColor: Color
     let secondaryColor: Color
     @State private var phase = RunningCoverGlowPhase.initial

@@ -5,6 +5,7 @@ import SwiftUI
 
 /// Opaque, like the overlay's Reduce Transparency look: glass would blur the pieces under it into smudges.
 struct PadEditorSurface: ViewModifier {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @Environment(\.uiAccentColour) private var accent
 
     func body(content: Content) -> some View {
@@ -41,6 +42,7 @@ struct PadEditorHeightCap: Layout {
 
 /// A card under the bar, so a controller can reach every row; it scrolls when taller than `maxHeight`.
 struct PadEditorDropCard<Content: View>: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     var maxHeight: CGFloat = .infinity
     @ViewBuilder let content: Content
     @Environment(\.horizontalSizeClass) private var sizeClass
@@ -73,6 +75,7 @@ extension View {
 
 /// What the controller does right now, on one line or, when that does not fit, two.
 struct PadEditorControllerHint: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let parts: [ControllerHintLine.Part]
 
     var body: some View {
@@ -108,6 +111,7 @@ extension PadEditorSlot {
 }
 
 struct PadEditorMoreCard: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let editor: PadEditor
     let maxHeight: CGFloat
     @Binding var snap: Bool
@@ -156,6 +160,7 @@ struct PadEditorMoreCard: View {
 
 /// Switching only loads a layout into the draft; Duplicate and Rename write the layouts file at once.
 struct PadEditorLayoutsCard: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let presets: [PadLayoutPreset]
     /// Nil is the Current Layout.
     let openID: String?
@@ -226,6 +231,7 @@ struct PadEditorLayoutsCard: View {
 
 /// Resets ask first, except for one piece, which Undo covers.
 struct PadEditorResetCard: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let editor: PadEditor
     let maxHeight: CGFloat
     let onClose: () -> Void
@@ -292,6 +298,7 @@ struct PadEditorResetCard: View {
 }
 
 struct PadEditorSaveCard: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     /// "Update “<name>”" or "Update Current Layout"; nil hides the row.
     let updateLabel: String?
     let hasGame: Bool
@@ -372,6 +379,7 @@ struct PadEditorSaveCard: View {
 }
 
 struct PadEditorBar: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let editor: PadEditor
     let title: String
     let subtitle: String

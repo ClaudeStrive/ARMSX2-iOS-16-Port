@@ -35,18 +35,17 @@ private enum ManifestRead {
 }
 
 @MainActor
-@Observable
-final class VPadSkinLibraryStore {
+final class VPadSkinLibraryStore: ObservationShimObject {
     static let shared = VPadSkinLibraryStore()
     static let schemaVersion = 1
 
     private let libraryURL: URL
     private let assetsRootURL: URL
     private let legacyCustomSkinURL: URL?
-    private(set) var importedDescriptors: [VPadSkinDescriptor] = []
-    private var didMigrateLegacyCustomSkin = false
+    @Tracked private(set) var importedDescriptors: [VPadSkinDescriptor] = []
+    @Tracked private var didMigrateLegacyCustomSkin = false
 
-    var selectedSkinID: String {
+    @Tracked var selectedSkinID: String {
         didSet {
             if selectedSkinID != oldValue {
                 persist()

@@ -47,6 +47,7 @@ private struct SettingsPresetsMessage: Identifiable {
 /// Plain system folder picker. The selected URL is forwarded unchanged so its
 /// provider-granted access token remains attached.
 private struct ARMSX2FolderPicker: UIViewControllerRepresentable {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let onComplete: (Result<URL, Error>) -> Void
 
     func makeCoordinator() -> Coordinator {
@@ -90,6 +91,7 @@ private struct ARMSX2FolderPicker: UIViewControllerRepresentable {
 }
 
 struct SettingsPresetsView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @State private var settings = SettingsStore.shared
     @Environment(\.uiAccentColour) private var accentColour
     @State private var folderAccess = InitialContentBootstrap.shared

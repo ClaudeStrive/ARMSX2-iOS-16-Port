@@ -3,6 +3,7 @@
 import SwiftUI
 
 struct OrbitKeysSettingsPanel: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @ObservedObject var model: OrbitKeysModel
     let onClose: () -> Void
     @Environment(\.uiAccentColour) private var themeAccent
@@ -37,7 +38,7 @@ struct OrbitKeysSettingsPanel: View {
                             .padding(.trailing, 14)
                             .padding(.bottom, 18)
                     }
-                    .onChange(of: model.selectedKeyboardSettingsOption) { _, option in
+                    .onChangeCompat(of: model.selectedKeyboardSettingsOption) { _, option in
                         withAnimation(.easeInOut(duration: 0.18)) {
                             scrollProxy.scrollTo(option, anchor: .center)
                         }
@@ -63,6 +64,7 @@ struct OrbitKeysSettingsPanel: View {
 }
 
 private struct OrbitKeysSettingsControls: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @ObservedObject var model: OrbitKeysModel
 
     var body: some View {

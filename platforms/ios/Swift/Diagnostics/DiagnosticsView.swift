@@ -4,6 +4,7 @@
 import SwiftUI
 
 struct DiagnosticsView: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     @State private var settings = SettingsStore.shared
     @State private var rows: [SessionRow] = []
     @State private var pending: Set<String> = []

@@ -6,6 +6,7 @@ import SwiftUI
 /// Up to 32 characters. With a controller the name is typed on OrbitKeys, which has no limit
 /// of its own, so the name is cut when it comes back.
 struct SaveStateRenameCard: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let settings: SettingsStore
     let title: String
     let placeholder: String
@@ -54,7 +55,7 @@ struct SaveStateRenameCard: View {
                     .foregroundStyle(OverlayTheme.textPrimary)
                     .submitLabel(.done)
                     .onSubmit(onConfirm)
-                    .onChange(of: text) { _, value in
+                    .onChangeCompat(of: text) { _, value in
                         if value.count > SaveStateSlot.nameLimit {
                             text = String(value.prefix(SaveStateSlot.nameLimit))
                         }
@@ -108,7 +109,8 @@ struct SaveStateRenameCard: View {
 
 /// The same settings as in Settings > Emulator.
 struct SaveStateAutoSaveCard: View {
-    @Bindable var settings: SettingsStore
+    @ObservedObject private var observationShim = ObservationShim.shared
+    @ObservedObject var settings: SettingsStore
     let ids: (enabled: String, interval: String, leave: String, battery: String, done: String)
     let onDone: () -> Void
 
@@ -178,6 +180,7 @@ struct SaveStateAutoSaveCard: View {
 
 /// After a load, delete or save-over: what happened, and an Undo that lasts as long as Settings says.
 struct SaveStateUndoToast: View {
+    @ObservedObject private var observationShim = ObservationShim.shared
     let undo: SaveStateUndoModel
     let settings: SettingsStore
     let hint: ControllerHintLine?
@@ -248,7 +251,7 @@ struct SaveStateUndoToast: View {
             .accessibilityElement(children: .contain)
             .accessibilityFocused($focused)
             .accessibilityAction(.escape) { undo.finish() }
-            .onChange(of: focused) { _, value in undo.focusHeld = value }
+            .onChangeCompat(of: focused) { _, value in undo.focusHeld = value }
         }
     }
 }
