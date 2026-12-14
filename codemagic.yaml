@@ -1,0 +1,68 @@
+# Codemagic build of the iOS 16 / TrollStore .tipa (mirrors .github/workflows/ios16.yml).
+# Used because GitHub-hosted Mac runners are not being assigned to this repo.
+workflows:
+  ios16-tipa:
+    name: iOS 16 TrollStore IPA
+    instance_type: mac_mini_m2
+    max_build_duration: 120
+    environment:
+      xcode: latest
+    cache:
+      cache_paths:
+        - $CM_BUILD_DIR/platforms/ios/build/core-device
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: main
+    scripts:
+      - name: Toolchain
+        script: |
+          xcodebuild -version
+          if ! command -v rustup >/dev/null 2>&1; then
+            curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+          fi
+          source "$HOME/.cargo/env" 2>/dev/null || true
+          rustup target add aarch64-apple-ios
+          brew install ninja ldid
+      - name: Build the prebuilt core
+        script: |
+          source "$HOME/.cargo/env" 2>/dev/null || true
+          platforms/ios/scripts/build-ios-core.sh device
+      - name: Configure the app
+        script: |
+          cd platforms/ios
+          cmake -G Xcode -B build/device \
+            -DCMAKE_SYSTEM_NAME=iOS -DCMAKE_OSX_ARCHITECTURES=arm64 \
+            -DARMSX2_REAL_DEVICE=ON -DARMSX2_IOS_DEPLOYMENT_TARGET=16.0
+      - name: Build the app
+        script: |
+          source "$HOME/.cargo/env" 2>/dev/null || true
+          cd platforms/ios
+          mkdir -p "$CM_EXPORT_DIR"
+          set -o pipefail
+          if ! cmake --build build/device --config Release -- -quiet -sdk iphoneos \
+              CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO 2>&1 | tee build/xcodebuild.log; then
+            grep -E "error:" build/xcodebuild.log | sort -u | head -400 > "$CM_EXPORT_DIR/errors.txt" || true
+            cp build/xcodebuild.log "$CM_EXPORT_DIR/" || true
+            exit 1
+          fi
+      - name: Package TrollStore .tipa
+        script: |
+          cd platforms/ios
+          SHORT_SHA=$(git rev-parse --short=8 HEAD)
+          APP_PATH=$(find build/device -name "ARMSX2iOS.app" -type d | head -1)
+          test -n "$APP_PATH"
+          STAGING=$(mktemp -d)
+          mkdir -p "$STAGING/Payload"
+          cp -R "$APP_PATH" "$STAGING/Payload/"
+          APP="$STAGING/Payload/$(basename "$APP_PATH")"
+          find "$APP" \( -name "*.dylib" -o -path "*/Frameworks/*.framework" \) -print0 | while IFS= read -r -d '' f; do
+            if [ -d "$f" ]; then ldid -S "$f/$(basename "$f" .framework)"; else ldid -S "$f"; fi
+          done
+          ldid -STrollStore.entitlements "$APP/ARMSX2iOS"
+          mkdir -p "$CM_BUILD_DIR/out"
+          (cd "$STAGING" && zip -qr "$CM_BUILD_DIR/out/ARMSX2-iOS16-$SHORT_SHA.tipa" Payload -x "*.DS_Store")
+    artifacts:
+      - out/*.tipa
+      - $CM_EXPORT_DIR/*
