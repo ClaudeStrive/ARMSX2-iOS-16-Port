@@ -17,14 +17,17 @@ concurrency:
 jobs:
   ios:
     name: iOS 16 (arm64, TrollStore IPA)
-    runs-on: xcode-27
+    runs-on: macos-26
     timeout-minutes: 150
     steps:
       - uses: actions/checkout@v7
 
       - name: Select Xcode
         run: |
-          sudo xcode-select -switch /Applications/Xcode.app
+          ls -d /Applications/Xcode*.app
+          # Prefer the newest installed Xcode (ARMSX2 references iOS 27 APIs).
+          XCODE=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
+          sudo xcode-select -switch "$XCODE"
           xcodebuild -version
 
       # librashader is built by cargo for iOS; without this target CMake turns shader
