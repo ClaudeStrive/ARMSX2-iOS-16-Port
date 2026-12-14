@@ -1,0 +1,123 @@
+# Builds the iOS 16 / TrollStore .ipa for the ARMSX2 iOS 16 port.
+# Upstream ARMSX2's multi-platform workflows were removed from this fork so that
+# each push only spends Mac runner time on the iOS build.
+name: iOS 16 IPA
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**/*.md'
+  workflow_dispatch:
+
+concurrency:
+  group: ios16-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ios:
+    name: iOS 16 (arm64, TrollStore IPA)
+    runs-on: xcode-27
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Select Xcode
+        run: |
+          sudo xcode-select -switch /Applications/Xcode.app
+          xcodebuild -version
+
+      # librashader is built by cargo for iOS; without this target CMake turns shader
+      # support off and the app hides Shaders.
+      - name: Install Rust iOS target
+        run: rustup target add aarch64-apple-ios
+
+      - name: Install Ninja and ldid
+        run: brew install ninja ldid
+
+      # Same idea as upstream: key the prebuilt core on everything that feeds it, plus the
+      # runner image (the precompiled header records SDK header mtimes).
+      - name: Compute the core cache key
+        id: core-key
+        run: |
+          echo "key=ios16-core-device-$({ xcodebuild -version; echo "${ImageOS:-}-${ImageVersion:-}"; cmake --version | head -1; ninja --version; rustc --version; git rev-parse HEAD:pcsx2 HEAD:common HEAD:3rdparty HEAD:cmake HEAD:bin/resources/shaders HEAD:platforms/android/app/src/main/cpp/3rdparty HEAD:platforms/ios/CMakeLists.txt HEAD:platforms/ios/cmake HEAD:platforms/ios/3rdparty HEAD:platforms/ios/patches HEAD:platforms/ios/scripts/build-ios-core.sh; } | shasum | cut -c1-40)" >> "$GITHUB_OUTPUT"
+
+      - name: Restore the prebuilt core
+        id: core-cache
+        uses: actions/cache/restore@v6
+        with:
+          path: platforms/ios/build/core-device
+          key: ${{ steps.core-key.outputs.key }}
+
+      - name: Age the checkout behind the prebuilt core
+        run: find . -path ./.git -prune -o -path ./platforms/ios/build -prune -o -exec touch -h -t 200001010000 {} +
+
+      - name: Build the prebuilt core
+        run: platforms/ios/scripts/build-ios-core.sh device
+
+      - name: Save the prebuilt core
+        if: steps.core-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: platforms/ios/build/core-device
+          key: ${{ steps.core-key.outputs.key }}
+
+      - name: Configure (CMake, Xcode generator, device SDK, no signing)
+        working-directory: platforms/ios
+        run: >
+          cmake -G Xcode -B build/device
+          -DCMAKE_SYSTEM_NAME=iOS
+          -DCMAKE_OSX_ARCHITECTURES=arm64
+          -DARMSX2_REAL_DEVICE=ON
+          -DARMSX2_IOS_DEPLOYMENT_TARGET=16.0
+
+      # -quiet plus a filtered error list keeps the log readable when the build fails.
+      - name: Build (iphoneos SDK, unsigned)
+        working-directory: platforms/ios
+        run: |
+          set -o pipefail
+          cmake --build build/device --config Release -- -quiet -sdk iphoneos \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO 2>&1 | tee build/xcodebuild.log
+      - name: Summarise compile errors
+        if: failure()
+        working-directory: platforms/ios
+        run: |
+          grep -E "error:" build/xcodebuild.log | sort -u | head -400 | tee build/errors.txt || true
+      - name: Upload build log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: |
+            platforms/ios/build/xcodebuild.log
+            platforms/ios/build/errors.txt
+          if-no-files-found: ignore
+
+      # TrollStore keeps whatever entitlements ldid embeds, so fake-sign the main binary
+      # with the TrollStore entitlement set before zipping.
+      - name: Package TrollStore .ipa
+        working-directory: platforms/ios
+        run: |
+          SHORT_SHA=$(echo "${{ github.sha }}" | cut -c1-8)
+          IPA_NAME="ARMSX2-iOS16-${SHORT_SHA}.tipa"
+          APP_PATH=$(find build/device -name "ARMSX2iOS.app" -type d | head -1)
+          test -n "$APP_PATH" || { echo "ARMSX2iOS.app not found"; exit 1; }
+          STAGING=$(mktemp -d)
+          mkdir -p "$STAGING/Payload"
+          cp -R "$APP_PATH" "$STAGING/Payload/"
+          APP="$STAGING/Payload/$(basename "$APP_PATH")"
+          find "$APP" \( -name "*.dylib" -o -path "*/Frameworks/*.framework" \) -print0 | while IFS= read -r -d '' f; do
+            if [ -d "$f" ]; then ldid -S "$f/$(basename "$f" .framework)"; else ldid -S "$f"; fi
+          done
+          ldid -STrollStore.entitlements "$APP/ARMSX2iOS"
+          ldid -e "$APP/ARMSX2iOS"
+          (cd "$STAGING" && zip -qr "$GITHUB_WORKSPACE/$IPA_NAME" Payload -x "*.DS_Store")
+          echo "IPA_NAME=$IPA_NAME" >> "$GITHUB_ENV"
+          ls -lh "$GITHUB_WORKSPACE/$IPA_NAME"
+
+      - name: Upload .tipa
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.IPA_NAME }}
+          path: ${{ github.workspace }}/${{ env.IPA_NAME }}
+          if-no-files-found: error
