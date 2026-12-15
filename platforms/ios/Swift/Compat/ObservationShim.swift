@@ -42,27 +42,24 @@ final class ObservationShim: ObservableObject {
     nonisolated(unsafe) private static var windowStart = CFAbsoluteTimeGetCurrent()
     nonisolated(unsafe) private static var windowPings = 0
     nonisolated(unsafe) private static var siteCounts: [TrackedSite: Int] = [:]
-    nonisolated(unsafe) private static var throttled = false
 
-    /// Above this many pings per second the shim stops sending synchronously and
-    /// coalesces to one update per main-queue turn, so a feedback loop slows the
-    /// UI down instead of freezing it.
+    /// Above this many pings per second the shim logs the hottest properties, to
+    /// find render feedback loops.
     private nonisolated static let stormThreshold = 240
 
     private init() {}
 
     /// Called on every tracked write that changed a value, from any thread.
+    ///
+    /// The update is always sent on a later main-queue turn, never synchronously:
+    /// the ping runs inside the property's setter, and SwiftUI can re-render
+    /// synchronously from objectWillChange when it is mid-update (onChange, layout),
+    /// so a view reading that same property would hit Swift's exclusive-access
+    /// check and crash. The cost is that withAnimation around a model write does
+    /// not animate on iOS 16.
     nonisolated static func ping(_ site: TrackedSite) {
         if Thread.isMainThread {
             noteMainPing(site)
-            if throttled {
-                scheduleMainHop()
-                return
-            }
-            MainActor.assumeIsolated {
-                shared.objectWillChange.send()
-            }
-            return
         }
         scheduleMainHop()
     }
@@ -80,7 +77,6 @@ final class ObservationShim: ObservableObject {
             fputs("@@SHIM_STORM@@ pings_per_s=\(windowPings) top=\(top)\n", stderr)
             fflush(stderr)
         }
-        throttled = storming
         windowStart = now
         windowPings = 0
         siteCounts.removeAll(keepingCapacity: true)
