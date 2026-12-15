@@ -16,6 +16,21 @@ import SwiftUI
 /// keep `$model.property` bindings through @ObservedObject (the old @Bindable use).
 protocol ObservationShimObject: AnyObject, ObservableObject {}
 
+/// Where a tracked property was declared, for the ping-storm log.
+struct TrackedSite: Hashable {
+    let file: StaticString
+    let line: UInt
+
+    static func == (lhs: TrackedSite, rhs: TrackedSite) -> Bool {
+        lhs.line == rhs.line && lhs.file.utf8Start == rhs.file.utf8Start
+    }
+
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(UInt(bitPattern: file.utf8Start))
+        hasher.combine(line)
+    }
+}
+
 @MainActor
 final class ObservationShim: ObservableObject {
     static let shared = ObservationShim()
@@ -23,17 +38,56 @@ final class ObservationShim: ObservableObject {
     nonisolated private static let lock = NSLock()
     nonisolated(unsafe) private static var mainHopScheduled = false
 
+    // Main-thread-only bookkeeping for ping storms (render -> write -> render).
+    nonisolated(unsafe) private static var windowStart = CFAbsoluteTimeGetCurrent()
+    nonisolated(unsafe) private static var windowPings = 0
+    nonisolated(unsafe) private static var siteCounts: [TrackedSite: Int] = [:]
+    nonisolated(unsafe) private static var throttled = false
+
+    /// Above this many pings per second the shim stops sending synchronously and
+    /// coalesces to one update per main-queue turn, so a feedback loop slows the
+    /// UI down instead of freezing it.
+    private nonisolated static let stormThreshold = 240
+
     private init() {}
 
-    /// Called on every tracked write, from any thread.
-    nonisolated static func ping() {
+    /// Called on every tracked write that changed a value, from any thread.
+    nonisolated static func ping(_ site: TrackedSite) {
         if Thread.isMainThread {
+            noteMainPing(site)
+            if throttled {
+                scheduleMainHop()
+                return
+            }
             MainActor.assumeIsolated {
                 shared.objectWillChange.send()
             }
             return
         }
-        // Off the main thread: coalesce into one hop per main-queue turn.
+        scheduleMainHop()
+    }
+
+    nonisolated private static func noteMainPing(_ site: TrackedSite) {
+        windowPings += 1
+        siteCounts[site, default: 0] += 1
+        let now = CFAbsoluteTimeGetCurrent()
+        guard now - windowStart >= 1 else { return }
+        let storming = windowPings > stormThreshold
+        if storming {
+            let top = siteCounts.sorted { $0.value > $1.value }.prefix(6)
+                .map { "\($0.key.file):\($0.key.line)=\($0.value)" }
+                .joined(separator: " ")
+            fputs("@@SHIM_STORM@@ pings_per_s=\(windowPings) top=\(top)\n", stderr)
+            fflush(stderr)
+        }
+        throttled = storming
+        windowStart = now
+        windowPings = 0
+        siteCounts.removeAll(keepingCapacity: true)
+    }
+
+    /// Coalesce into one hop per main-queue turn.
+    nonisolated private static func scheduleMainHop() {
         lock.lock()
         let alreadyScheduled = mainHopScheduled
         mainHopScheduled = true
@@ -58,9 +112,11 @@ final class ObservationShim: ObservableObject {
 @propertyWrapper
 struct Tracked<Value> {
     private var storage: Value
+    private let site: TrackedSite
 
-    init(wrappedValue: Value) {
+    init(wrappedValue: Value, file: StaticString = #fileID, line: UInt = #line) {
         storage = wrappedValue
+        site = TrackedSite(file: file, line: line)
     }
 
     var wrappedValue: Value {
@@ -68,14 +124,14 @@ struct Tracked<Value> {
         set {
             let changed = !TrackedEquality.same(storage, newValue)
             storage = newValue
-            if changed { ObservationShim.ping() }
+            if changed { ObservationShim.ping(site) }
         }
         // Keeps in-place mutation (array append, struct field set) a single
         // write instead of a copy, like a plain stored property.
         _modify {
             let old = storage
             yield &storage
-            if !TrackedEquality.same(old, storage) { ObservationShim.ping() }
+            if !TrackedEquality.same(old, storage) { ObservationShim.ping(site) }
         }
     }
 }
