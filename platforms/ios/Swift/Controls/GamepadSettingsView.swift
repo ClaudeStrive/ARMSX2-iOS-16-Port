@@ -160,44 +160,44 @@ struct GamepadSettingsView: View {
     private var inversionSection: some View {
         SettingsGroup("Stick Inversion") {
             SettingsToggle("Invert Left Horizontal", id: "settings.game-controller.invert-left-horizontal",
-                           isOn: Bindable(settings.controller).invertLeftStickX,
+                           isOn: ShimBindable(settings.controller).invertLeftStickX,
                            info: "Flips connected-controller stick axes. The same global inversion choices are shared with Virtual Pad.",
                            default: false)
             SettingsToggle("Invert Left Vertical", id: "settings.game-controller.invert-left-vertical",
-                           isOn: Bindable(settings.controller).invertLeftStickY, default: false)
+                           isOn: ShimBindable(settings.controller).invertLeftStickY, default: false)
             SettingsToggle("Invert Right Horizontal", id: "settings.game-controller.invert-right-horizontal",
-                           isOn: Bindable(settings.controller).invertRightStickX, default: false)
+                           isOn: ShimBindable(settings.controller).invertRightStickX, default: false)
             SettingsToggle("Invert Right Vertical (Camera)", id: "settings.game-controller.invert-right-vertical",
-                           isOn: Bindable(settings.controller).invertRightStickY, default: false)
+                           isOn: ShimBindable(settings.controller).invertRightStickY, default: false)
         }
     }
 
     private var deadZoneSection: some View {
         SettingsGroup("Instant Deadzone") {
-            NumberRow(.gameControllerDeadZone, value: Bindable(settings.controller).gameControllerDeadZone,
+            NumberRow(.gameControllerDeadZone, value: ShimBindable(settings.controller).gameControllerDeadZone,
                       settings: settings)
                 .settingsRow("settings.game-controller.dead-zone", line: "Raise it if the camera drifts.",
                              info: "Dead Zone filters stick drift. Instant deadzones add the selected minimum output only after real controller movement.")
 
             SettingsToggle("Left Thumbstick Instant Deadzone", id: "settings.game-controller.left-instant-deadzone",
-                           isOn: Bindable(settings.controller).gameControllerLeftInstantDeadzoneEnabled,
+                           isOn: ShimBindable(settings.controller).gameControllerLeftInstantDeadzoneEnabled,
                            info: "Once the left stick leaves the dead zone, it starts at the minimum set below instead of at zero. Helps games that ignore small stick movements.",
                            default: false)
             if settings.controller.gameControllerLeftInstantDeadzoneEnabled {
                 NumberRow(.gameControllerLeftNegativeDeadzone,
-                          value: Bindable(settings.controller).gameControllerLeftNegativeDeadzone,
+                          value: ShimBindable(settings.controller).gameControllerLeftNegativeDeadzone,
                           settings: settings)
                     .settingsRow("settings.game-controller.left-negative-deadzone",
                                  info: "How far the stick jumps once it leaves the dead zone. Further below 0% gives a bigger jump.")
             }
 
             SettingsToggle("Right Thumbstick Instant Deadzone", id: "settings.game-controller.right-instant-deadzone",
-                           isOn: Bindable(settings.controller).gameControllerRightInstantDeadzoneEnabled,
+                           isOn: ShimBindable(settings.controller).gameControllerRightInstantDeadzoneEnabled,
                            info: "Once the right stick leaves the dead zone, it starts at the minimum set below instead of at zero. Helps the camera in games with a large dead zone of their own.",
                            default: false)
             if settings.controller.gameControllerRightInstantDeadzoneEnabled {
                 NumberRow(.gameControllerRightNegativeDeadzone,
-                          value: Bindable(settings.controller).gameControllerRightNegativeDeadzone,
+                          value: ShimBindable(settings.controller).gameControllerRightNegativeDeadzone,
                           settings: settings)
                     .settingsRow("settings.game-controller.right-negative-deadzone",
                                  info: "How far the stick jumps once it leaves the dead zone. Further below 0% gives a bigger jump.")
@@ -207,7 +207,7 @@ struct GamepadSettingsView: View {
 
     private var rumbleSection: some View {
         SettingsGroup("Feedback") {
-            NumberRow(.gameRumbleStrength, value: Bindable(settings.controller).gameRumbleStrength,
+            NumberRow(.gameRumbleStrength, value: ShimBindable(settings.controller).gameRumbleStrength,
                       settings: settings)
                 .settingsRow("settings.game-controller.game-rumble-strength",
                              info: "How strongly the controller rumbles when the game asks for it. 100% is the game's own strength.")
@@ -233,7 +233,7 @@ struct GamepadSettingsView: View {
             ForEach(ps2Buttons) { btn in
                 mappingRow(btn)
             }
-            NumberRow(.pressureModifier, value: Bindable(settings.controller).pressureModifier,
+            NumberRow(.pressureModifier, value: ShimBindable(settings.controller).pressureModifier,
                       settings: settings)
                 .settingsRow("settings.game-controller.pressure-modifier")
             ConfirmedSettingsResetButton(
@@ -529,7 +529,7 @@ struct LocalMultiplayerSettingsView: View {
             SettingsGroup("Multitap", note: "Restart the game to apply.") {
                 SettingsPicker(
                     "Multitap Mode", id: "settings.local-multiplayer.multitap-mode",
-                    selection: Bindable(settings.controller).controllerMultitapMode,
+                    selection: ShimBindable(settings.controller).controllerMultitapMode,
                     options: multitapModes,
                     line: "Auto turns multitap on for 3 or more controllers.",
                     info: "Disabled maps controllers 1-2 to normal PS2 ports. Port 1 Multitap maps controllers 1-4 to 1A/1B/1C/1D. Port 2 Multitap keeps controller 1 on Port 1 and maps controllers 2-4 to Port 2 multitap slots.",

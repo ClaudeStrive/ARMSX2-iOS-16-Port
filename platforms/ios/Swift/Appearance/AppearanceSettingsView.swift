@@ -49,7 +49,7 @@ struct AppearanceSettingsView: View {
                 }
                 AppearanceColourSections(part: .accent, presentedControllerColour: $presentedControllerColour)
                 SettingsToggle("Dark Settings", id: "settings.appearance.dark-settings-rows",
-                               isOn: Bindable(settings.appearance).darkSettingsRows,
+                               isOn: ShimBindable(settings.appearance).darkSettingsRows,
                                line: "Dark rows instead of clear glass.",
                                info: "Settings rows get a dark background instead of clear glass, which is easier to read over a bright background.",
                                default: false)

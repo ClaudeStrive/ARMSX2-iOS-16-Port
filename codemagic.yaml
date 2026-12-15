@@ -36,7 +36,7 @@ workflows:
           cd platforms/ios
           cmake -G Xcode -B build/device \
             -DCMAKE_SYSTEM_NAME=iOS -DCMAKE_OSX_ARCHITECTURES=arm64 \
-            -DARMSX2_REAL_DEVICE=ON -DARMSX2_IOS_DEPLOYMENT_TARGET=16.0
+            -DARMSX2_REAL_DEVICE=ON -DARMSX2_IOS_DEPLOYMENT_TARGET=16.4
       - name: Build the app
         script: |
           source "$HOME/.cargo/env" 2>/dev/null || true

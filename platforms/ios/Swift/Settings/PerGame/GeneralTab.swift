@@ -53,11 +53,11 @@ struct PerGameLivePreviewSection: View {
     var body: some View {
         PerGameGroup("Live Preview") {
             PerGameToggle("Preview Changes In-Game", id: "per-game.general.live-preview",
-                           isOn: Bindable(settings.appearance).temporalSaveStateToLivePreviewChanges)
+                           isOn: ShimBindable(settings.appearance).temporalSaveStateToLivePreviewChanges)
 
             if settings.appearance.temporalSaveStateToLivePreviewChanges {
                 PerGameToggle("Press Circle to Stop Live Preview", id: "per-game.general.live-preview-circle-exit",
-                               isOn: Bindable(settings.appearance).perGameLivePreviewStopsWithCircle)
+                               isOn: ShimBindable(settings.appearance).perGameLivePreviewStopsWithCircle)
                 durationRow
             }
 
@@ -70,7 +70,7 @@ struct PerGameLivePreviewSection: View {
     private var durationRow: some View {
         let title = settings.localized("Original View Duration")
         let range = SettingsStore.Appearance.perGameBeforeChangesPreviewDurationRange
-        let value = Bindable(settings.appearance).perGameBeforeChangesPreviewDuration
+        let value = ShimBindable(settings.appearance).perGameBeforeChangesPreviewDuration
         return VStack(alignment: .leading, spacing: 8) {
             HStack {
                 Text(title)

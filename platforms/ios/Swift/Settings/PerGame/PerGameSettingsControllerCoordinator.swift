@@ -167,7 +167,7 @@ final class PerGameSettingsControllerCoordinator: ObservationShimObject {
     /// Per-Game Settings is visually a vertical content column followed by a
     /// two-button horizontal footer. Declare that geometry semantically so the
     /// linear fallback cannot reinterpret Close/Save as another vertical row.
-    @Tracked var perGameControllerDirectionalLinks:
+    var perGameControllerDirectionalLinks:
         [ControllerAccessibilityDirectionalLink] {
         let contentOrder = activePerGameContentOrder
         let entryTarget = contentOrder.first ?? Self.closeControllerTargetID

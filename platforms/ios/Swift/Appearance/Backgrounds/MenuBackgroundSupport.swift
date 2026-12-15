@@ -505,7 +505,7 @@ struct SettingsValueStepButtons: View {
                 .contentShape(Circle())
         }
         .buttonStyle(.bordered)
-        .buttonBorderShape(.circle)
+        .circleButtonBorderShapeCompat()
         .disabled(!isEnabled)
         .accessibilityLabel(accessibilityLabel)
     }

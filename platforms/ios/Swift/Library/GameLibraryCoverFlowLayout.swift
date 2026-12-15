@@ -111,7 +111,7 @@ struct GameLibraryCoverFlowLayout: View {
                             )
                     }
                     }
-                    .scrollTargetLayout()
+                    .scrollTargetLayoutCompat()
                     .frame(
                         minWidth: max(0, containerSize.width - (horizontalPadding * 2)),
                         minHeight: max(0, availableHeight - (metrics.verticalPadding * 2)),

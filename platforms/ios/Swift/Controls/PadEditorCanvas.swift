@@ -42,16 +42,16 @@ struct PadEditorPieces: View {
         .contentShape(Rectangle())
         // On a piece or on empty canvas, a pinch resizes the selected piece.
         .simultaneousGesture(
-            MagnifyGesture()
+            MagnificationGesture()
                 .updating($pinching) { _, pinching, _ in pinching = true }
                 .onChanged { value in
-                    if let id = editor.selection { editor.resize(id, by: value.magnification) }
+                    if let id = editor.selection { editor.resize(id, by: value) }
                 }
         )
         .onChangeCompat(of: pinching) { _, pinching in
             if !pinching { editor.endResize() }
         }
-        .coordinateSpace(.named(Self.space))
+        .namedCoordinateSpaceCompat(Self.space)
     }
 
     private func readout(_ geometry: PadEditorControlGeometry) -> some View {

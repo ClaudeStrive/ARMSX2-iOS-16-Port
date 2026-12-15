@@ -23,41 +23,41 @@ struct VirtualPadButtonsPage: View {
         SettingsForm(order: Self.order) {
             SettingsGroup("Buttons and Sticks") {
                 SettingsToggle("D-pad Diagonals", id: "settings.virtual-pad.dpad-diagonals",
-                               isOn: Bindable(settings.controller).dpadDiagonalsEnabled,
+                               isOn: ShimBindable(settings.controller).dpadDiagonalsEnabled,
                                line: "Slide one finger for diagonals.",
                                info: "Allows one-finger diagonal and quarter-circle motions on the virtual D-pad.",
                                default: true)
                 SettingsToggle("Face Button Combo Zones", id: "settings.virtual-pad.combo-zones",
-                               isOn: Bindable(settings.controller).faceComboZonesEnabled,
+                               isOn: ShimBindable(settings.controller).faceComboZonesEnabled,
                                line: "Press between two buttons to get both.",
                                info: "Touching the gap between two face buttons presses both, for moves that need two buttons at once.",
                                default: true)
-                NumberRow(.analogStickSize, value: Bindable(settings.controller).analogStickScale, settings: settings)
+                NumberRow(.analogStickSize, value: ShimBindable(settings.controller).analogStickScale, settings: settings)
                     .settingsRow("settings.virtual-pad.stick-size",
                                  info: "How big the on-screen sticks are. Bigger is easier to hit but covers more of the game.")
             }
 
             SettingsGroup("Stick Inversion") {
                 SettingsToggle("Invert Left Horizontal", id: "settings.virtual-pad.invert-left-horizontal",
-                               isOn: Bindable(settings.controller).invertLeftStickX,
+                               isOn: ShimBindable(settings.controller).invertLeftStickX,
                                info: "Flips the virtual and connected-controller stick axes. Useful for games with fixed inverted camera or flight controls. Per-game overrides are available in the game’s Virtual Pad settings.",
                                default: false)
                 SettingsToggle("Invert Left Vertical", id: "settings.virtual-pad.invert-left-vertical",
-                               isOn: Bindable(settings.controller).invertLeftStickY, default: false)
+                               isOn: ShimBindable(settings.controller).invertLeftStickY, default: false)
                 SettingsToggle("Invert Right Horizontal", id: "settings.virtual-pad.invert-right-horizontal",
-                               isOn: Bindable(settings.controller).invertRightStickX, default: false)
+                               isOn: ShimBindable(settings.controller).invertRightStickX, default: false)
                 SettingsToggle("Invert Right Vertical (Camera)", id: "settings.virtual-pad.invert-right-vertical",
-                               isOn: Bindable(settings.controller).invertRightStickY, default: false)
+                               isOn: ShimBindable(settings.controller).invertRightStickY, default: false)
             }
 
             SettingsGroup("Feedback") {
-                NumberRow(.phoneRumbleStrength, value: Bindable(settings.controller).phoneRumbleStrength,
+                NumberRow(.phoneRumbleStrength, value: ShimBindable(settings.controller).phoneRumbleStrength,
                           settings: settings)
                     .settingsRow("settings.virtual-pad.phone-rumble",
                                  line: "Only when no controller is connected.",
                                  info: "Controls the iPhone Taptic Engine when no controller is connected. 25% preserves the original Core Haptics intensity; 100% applies up to 3x gain, and 0% disables phone rumble. Has no effect on a controller's own motors.")
                 SettingsToggle("Increase Duration of Rumble and Interpolation", id: "settings.virtual-pad.longer-rumble",
-                               isOn: Bindable(settings.controller).increaseRumbleDurationAndInterpolation,
+                               isOn: ShimBindable(settings.controller).increaseRumbleDurationAndInterpolation,
                                info: "Makes short and weak rumbles on the phone last a little longer and feel stronger, so you notice them. Off plays them exactly as the game sends them.",
                                default: true)
             }

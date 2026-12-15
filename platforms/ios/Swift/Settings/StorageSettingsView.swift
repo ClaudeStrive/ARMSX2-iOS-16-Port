@@ -321,7 +321,7 @@ struct StorageSettingsView: View {
                     }
 
                     if externalLibrary.directories.isEmpty {
-                        ContentUnavailableView(
+                        ContentUnavailableCompat(
                             settings.localized("No External Games"),
                             systemImage: "externaldrive",
                             description: Text(settings.localized("Add a folder or game file from Files to play without copying it into ARMSX2."))

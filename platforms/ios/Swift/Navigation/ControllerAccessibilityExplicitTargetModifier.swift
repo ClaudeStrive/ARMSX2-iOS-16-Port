@@ -241,7 +241,7 @@ private struct ControllerAccessibilityExplicitTargetModifier: ViewModifier {
 
     func body(content: Content) -> some View {
         ControllerAccessibilityFocusedTextTint(
-            content: content.focusable(false),
+            content: content.focusableCompat(false),
             focusedColor: focusedColor
         )
         // An explicit row owns the logical target. Prevent a nested SwiftUI

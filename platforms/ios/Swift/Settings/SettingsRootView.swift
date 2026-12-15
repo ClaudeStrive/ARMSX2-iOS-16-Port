@@ -149,10 +149,10 @@ struct SettingsRootView: View {
         // The tail row clears the tab bar. Zero keeps RootView's library margin
         // from adding a second, empty scroll range below it.
         // The bar above the list is empty on a portrait phone, so the title takes its place.
-        .contentMargins(.top, showsPageOwnedLargeTitle ? -22 : nil, for: .scrollContent)
-        .listSectionSpacing(16)
+        .contentMarginsCompat(.top, showsPageOwnedLargeTitle ? -22 : nil, for: .scrollContent)
+        .listSectionSpacingCompat(16)
         .listRowSpacing(SettingsCardBackground.rowSpacing)
-        .contentMargins(.bottom, 0, for: .scrollContent)
+        .contentMarginsCompat(.bottom, 0, for: .scrollContent)
         .scrollDisabled(false)
         .scrollBounceBehavior(.always)
         .scrollDismissesKeyboard(.immediately)
@@ -220,7 +220,7 @@ struct SettingsRootView: View {
         .navigationDestination(for: SettingsPane.self) { pane in
             presentedSettingsDetail(for: pane)
                 // The safe area spacer already clears the tab bar.
-                .contentMargins(.bottom, 0, for: .scrollContent)
+                .contentMarginsCompat(.bottom, 0, for: .scrollContent)
                 .background {
                     if pane != .appearance {
                         settingsRightStickScrollTarget(

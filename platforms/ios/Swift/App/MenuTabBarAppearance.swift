@@ -55,40 +55,40 @@ final class MenuTabBarAppearance: ObservationShimObject {
 
     func activeBottomNavigationTabBarHeightBinding(isLandscape: Bool) -> Binding<Double> {
         GameLibraryAppearance.orientationDoubleBinding(
-            portrait: Bindable(self).portraitBottomNavigationTabBarHeight,
-            landscape: Bindable(self).landscapeBottomNavigationTabBarHeight,
+            portrait: ShimBindable(self).portraitBottomNavigationTabBarHeight,
+            landscape: ShimBindable(self).landscapeBottomNavigationTabBarHeight,
             isLandscape: isLandscape
         )
     }
 
     func activeBottomNavigationTabBarIconScaleBinding(isLandscape: Bool) -> Binding<Double> {
         GameLibraryAppearance.orientationDoubleBinding(
-            portrait: Bindable(self).portraitBottomNavigationTabBarIconScale,
-            landscape: Bindable(self).landscapeBottomNavigationTabBarIconScale,
+            portrait: ShimBindable(self).portraitBottomNavigationTabBarIconScale,
+            landscape: ShimBindable(self).landscapeBottomNavigationTabBarIconScale,
             isLandscape: isLandscape
         )
     }
 
     func activeBottomNavigationTabBarLabelScaleBinding(isLandscape: Bool) -> Binding<Double> {
         GameLibraryAppearance.orientationDoubleBinding(
-            portrait: Bindable(self).portraitBottomNavigationTabBarLabelScale,
-            landscape: Bindable(self).landscapeBottomNavigationTabBarLabelScale,
+            portrait: ShimBindable(self).portraitBottomNavigationTabBarLabelScale,
+            landscape: ShimBindable(self).landscapeBottomNavigationTabBarLabelScale,
             isLandscape: isLandscape
         )
     }
 
     func activeBottomNavigationTabBarClearanceBinding(isLandscape: Bool) -> Binding<Double> {
         GameLibraryAppearance.orientationDoubleBinding(
-            portrait: Bindable(self).portraitBottomNavigationTabBarClearance,
-            landscape: Bindable(self).landscapeBottomNavigationTabBarClearance,
+            portrait: ShimBindable(self).portraitBottomNavigationTabBarClearance,
+            landscape: ShimBindable(self).landscapeBottomNavigationTabBarClearance,
             isLandscape: isLandscape
         )
     }
 
     func activeBottomNavigationTabBarShowsLabelsBinding(isLandscape: Bool) -> Binding<Bool> {
         GameLibraryAppearance.orientationBoolBinding(
-            portrait: Bindable(self).portraitBottomNavigationTabBarShowsLabels,
-            landscape: Bindable(self).landscapeBottomNavigationTabBarShowsLabels,
+            portrait: ShimBindable(self).portraitBottomNavigationTabBarShowsLabels,
+            landscape: ShimBindable(self).landscapeBottomNavigationTabBarShowsLabels,
             fallback: true,
             isLandscape: isLandscape
         )

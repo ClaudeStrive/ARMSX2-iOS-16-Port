@@ -428,11 +428,7 @@ struct GameLibraryFavoriteButton: View {
         } label: {
             if style.favoriteGlowEnabled {
                 icon
-                    .contentTransition(.symbolEffect)
-                    .symbolEffect(
-                        .bounce,
-                        value: favoriteBounce
-                    )
+                    .symbolBounceCompat(value: favoriteBounce)
             } else {
                 icon
             }

@@ -467,7 +467,7 @@ struct MenuTabView: View {
                     menuLargeTitleMorphActive
                 )
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .contentMargins(
+                .contentMarginsCompat(
                     .bottom,
                     tabContentBottomMargin,
                     for: .scrollContent

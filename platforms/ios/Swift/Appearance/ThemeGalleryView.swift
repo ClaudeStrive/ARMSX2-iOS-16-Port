@@ -234,7 +234,7 @@ struct ThemeGalleryView: View {
             }
         case .saved:
             if gallery.themes.isEmpty {
-                ContentUnavailableView(
+                ContentUnavailableCompat(
                     "No Saved Themes", systemImage: "paintpalette",
                     description: Text("Choose Save Custom Theme to keep your current design.")
                 )

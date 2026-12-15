@@ -21,7 +21,7 @@ struct AppearanceInterfaceSections: View, AppearanceSettingsEditing {
                            info: "Favourite games glow in the library.",
                            default: false)
             SettingsToggle("Cover Colours in Game Menus", id: "settings.appearance.game-menu-cover-colours",
-                           isOn: Bindable(settings.appearance).gameMenuCoverColoursEnabled,
+                           isOn: ShimBindable(settings.appearance).gameMenuCoverColoursEnabled,
                            line: "Game menus take the cover's colours.",
                            info: "The pause menu and a game's own settings use colours from its cover instead of the theme.",
                            default: true)

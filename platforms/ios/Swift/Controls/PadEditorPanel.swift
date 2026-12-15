@@ -211,7 +211,7 @@ struct PadPiecePanel: View {
                 .frame(width: 44, height: 44)
                 .contentShape(Rectangle())
         }
-        .buttonRepeatBehavior(.enabled)
+        .buttonRepeatBehaviorCompat(true)
         .disabled(!enabled)
     }
 

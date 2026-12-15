@@ -71,7 +71,7 @@ jobs:
           -DCMAKE_SYSTEM_NAME=iOS
           -DCMAKE_OSX_ARCHITECTURES=arm64
           -DARMSX2_REAL_DEVICE=ON
-          -DARMSX2_IOS_DEPLOYMENT_TARGET=16.0
+          -DARMSX2_IOS_DEPLOYMENT_TARGET=16.4
 
       # -quiet plus a filtered error list keeps the log readable when the build fails.
       - name: Build (iphoneos SDK, unsigned)

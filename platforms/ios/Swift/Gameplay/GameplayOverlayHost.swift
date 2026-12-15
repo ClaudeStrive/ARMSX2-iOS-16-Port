@@ -102,7 +102,7 @@ struct GameplayOverlayHost: View {
                     gameTitle: session.currentRuntimeGameName(gameMenuAvailable: gameMenuAvailable),
                     variant: metrics.variant,
                     returningFrom: overlay.pauseMenuChild,
-                    foldMemory: Bindable(overlay).pauseCardFoldMemory,
+                    foldMemory: ShimBindable(overlay).pauseCardFoldMemory,
                     activePadLayoutName: activePadLayoutDisplayName,
                     activeControllerSkinName:
                         effectivePadSkinDescriptor.displayName,
@@ -391,7 +391,7 @@ struct GameplayOverlayHost: View {
             }
         } else {
             NavigationStack {
-                ContentUnavailableView(
+                ContentUnavailableCompat(
                     settings.localized("No Game Active"),
                     systemImage: "gamecontroller",
                     description: Text(settings.localized("Start a game before changing per-game settings."))

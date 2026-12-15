@@ -31,7 +31,7 @@ struct NetworkSettingsView: View {
         SettingsForm(order: Self.controllerTargetOrder) {
             SettingsGroup("PS2 HDD", note: "Restart the game to apply.") {
                 SettingsToggle("Enable DEV9 Virtual HDD", id: "settings.network.hdd-enabled",
-                               isOn: Bindable(settings.network).dev9HddEnabled,
+                               isOn: ShimBindable(settings.network).dev9HddEnabled,
                                line: "For games that want a PS2 hard drive.",
                                info: "If a compatible HDD image is present in app storage, games that expect an internal hard drive can use it. The image is kept out of iCloud backups.",
                                default: false)
@@ -53,22 +53,22 @@ struct NetworkSettingsView: View {
             // graph end at Enable DEV9 Ethernet.
             SettingsGroup("Online / Ethernet", note: "Restart the game to apply.") {
                 SettingsToggle("Enable DEV9 Ethernet", id: "settings.network.ethernet-enabled",
-                               isOn: Bindable(settings.network).dev9EthernetEnabled,
+                               isOn: ShimBindable(settings.network).dev9EthernetEnabled,
                                line: "For online and LAN play.",
                                info: "Connects the PS2's network adapter, for games with online or LAN play. Many official servers are gone; some games work with private servers.",
                                default: false)
                 SettingsPicker("Adapter", id: "settings.network.adapter",
-                               selection: Bindable(settings.network).dev9EthDevice,
+                               selection: ShimBindable(settings.network).dev9EthDevice,
                                options: networkAdapters.map { (id: $0, title: $0) }, default: "Auto")
                 SettingsToggle("Log DHCP", id: "settings.network.log-dhcp",
-                               isOn: Bindable(settings.network).dev9EthLogDHCP, default: false)
+                               isOn: ShimBindable(settings.network).dev9EthLogDHCP, default: false)
                 SettingsToggle("Log DNS", id: "settings.network.log-dns",
-                               isOn: Bindable(settings.network).dev9EthLogDNS, default: false)
+                               isOn: ShimBindable(settings.network).dev9EthLogDNS, default: false)
             }
 
             SettingsGroup("DNS") {
-                dnsRow("DNS1", id: "settings.network.dns1", mode: Bindable(settings.network).dev9DNS1Mode, address: Bindable(settings.network).dev9DNS1)
-                dnsRow("DNS2", id: "settings.network.dns2", mode: Bindable(settings.network).dev9DNS2Mode, address: Bindable(settings.network).dev9DNS2)
+                dnsRow("DNS1", id: "settings.network.dns1", mode: ShimBindable(settings.network).dev9DNS1Mode, address: ShimBindable(settings.network).dev9DNS1)
+                dnsRow("DNS2", id: "settings.network.dns2", mode: ShimBindable(settings.network).dev9DNS2Mode, address: ShimBindable(settings.network).dev9DNS2)
             }
 
             SettingsGroup("Internal DNS", note: "Maps a hostname to an IP. Set a DNS mode to Internal to use these entries.") {

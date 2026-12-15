@@ -277,8 +277,8 @@ final class GameLibraryAppearance: ObservationShimObject {
 
     func activeHideGamesScreenTitleBinding(isLandscape: Bool) -> Binding<Bool> {
         Self.orientationBoolBinding(
-            portrait: Bindable(self).portraitHideGamesScreenTitle,
-            landscape: Bindable(self).landscapeHideGamesScreenTitle,
+            portrait: ShimBindable(self).portraitHideGamesScreenTitle,
+            landscape: ShimBindable(self).landscapeHideGamesScreenTitle,
             fallback: legacyHideGamesScreenTitle,
             isLandscape: isLandscape
         )
@@ -286,8 +286,8 @@ final class GameLibraryAppearance: ObservationShimObject {
 
     func activeUseGamesLogoBinding(isLandscape: Bool) -> Binding<Bool> {
         Self.orientationBoolBinding(
-            portrait: Bindable(self).portraitUseGamesLogo,
-            landscape: Bindable(self).landscapeUseGamesLogo,
+            portrait: ShimBindable(self).portraitUseGamesLogo,
+            landscape: ShimBindable(self).landscapeUseGamesLogo,
             fallback: true,
             isLandscape: isLandscape
         )
@@ -295,8 +295,8 @@ final class GameLibraryAppearance: ObservationShimObject {
 
     func activeHideGameNameBinding(isLandscape: Bool) -> Binding<Bool> {
         Self.orientationBoolBinding(
-            portrait: Bindable(self).portraitHideGameName,
-            landscape: Bindable(self).landscapeHideGameName,
+            portrait: ShimBindable(self).portraitHideGameName,
+            landscape: ShimBindable(self).landscapeHideGameName,
             fallback: legacyHideGameName,
             isLandscape: isLandscape
         )
@@ -304,8 +304,8 @@ final class GameLibraryAppearance: ObservationShimObject {
 
     func activeHideGameInfoBinding(isLandscape: Bool) -> Binding<Bool> {
         Self.orientationBoolBinding(
-            portrait: Bindable(self).portraitHideGameInfo,
-            landscape: Bindable(self).landscapeHideGameInfo,
+            portrait: ShimBindable(self).portraitHideGameInfo,
+            landscape: ShimBindable(self).landscapeHideGameInfo,
             fallback: legacyHideGameInfo,
             isLandscape: isLandscape
         )
@@ -313,8 +313,8 @@ final class GameLibraryAppearance: ObservationShimObject {
 
     func activeHideFavoriteButtonBinding(isLandscape: Bool) -> Binding<Bool> {
         Self.orientationBoolBinding(
-            portrait: Bindable(self).portraitHideFavoriteButton,
-            landscape: Bindable(self).landscapeHideFavoriteButton,
+            portrait: ShimBindable(self).portraitHideFavoriteButton,
+            landscape: ShimBindable(self).landscapeHideFavoriteButton,
             fallback: legacyHideFavoriteButton,
             isLandscape: isLandscape
         )
@@ -322,8 +322,8 @@ final class GameLibraryAppearance: ObservationShimObject {
 
     func activeHideRegionFlagBinding(isLandscape: Bool) -> Binding<Bool> {
         Self.orientationBoolBinding(
-            portrait: Bindable(self).portraitHideRegionFlag,
-            landscape: Bindable(self).landscapeHideRegionFlag,
+            portrait: ShimBindable(self).portraitHideRegionFlag,
+            landscape: ShimBindable(self).landscapeHideRegionFlag,
             fallback: legacyHideRegionFlag,
             isLandscape: isLandscape
         )
@@ -331,8 +331,8 @@ final class GameLibraryAppearance: ObservationShimObject {
 
     func activeSingleLineGameNamesBinding(isLandscape: Bool) -> Binding<Bool> {
         Self.orientationBoolBinding(
-            portrait: Bindable(self).portraitSingleLineGameNames,
-            landscape: Bindable(self).landscapeSingleLineGameNames,
+            portrait: ShimBindable(self).portraitSingleLineGameNames,
+            landscape: ShimBindable(self).landscapeSingleLineGameNames,
             fallback: legacySingleLineGameNames,
             isLandscape: isLandscape
         )
@@ -340,8 +340,8 @@ final class GameLibraryAppearance: ObservationShimObject {
 
     func activeHideRunningIndicatorBinding(isLandscape: Bool) -> Binding<Bool> {
         Self.orientationBoolBinding(
-            portrait: Bindable(self).portraitHideRunningIndicator,
-            landscape: Bindable(self).landscapeHideRunningIndicator,
+            portrait: ShimBindable(self).portraitHideRunningIndicator,
+            landscape: ShimBindable(self).landscapeHideRunningIndicator,
             fallback: legacyHideRunningIndicator,
             isLandscape: isLandscape
         )
@@ -349,112 +349,112 @@ final class GameLibraryAppearance: ObservationShimObject {
 
     func activeGameCardScaleBinding(isLandscape: Bool) -> Binding<Double> {
         Self.orientationDoubleBinding(
-            portrait: Bindable(self).portraitGameCardScale,
-            landscape: Bindable(self).landscapeGameCardScale,
+            portrait: ShimBindable(self).portraitGameCardScale,
+            landscape: ShimBindable(self).landscapeGameCardScale,
             isLandscape: isLandscape
         )
     }
 
     func activeGameCardWidthScaleBinding(isLandscape: Bool) -> Binding<Double> {
         Self.orientationDoubleBinding(
-            portrait: Bindable(self).portraitGameCardWidthScale,
-            landscape: Bindable(self).landscapeGameCardWidthScale,
+            portrait: ShimBindable(self).portraitGameCardWidthScale,
+            landscape: ShimBindable(self).landscapeGameCardWidthScale,
             isLandscape: isLandscape
         )
     }
 
     func activeGameCardHeightScaleBinding(isLandscape: Bool) -> Binding<Double> {
         Self.orientationDoubleBinding(
-            portrait: Bindable(self).portraitGameCardHeightScale,
-            landscape: Bindable(self).landscapeGameCardHeightScale,
+            portrait: ShimBindable(self).portraitGameCardHeightScale,
+            landscape: ShimBindable(self).landscapeGameCardHeightScale,
             isLandscape: isLandscape
         )
     }
 
     func activeGameLibraryVerticalPositionBinding(isLandscape: Bool) -> Binding<Double> {
         Self.orientationDoubleBinding(
-            portrait: Bindable(self).portraitGameLibraryVerticalPosition,
-            landscape: Bindable(self).landscapeGameLibraryVerticalPosition,
+            portrait: ShimBindable(self).portraitGameLibraryVerticalPosition,
+            landscape: ShimBindable(self).landscapeGameLibraryVerticalPosition,
             isLandscape: isLandscape
         )
     }
 
     func activeGameCardGapScaleBinding(isLandscape: Bool) -> Binding<Double> {
         Self.orientationDoubleBinding(
-            portrait: Bindable(self).portraitGameCardGapScale,
-            landscape: Bindable(self).landscapeGameCardGapScale,
+            portrait: ShimBindable(self).portraitGameCardGapScale,
+            landscape: ShimBindable(self).landscapeGameCardGapScale,
             isLandscape: isLandscape
         )
     }
 
     func activeGameCardContentPaddingScaleBinding(isLandscape: Bool) -> Binding<Double> {
         Self.orientationDoubleBinding(
-            portrait: Bindable(self).portraitGameCardContentPaddingScale,
-            landscape: Bindable(self).landscapeGameCardContentPaddingScale,
+            portrait: ShimBindable(self).portraitGameCardContentPaddingScale,
+            landscape: ShimBindable(self).landscapeGameCardContentPaddingScale,
             isLandscape: isLandscape
         )
     }
 
     func activeGameCardVerticalPaddingScaleBinding(isLandscape: Bool) -> Binding<Double> {
         Self.orientationDoubleBinding(
-            portrait: Bindable(self).portraitGameCardVerticalPaddingScale,
-            landscape: Bindable(self).landscapeGameCardVerticalPaddingScale,
+            portrait: ShimBindable(self).portraitGameCardVerticalPaddingScale,
+            landscape: ShimBindable(self).landscapeGameCardVerticalPaddingScale,
             isLandscape: isLandscape
         )
     }
 
     func activeGameCardTextSpacingScaleBinding(isLandscape: Bool) -> Binding<Double> {
         Self.orientationDoubleBinding(
-            portrait: Bindable(self).portraitGameCardTextSpacingScale,
-            landscape: Bindable(self).landscapeGameCardTextSpacingScale,
+            portrait: ShimBindable(self).portraitGameCardTextSpacingScale,
+            landscape: ShimBindable(self).landscapeGameCardTextSpacingScale,
             isLandscape: isLandscape
         )
     }
 
     func activeGameNameTextScaleBinding(isLandscape: Bool) -> Binding<Double> {
         Self.orientationDoubleBinding(
-            portrait: Bindable(self).portraitGameNameTextScale,
-            landscape: Bindable(self).landscapeGameNameTextScale,
+            portrait: ShimBindable(self).portraitGameNameTextScale,
+            landscape: ShimBindable(self).landscapeGameNameTextScale,
             isLandscape: isLandscape
         )
     }
 
     func activeGameInfoTextScaleBinding(isLandscape: Bool) -> Binding<Double> {
         Self.orientationDoubleBinding(
-            portrait: Bindable(self).portraitGameInfoTextScale,
-            landscape: Bindable(self).landscapeGameInfoTextScale,
+            portrait: ShimBindable(self).portraitGameInfoTextScale,
+            landscape: ShimBindable(self).landscapeGameInfoTextScale,
             isLandscape: isLandscape
         )
     }
 
     func activeGameCardCornerRadiusBinding(isLandscape: Bool) -> Binding<Double> {
         Self.orientationDoubleBinding(
-            portrait: Bindable(self).portraitGameCardCornerRadius,
-            landscape: Bindable(self).landscapeGameCardCornerRadius,
+            portrait: ShimBindable(self).portraitGameCardCornerRadius,
+            landscape: ShimBindable(self).landscapeGameCardCornerRadius,
             isLandscape: isLandscape
         )
     }
 
     func activeGameCoverCornerRadiusBinding(isLandscape: Bool) -> Binding<Double> {
         Self.orientationDoubleBinding(
-            portrait: Bindable(self).portraitGameCoverCornerRadius,
-            landscape: Bindable(self).landscapeGameCoverCornerRadius,
+            portrait: ShimBindable(self).portraitGameCoverCornerRadius,
+            landscape: ShimBindable(self).landscapeGameCoverCornerRadius,
             isLandscape: isLandscape
         )
     }
 
     func activeGameCoverShadowStrengthBinding(isLandscape: Bool) -> Binding<Double> {
         Self.orientationDoubleBinding(
-            portrait: Bindable(self).portraitGameCoverShadowStrength,
-            landscape: Bindable(self).landscapeGameCoverShadowStrength,
+            portrait: ShimBindable(self).portraitGameCoverShadowStrength,
+            landscape: ShimBindable(self).landscapeGameCoverShadowStrength,
             isLandscape: isLandscape
         )
     }
 
     func activeGameCoverOpacityBinding(isLandscape: Bool) -> Binding<Double> {
         Self.orientationDoubleBinding(
-            portrait: Bindable(self).portraitGameCoverOpacity,
-            landscape: Bindable(self).landscapeGameCoverOpacity,
+            portrait: ShimBindable(self).portraitGameCoverOpacity,
+            landscape: ShimBindable(self).landscapeGameCoverOpacity,
             isLandscape: isLandscape
         )
     }

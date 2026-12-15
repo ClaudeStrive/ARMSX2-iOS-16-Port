@@ -133,7 +133,7 @@ struct PadEditorView: View {
                         .allowsHitTesting(false)
                 }
             }
-            .coordinateSpace(.named(Self.rootSpace))
+            .namedCoordinateSpaceCompat(Self.rootSpace)
             // Off under a card, where it keeps touches from the orientation picker. It can't follow the hint instead: a mask
             // that changes mid-touch cancels the drag that first touch starts.
             .simultaneousGesture(DragGesture(minimumDistance: 0).onChanged { _ in dismissHint() }, including: drop == nil ? .all : .subviews)

@@ -186,12 +186,12 @@ struct BIOSListView: View {
                                     )
                             }
                         }
-                        .contentMargins(.top, 0, for: .scrollContent)
+                        .contentMarginsCompat(.top, 0, for: .scrollContent)
                         // The persistent tab bar already shortens this
                         // viewport through safeAreaInset. Do not inherit the
                         // menu-wide bottom scroll margin as an additional
                         // controller-navigable blank region.
-                        .contentMargins(.bottom, 0, for: .scrollContent)
+                        .contentMarginsCompat(.bottom, 0, for: .scrollContent)
                         .scrollBounceBehavior(.always)
                     }
                 } else {
@@ -222,8 +222,8 @@ struct BIOSListView: View {
                     }
                     // Otherwise the empty scroll target row above the title gets a full row's height.
                     .environment(\.defaultMinListRowHeight, 0)
-                    .contentMargins(.top, 0, for: .scrollContent)
-                    .contentMargins(.bottom, 0, for: .scrollContent)
+                    .contentMarginsCompat(.top, 0, for: .scrollContent)
+                    .contentMarginsCompat(.bottom, 0, for: .scrollContent)
                     .scrollContentBackground(backgroundActive ? .hidden : .automatic)
                     .scrollBounceBehavior(.always)
 #if targetEnvironment(macCatalyst)
@@ -653,8 +653,8 @@ struct BIOSListView: View {
                 )
             }
             .buttonStyle(.plain)
-            .focusable(false)
-            .focusEffectDisabled()
+            .focusableCompat(false)
+            .focusEffectDisabledCompat()
             .accessibilityElement(children: .combine)
             .accessibilityLabel(settings.localized("Import BIOS"))
             .controllerAccessibilityActionTarget(

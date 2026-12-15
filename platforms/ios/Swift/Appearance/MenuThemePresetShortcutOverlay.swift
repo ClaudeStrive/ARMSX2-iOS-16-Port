@@ -6,6 +6,7 @@ import Foundation
 
 /// The toast uses the same travel curve as the focus box without adding a
 /// second display link or animating the entire theme transaction.
+@available(iOS 17.0, *)
 private struct ThemePresetFocusAnimation: CustomAnimation {
     let style: ControllerNavigationFocusTravelStyle
 
@@ -52,9 +53,12 @@ struct MenuThemePresetShortcutOverlay: View {
     private var focusAnimation: Animation? {
         guard !reduceMotion,
               settings.appearance.controllerNavigationFocusAnimation != .immediate else { return nil }
-        return Animation(ThemePresetFocusAnimation(
-            style: settings.appearance.controllerNavigationFocusAnimation
-        ))
+        let style = settings.appearance.controllerNavigationFocusAnimation
+        if #available(iOS 17.0, *) {
+            return Animation(ThemePresetFocusAnimation(style: style))
+        }
+        // iOS 16 has no CustomAnimation; approximate the travel curve.
+        return .easeOut(duration: style.duration)
     }
 
     var body: some View {

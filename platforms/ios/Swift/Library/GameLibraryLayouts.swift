@@ -109,7 +109,7 @@ struct GameLibraryListLayout: View {
                 }
             }
             .environment(\.defaultMinListRowHeight, 0)
-            .contentMargins(.top, 0, for: .scrollContent)
+            .contentMarginsCompat(.top, 0, for: .scrollContent)
             .scrollIndicators(.hidden)
             .modifier(GameLibraryListTopEdgeEffectModifier())
             .scrollContentBackground(.hidden)
@@ -284,7 +284,7 @@ struct GameLibraryGridLayout: View {
                 }
                 .padding(.top, showsPageOwnedLargeTitle ? 0 : 12)
             }
-            .contentMargins(.top, 0, for: .scrollContent)
+            .contentMarginsCompat(.top, 0, for: .scrollContent)
             .scrollIndicators(.hidden)
             .scrollDisabled(false)
             .scrollBounceBehavior(.always)
@@ -433,7 +433,7 @@ struct GameLibraryEmptyLayout: View {
                     )
             }
         }
-        .contentMargins(.top, 0, for: .scrollContent)
+        .contentMarginsCompat(.top, 0, for: .scrollContent)
         .scrollIndicators(.hidden)
         .scrollDisabled(false)
         .scrollBounceBehavior(.always)
@@ -490,7 +490,7 @@ struct GameLibraryEmptyState: View {
                 )
             }
             .buttonStyle(.plain)
-            .focusEffectDisabled()
+            .focusEffectDisabledCompat()
             .accessibilityAddTraits(controllerFocused ? .isSelected : [])
             .modifier(
                 GameLibraryControllerFocusModifier(

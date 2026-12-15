@@ -692,7 +692,7 @@ final class MenuControllerInputRouter: ObservationShimObject {
             }
     }
 
-    @Tracked var frontmostNavigationSessionEntry: (
+    var frontmostNavigationSessionEntry: (
         key: UUID,
         value: NavigationSessionTarget
     )? {

@@ -229,7 +229,7 @@ final class PadLayoutPresetStore: ObservationShimObject {
         case .loaded(let library):
             presets = library.presets
             // @Observable runs didSet in init, so the setter would rewrite the file before the assignments load.
-            _globalPresetID = validPresetID(library.globalPresetID)
+            _globalPresetID = Tracked(wrappedValue: validPresetID(library.globalPresetID))
             gameAssignments = sanitizedAssignments(library.gameAssignments)
         case .missing:
             if migrateFromCurrentLayout {
