@@ -138,6 +138,31 @@ extension View {
     }
 }
 
+extension View {
+    /// iOS 17's `navigationDestination(item:destination:)`, built on the iOS 16
+    /// `isPresented:` variant.
+    @ViewBuilder
+    func navigationDestinationCompat<D: Hashable, C: View>(
+        item: Binding<D?>,
+        @ViewBuilder destination: @escaping (D) -> C
+    ) -> some View {
+        if #available(iOS 17.0, *) {
+            navigationDestination(item: item, destination: destination)
+        } else {
+            navigationDestination(
+                isPresented: Binding(
+                    get: { item.wrappedValue != nil },
+                    set: { if !$0 { item.wrappedValue = nil } }
+                )
+            ) {
+                if let value = item.wrappedValue {
+                    destination(value)
+                }
+            }
+        }
+    }
+}
+
 extension Shape {
     /// iOS 17 lets `.fill(...)` be followed by `.stroke(...)` on a shape. This draws
     /// the same thing on iOS 16 by layering a stroked copy over the filled one.
@@ -192,6 +217,8 @@ struct ContentUnavailableCompat: View {
 
 enum AccessibilityAnnouncementCompat {
     static func post(_ message: String) {
-        UIAccessibility.post(notification: .announcement, argument: message)
+        Task { @MainActor in
+            UIAccessibility.post(notification: .announcement, argument: message)
+        }
     }
 }
