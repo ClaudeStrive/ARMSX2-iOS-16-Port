@@ -4,12 +4,15 @@
 #include <csignal>
 #include <cstdint>
 #include <cstdio>
+#include <cstring>
 #include <exception>
 #include <string>
 #include <unistd.h>
 
 #import <Foundation/Foundation.h>
 #include <mach/mach.h>
+#include <dlfcn.h>
+#include <pthread.h>
 #include <time.h>
 
 #if defined(__APPLE__)
@@ -67,9 +70,102 @@ namespace
         }
     }
 
+
+    // Main-thread hang watchdog (iOS 16 port bring-up). The diagnostics queue
+    // pings the main queue every tick; if the main thread has not answered for
+    // 3 s it logs the main thread's CPU use and a frame-pointer backtrace, so a
+    // frozen UI can be told apart as a busy loop or a blocked wait.
+    std::atomic<uint64_t> s_mainBeatNs{0};
+    uint64_t s_lastHangReportNs = 0;
+    mach_port_t s_mainThreadPort = MACH_PORT_NULL;
+
+    bool ReadWord(uintptr_t address, uintptr_t* out)
+    {
+        vm_size_t got = 0;
+        return vm_read_overwrite(mach_task_self(), address, sizeof(uintptr_t),
+                   reinterpret_cast<vm_address_t>(out), &got) == KERN_SUCCESS && got == sizeof(uintptr_t);
+    }
+
+    void LogFrame(int index, uintptr_t pc)
+    {
+        Dl_info info = {};
+        if (pc && dladdr(reinterpret_cast<void*>(pc), &info) && info.dli_fname)
+        {
+            const char* image = strrchr(info.dli_fname, '/');
+            image = image ? image + 1 : info.dli_fname;
+            fprintf(stderr, "@@MAIN_HANG_FRAME@@ %d %s+0x%lx %s+0x%lx\n", index, image,
+                static_cast<unsigned long>(pc - reinterpret_cast<uintptr_t>(info.dli_fbase)),
+                info.dli_sname ? info.dli_sname : "?",
+                static_cast<unsigned long>(info.dli_saddr ? pc - reinterpret_cast<uintptr_t>(info.dli_saddr) : 0));
+        }
+        else
+        {
+            fprintf(stderr, "@@MAIN_HANG_FRAME@@ %d 0x%lx\n", index, static_cast<unsigned long>(pc));
+        }
+    }
+
+    void ReportMainHang(double blockedSeconds)
+    {
+        if (s_mainThreadPort == MACH_PORT_NULL)
+            return;
+        thread_basic_info_data_t basic = {};
+        mach_msg_type_number_t basicCount = THREAD_BASIC_INFO_COUNT;
+        thread_info(s_mainThreadPort, THREAD_BASIC_INFO, reinterpret_cast<thread_info_t>(&basic), &basicCount);
+        fprintf(stderr, "@@MAIN_HANG@@ t=%.1f blocked_s=%.1f cpu_pct=%.1f run_state=%d\n", ElapsedSeconds(),
+            blockedSeconds, basic.cpu_usage * 100.0 / TH_USAGE_SCALE, basic.run_state);
+#if defined(__arm64__)
+        if (thread_suspend(s_mainThreadPort) != KERN_SUCCESS)
+            return;
+        arm_thread_state64_t state = {};
+        mach_msg_type_number_t count = ARM_THREAD_STATE64_COUNT;
+        if (thread_get_state(s_mainThreadPort, ARM_THREAD_STATE64, reinterpret_cast<thread_state_t>(&state), &count) == KERN_SUCCESS)
+        {
+            uintptr_t frames[48] = {};
+            int n = 0;
+            frames[n++] = static_cast<uintptr_t>(arm_thread_state64_get_pc(state));
+            frames[n++] = static_cast<uintptr_t>(arm_thread_state64_get_lr(state));
+            uintptr_t fp = static_cast<uintptr_t>(arm_thread_state64_get_fp(state));
+            while (fp && n < 48)
+            {
+                uintptr_t next = 0, ret = 0;
+                if (!ReadWord(fp, &next) || !ReadWord(fp + sizeof(uintptr_t), &ret))
+                    break;
+                frames[n++] = ret & 0x0000000FFFFFFFFFull; // strip any pointer-auth bits
+                if (next <= fp)
+                    break;
+                fp = next;
+            }
+            thread_resume(s_mainThreadPort);
+            for (int i = 0; i < n; i++)
+                LogFrame(i, frames[i]);
+        }
+        else
+        {
+            thread_resume(s_mainThreadPort);
+        }
+#endif
+        fflush(stderr);
+    }
+
+    void CheckMainResponsive(uint64_t ns)
+    {
+        dispatch_async(dispatch_get_main_queue(), ^{
+            s_mainBeatNs.store(clock_gettime_nsec_np(CLOCK_UPTIME_RAW), std::memory_order_relaxed);
+        });
+        const uint64_t beat = s_mainBeatNs.load(std::memory_order_relaxed);
+        if (beat == 0 || s_background.load())
+            return;
+        const double blocked = static_cast<double>(ns - beat) / 1e9;
+        if (blocked < 3.0 || (s_lastHangReportNs && ns - s_lastHangReportNs < 10ull * NSEC_PER_SEC))
+            return;
+        s_lastHangReportNs = ns;
+        ReportMainHang(blocked);
+    }
+
     void Tick()
     {
         const uint64_t ns = clock_gettime_nsec_np(CLOCK_UPTIME_RAW);
+        CheckMainResponsive(ns);
         const uint64_t frames = PerformanceMetrics::GetFrameNumber();
         // The counter restarts at 0 on every new game.
         const uint64_t delta = frames >= s_prevFrames ? frames - s_prevFrames : frames;
@@ -145,6 +241,8 @@ void ARMSX2SessionDiagnosticsStart()
     if (s_timer)
         return;
     s_startNs = s_prevNs = clock_gettime_nsec_np(CLOCK_UPTIME_RAW);
+    s_mainThreadPort = pthread_mach_thread_np(pthread_main_thread_np());
+    s_mainBeatNs.store(s_startNs);
     dispatch_queue_attr_t attr = dispatch_queue_attr_make_with_qos_class(DISPATCH_QUEUE_SERIAL, QOS_CLASS_UTILITY, 0);
     dispatch_queue_t queue = dispatch_queue_create("com.armsx2.session-diagnostics", attr);
     s_timer = dispatch_source_create(DISPATCH_SOURCE_TYPE_TIMER, 0, 0, queue);
