@@ -3,11 +3,9 @@
 # each push only spends Mac runner time on the iOS build.
 name: iOS 16 IPA
 
+# Push builds are off while GitHub-hosted Mac runners are unavailable to this
+# repo; Codemagic (codemagic.yaml) builds pushes instead.
 on:
-  push:
-    branches: [main]
-    paths-ignore:
-      - '**/*.md'
   workflow_dispatch:
 
 concurrency:
@@ -29,6 +27,7 @@ jobs:
           XCODE=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
           sudo xcode-select -switch "$XCODE"
           xcodebuild -version
+          xcodebuild -downloadComponent MetalToolchain
 
       # librashader is built by cargo for iOS; without this target CMake turns shader
       # support off and the app hides Shaders.
