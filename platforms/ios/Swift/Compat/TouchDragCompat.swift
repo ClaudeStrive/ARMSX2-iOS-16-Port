@@ -153,3 +153,92 @@ final class TouchTrackingView: UIView {
         TouchDragValueCompat(startLocation: startLocation, location: lastLocation, time: Date())
     }
 }
+
+extension View {
+    /// Multi-finger variant for the face-button cluster: reports the location of
+    /// every finger currently down on this view (empty when all are lifted).
+    func multiTouchCompat(
+        circular: Bool = false,
+        onTouches: @escaping @MainActor ([CGPoint]) -> Void
+    ) -> some View {
+        overlay(MultiTouchTrackingSurface(circular: circular, onTouches: onTouches))
+    }
+}
+
+private struct MultiTouchTrackingSurface: UIViewRepresentable {
+    let circular: Bool
+    let onTouches: @MainActor ([CGPoint]) -> Void
+
+    func makeUIView(context: Context) -> MultiTouchTrackingView {
+        let view = MultiTouchTrackingView()
+        view.circular = circular
+        view.onTouches = onTouches
+        return view
+    }
+
+    func updateUIView(_ view: MultiTouchTrackingView, context: Context) {
+        view.circular = circular
+        view.onTouches = onTouches
+    }
+
+    static func dismantleUIView(_ view: MultiTouchTrackingView, coordinator: ()) {
+        view.releaseAll()
+    }
+}
+
+final class MultiTouchTrackingView: UIView {
+    var circular = false
+    var onTouches: (@MainActor ([CGPoint]) -> Void)?
+    private var tracked: [ObjectIdentifier: CGPoint] = [:]
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        backgroundColor = .clear
+        isOpaque = false
+        isMultipleTouchEnabled = true
+        isExclusiveTouch = false
+    }
+
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) is not used")
+    }
+
+    override func point(inside point: CGPoint, with event: UIEvent?) -> Bool {
+        guard bounds.contains(point) else { return false }
+        guard circular else { return true }
+        let radius = min(bounds.width, bounds.height) / 2
+        return hypot(point.x - bounds.midX, point.y - bounds.midY) <= radius
+    }
+
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
+        for touch in touches { tracked[ObjectIdentifier(touch)] = touch.location(in: self) }
+        report()
+    }
+
+    override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
+        for touch in touches where tracked[ObjectIdentifier(touch)] != nil {
+            tracked[ObjectIdentifier(touch)] = touch.location(in: self)
+        }
+        report()
+    }
+
+    override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
+        for touch in touches { tracked[ObjectIdentifier(touch)] = nil }
+        report()
+    }
+
+    override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) {
+        for touch in touches { tracked[ObjectIdentifier(touch)] = nil }
+        report()
+    }
+
+    func releaseAll() {
+        guard !tracked.isEmpty else { return }
+        tracked.removeAll()
+        report()
+    }
+
+    private func report() {
+        onTouches?(Array(tracked.values))
+    }
+}

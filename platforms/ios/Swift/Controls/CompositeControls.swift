@@ -225,6 +225,7 @@ struct CompositeDPadView: View {
     var directional: [ARMSX2PadButton: DirectionalFaceArt]? = nil
 
     @State private var pressed: Set<ARMSX2PadButton> = []
+    @State private var compatTouchActive = false
     @Environment(\.padOpacity) private var padOpacity
     @Environment(\.padUsesFullSkin) private var padUsesFullSkin
 
@@ -261,6 +262,30 @@ struct CompositeDPadView: View {
                     }
                 }
             }
+            if TouchDragCompatPolicy.usesUIKitTracking {
+                // iOS 16/17: same touch tracking as the sticks and other buttons,
+                // so the d-pad keeps working while a stick is held.
+                Color.clear
+                    .frame(width: captureDiameter, height: captureDiameter)
+                    .contentShape(Circle())
+                    .touchDragCompat(circular: true, onChanged: { value in
+                        if !compatTouchActive {
+                            compatTouchActive = true
+                            if SettingsStore.shared.controller.hapticFeedback {
+                                GameEventHaptics.shared.medium.impactOccurred()
+                            }
+                        }
+                        let offset = CGPoint(
+                            x: value.location.x - captureDiameter / 2,
+                            y: value.location.y - captureDiameter / 2
+                        )
+                        apply(compositeDPadResolve(offset: offset, centroid: centroid, deadzone: deadzone, faces: faces))
+                    }, onEnded: { _ in
+                        compatTouchActive = false
+                        releaseAll()
+                    })
+                    .position(x: centroid.x, y: centroid.y)
+            } else {
             CompositeDPadTouchSurface(
                 onBegan: {
                     if SettingsStore.shared.controller.hapticFeedback {
@@ -276,6 +301,7 @@ struct CompositeDPadView: View {
             )
             .frame(width: captureDiameter, height: captureDiameter)
             .position(x: centroid.x, y: centroid.y)
+            }
 
             ForEach(faces, id: \.button) { face in
                 PadButtonFace(
@@ -545,6 +571,29 @@ struct CompositeFaceView: View {
 
     var body: some View {
         ZStack {
+            if TouchDragCompatPolicy.usesUIKitTracking {
+                // iOS 16/17: same touch tracking as the sticks and other buttons,
+                // so the face buttons keep working while a stick is held.
+                Color.clear
+                    .frame(width: captureDiameter, height: captureDiameter)
+                    .contentShape(Circle())
+                    .multiTouchCompat(circular: true) { locations in
+                        var next: Set<ARMSX2PadButton> = []
+                        for location in locations {
+                            let offset = CGPoint(
+                                x: location.x - captureDiameter / 2,
+                                y: location.y - captureDiameter / 2
+                            )
+                            next.formUnion(compositeFaceResolve(
+                                offset: offset,
+                                centroid: centroid,
+                                faces: faces
+                            ))
+                        }
+                        apply(next)
+                    }
+                    .position(x: centroid.x, y: centroid.y)
+            } else {
             CompositeFaceTouchSurface { offsets in
                 var next: Set<ARMSX2PadButton> = []
                 for offset in offsets {
@@ -558,6 +607,7 @@ struct CompositeFaceView: View {
             }
             .frame(width: captureDiameter, height: captureDiameter)
             .position(x: centroid.x, y: centroid.y)
+            }
 
             ForEach(faces, id: \.button) { face in
                 PSButtonFace(
