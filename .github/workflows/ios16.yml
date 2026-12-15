@@ -87,7 +87,7 @@ jobs:
           grep -E "error:" build/xcodebuild.log | sort -u | head -400 | tee build/errors.txt || true
       - name: Upload build log
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: build-log
           path: |
@@ -118,7 +118,7 @@ jobs:
           ls -lh "$GITHUB_WORKSPACE/$IPA_NAME"
 
       - name: Upload .tipa
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ env.IPA_NAME }}
           path: ${{ github.workspace }}/${{ env.IPA_NAME }}
