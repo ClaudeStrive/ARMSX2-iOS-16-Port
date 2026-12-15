@@ -98,9 +98,10 @@ struct PSBtn: View {
                 .contentShape(Rectangle())
                 .opacity(padUsesFullSkin ? 1.0 : padOpacity)
                 .animation(.easeOut(duration: 0.06), value: on)
-                .simultaneousGesture(DragGesture(minimumDistance: 0)
-                    .onChanged { _ in updatePressed(true) }
-                    .onEnded { _ in updatePressed(false) })
+                .touchDragCompat(
+                    simultaneous: true,
+                    onChanged: { _ in updatePressed(true) },
+                    onEnded: { _ in updatePressed(false) })
             }
         }
         .onDisappear {
@@ -306,9 +307,10 @@ struct PadBtn: View {
                 .contentShape(Rectangle())
                 .opacity(padUsesFullSkin ? 1.0 : padOpacity)
                 .animation(.easeOut(duration: 0.06), value: on)
-                .simultaneousGesture(DragGesture(minimumDistance: 0)
-                    .onChanged { _ in updatePressed(true) }
-                    .onEnded { _ in updatePressed(false) })
+                .touchDragCompat(
+                    simultaneous: true,
+                    onChanged: { _ in updatePressed(true) },
+                    onEnded: { _ in updatePressed(false) })
             }
         }
         .onDisappear {
@@ -448,8 +450,7 @@ struct StickView: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(isLeft ? Text("Left stick") : Text("Right stick"))
         .accessibilityAddTraits(.isButton)
-        .simultaneousGesture(DragGesture(minimumDistance: 0)
-            .onChanged { v in
+        .touchDragCompat(simultaneous: true, circular: true, onChanged: { v in
                 let maxR = (sz - knob) / 2
                 let dist = hypot(v.translation.width, v.translation.height)
                 if dist > 4 {
@@ -461,8 +462,7 @@ struct StickView: View {
                     isLeft ? EmulatorBridge.shared.setLeftStick(x: nx, y: ny)
                            : EmulatorBridge.shared.setRightStick(x: nx, y: ny)
                 }
-            }
-            .onEnded { _ in
+            }, onEnded: { _ in
                 if !isDragging {
                     // Tap (no significant drag) → L3/R3 press
                     let btn: ARMSX2PadButton = isLeft ? .L3 : .R3

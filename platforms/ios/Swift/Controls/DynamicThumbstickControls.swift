@@ -161,7 +161,7 @@ struct DynamicThumbstickView: View {
                     .allowsHitTesting(false)
                 }
             }
-            .gesture(dragGesture)
+            .touchDragCompat(onChanged: dragChanged, onEnded: dragEnded)
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(isLeft ? Text("Dynamic left thumbstick area") : Text("Dynamic right thumbstick area"))
@@ -169,9 +169,7 @@ struct DynamicThumbstickView: View {
         .onDisappear(perform: reset)
     }
 
-    private var dragGesture: some Gesture {
-        DragGesture(minimumDistance: 0, coordinateSpace: .local)
-            .onChanged { value in
+    private func dragChanged(_ value: TouchDragValueCompat) {
                 if !isActive {
                     origin = value.startLocation
                     dragOffset = .zero
@@ -200,8 +198,9 @@ struct DynamicThumbstickView: View {
                 dragDistance = sample.rawDistance
                 updateOverextension(sample.rawDistance)
                 onVector(sample.input)
-            }
-            .onEnded { value in
+    }
+
+    private func dragEnded(_ value: TouchDragValueCompat) {
                 let duration = value.time.timeIntervalSince(gestureStartedAt ?? value.time)
                 let travel = max(maximumTravel, hypot(value.translation.width, value.translation.height))
                 if duration <= maximumTapDuration && travel <= tapTravelTolerance {
@@ -213,7 +212,6 @@ struct DynamicThumbstickView: View {
                     }
                 }
                 reset()
-            }
     }
 
     private func pulseStickButton() {
@@ -380,7 +378,7 @@ struct VirtualPadCameraSwipeView: View {
                     .allowsHitTesting(false)
                 }
             }
-            .gesture(swipeGesture)
+            .touchDragCompat(onChanged: swipeChanged, onEnded: swipeEnded)
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("Camera swipe area"))
@@ -388,9 +386,7 @@ struct VirtualPadCameraSwipeView: View {
         .onDisappear(perform: endInteractionIfNeeded)
     }
 
-    private var swipeGesture: some Gesture {
-        DragGesture(minimumDistance: 0, coordinateSpace: .local)
-            .onChanged { value in
+    private func swipeChanged(_ value: TouchDragValueCompat) {
                 if gestureStartedAt == nil {
                     gestureStartedAt = value.time
                     maximumTravel = 0
@@ -471,15 +467,15 @@ struct VirtualPadCameraSwipeView: View {
                 if abs(delta.width) > 0.01 || abs(delta.height) > 0.01 {
                     onDelta(delta)
                 }
-            }
-            .onEnded { value in
+    }
+
+    private func swipeEnded(_ value: TouchDragValueCompat) {
                 let duration = value.time.timeIntervalSince(gestureStartedAt ?? value.time)
                 let travel = max(maximumTravel, hypot(value.translation.width, value.translation.height))
                 if duration <= maximumTapDuration && travel <= tapTravelTolerance { onTap() }
                 onReleased()
                 onEnded()
                 reset()
-            }
     }
 
     private func endInteractionIfNeeded() {

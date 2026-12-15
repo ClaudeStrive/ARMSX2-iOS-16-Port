@@ -260,10 +260,9 @@ private struct SkinManifestButtonView: View {
             Color.clear
                 .frame(width: hitRect.width, height: hitRect.height)
                 .contentShape(Rectangle())
-                .gesture(
-                    DragGesture(minimumDistance: 0)
-                        .onChanged { _ in setPressed(true) }
-                        .onEnded { _ in setPressed(false) }
+                .touchDragCompat(
+                    onChanged: { _ in setPressed(true) },
+                    onEnded: { _ in setPressed(false) }
                 )
                 .position(x: hitRect.midX, y: hitRect.midY)
 
