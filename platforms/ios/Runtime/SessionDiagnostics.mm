@@ -241,7 +241,11 @@ void ARMSX2SessionDiagnosticsStart()
     if (s_timer)
         return;
     s_startNs = s_prevNs = clock_gettime_nsec_np(CLOCK_UPTIME_RAW);
-    s_mainThreadPort = pthread_mach_thread_np(pthread_main_thread_np());
+    // pthread_main_thread_np is macOS-only, so take the port on the main thread itself.
+    if ([NSThread isMainThread])
+        s_mainThreadPort = mach_thread_self();
+    else
+        dispatch_async(dispatch_get_main_queue(), ^{ s_mainThreadPort = mach_thread_self(); });
     s_mainBeatNs.store(s_startNs);
     dispatch_queue_attr_t attr = dispatch_queue_attr_make_with_qos_class(DISPATCH_QUEUE_SERIAL, QOS_CLASS_UTILITY, 0);
     dispatch_queue_t queue = dispatch_queue_create("com.armsx2.session-diagnostics", attr);
